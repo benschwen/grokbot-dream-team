@@ -29,6 +29,7 @@ for (const adapter of ["files", "sqlite"]) {
     assert.ok(resolveRule(catalog, miss.suggestion.id, "accept", paths).ok);
     persistInsight(catalog, { member: "kennedy", text: "Track replies by segment." }, paths);
     const result = rebuildLearning(catalog, paths);
+    assert.equal(result.path, adapter === "sqlite" ? paths.database : paths.state);
     assert.deepEqual(result.state.outcomes.map(({ id }) => id), ["older", miss.event.id]);
     assert.equal(result.state.acceptedRules.length, 1);
     assert.equal(result.state.insights.length, 1);

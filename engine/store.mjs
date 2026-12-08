@@ -224,7 +224,7 @@ export function rebuildLearning(catalog, paths = dataPaths()) {
     store.indexCatalog?.(catalog);
     store.rebuildArtifacts?.();
     saveState(store, state);
-    return { state, events };
+    return { state, events, path: store.adapter === "sqlite" ? paths.database : paths.state };
   });
 }
 
