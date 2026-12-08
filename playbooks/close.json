@@ -1,0 +1,22 @@
+{
+  "id": "close",
+  "title": "Close the conversation",
+  "label": "Live close",
+  "taskTypes": ["close"],
+  "lead": "belfort",
+  "members": ["belfort", "cardone", "robbins"],
+  "signals": ["objection", "think about it", "need to think", "sales call", "tonality", "straight line", "closing", "three tens", "looping"],
+  "steps": [
+    "Confirm they can use it and can afford it without distress you can see. If not, stop.",
+    "Gather pain, how long, what they tried, who decides, and what done looks like.",
+    "Score the three tens. Sell only the lowest one, with proof you have. Loop a stall. Do not debate the objection at face value.",
+    "Scarcity only if the limit exists. No invented returns, no hidden material fact.",
+    "If the rep will not ask, fix state and book the next ten conversations. The script is not the bottleneck."
+  ],
+  "produces": [
+    "The three scores and which one is lowest",
+    "The loop, in their words, using real proof",
+    "The ask",
+    "The next conversation on the calendar, or a clean no"
+  ]
+}

@@ -1,370 +1,99 @@
 // @ts-nocheck
-// @ts-nocheck
-/** Machine index. Narrative standard for each skill lives in skills/<id>/SKILL.md */
+import { readdirSync, readFileSync } from "node:fs";
+import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
 
-export const catalog = {
-  name: "Dream Team",
-  version: "1.0.0",
-  goal: "Collect revenue from promises the operator can keep.",
-  pipeline: ["godin", "hormozi", "kennedy", "brunson", "garyvee", "belfort", "cardone", "robbins"],
-  intents: [
-    { id: "positioning", label: "Who it is for", terms: ["positioning", "remarkable", "brand", "audience", "purple cow", "tribe", "who is this for", "differentiat"] },
-    { id: "offer", label: "Offer", terms: ["offer", "pricing", "price", "guarantee", "bonus", "upsell", "downsell", "value equation", "grand slam", "money model"] },
-    { id: "direct", label: "Direct response", terms: ["sales letter", "direct response", "direct mail", "headline", "swipe", "deadline", "control"] },
-    { id: "funnel", label: "Funnel", terms: ["funnel", "webinar", "value ladder", "tripwire", "dream 100", "hook story", "challenge"] },
-    { id: "content", label: "Content", terms: ["content", "tiktok", "short-form", "short form", "reel", "reels", "linkedin", "organic", "youtube", "jab"] },
-    { id: "close", label: "Live close", terms: ["objection", "think about it", "need to think", "sales call", "tonality", "straight line", "closing the"] },
-    { id: "followup", label: "Follow-up", terms: ["follow up", "follow-up", "pipeline", "speed to lead", "dials", "quota", "10x", "leads"] },
-    { id: "performance", label: "Performance", terms: ["procrastinat", "stuck", "mindset", "priming", "not doing", "discipline", "standards", "afraid"] },
-  ],
-  doctrine: [
-    {
-      id: "doctrine-offer-before-volume",
-      kind: "doctrine",
-      from: "hormozi",
-      teaches: ["cardone", "garyvee"],
-      whenTerms: ["dials", "follow-up", "follow up", "content", "tiktok", "ads", "traffic"],
-      delta: 0.35,
-      text: "Hormozi to Cardone and GaryVee: do not scale activity or content until a warm buyer has paid for the current offer at a price you can fulfill.",
-    },
-    {
-      id: "doctrine-match-before-media",
-      kind: "doctrine",
-      from: "kennedy",
-      teaches: ["garyvee", "brunson"],
-      whenTerms: ["funnel", "tiktok", "content", "webinar", "organic", "ads"],
-      delta: 0.3,
-      text: "Kennedy to the traffic skills: a channel is not a strategy. No spend until market, message, offer, a true deadline, and a tracked response exist.",
-    },
-    {
-      id: "doctrine-remarkable-before-pressure",
-      kind: "doctrine",
-      from: "godin",
-      teaches: ["cardone", "belfort"],
-      whenTerms: ["close", "objection", "dials", "follow-up", "follow up", "sales call"],
-      delta: 0.3,
-      text: "Godin to the closers: volume and tonality cannot rescue an average promise. If a peer would not remark on it, rewrite before the next outreach.",
-    },
-    {
-      id: "doctrine-next-yes",
-      kind: "doctrine",
-      from: "brunson",
-      teaches: ["hormozi"],
-      whenTerms: ["offer", "pricing", "guarantee", "grand slam"],
-      delta: 0.25,
-      text: "Brunson to Hormozi: an offer with no next yes is a single transaction. Name the rung above and below before you spend on the hook.",
-    },
-    {
-      id: "doctrine-certainty-before-dials",
-      kind: "doctrine",
-      from: "belfort",
-      teaches: ["cardone"],
-      whenTerms: ["dials", "follow-up", "follow up", "10x", "pipeline"],
-      delta: 0.3,
-      text: "Belfort to Cardone: more dials at low certainty on the product, the rep, and the company just multiply no's. Fix the proof, then raise the activity.",
-    },
-    {
-      id: "doctrine-seen-or-dead",
-      kind: "doctrine",
-      from: "garyvee",
-      teaches: ["kennedy"],
-      whenTerms: ["sales letter", "direct mail", "headline", "direct response"],
-      delta: 0.25,
-      text: "GaryVee to Kennedy: a perfect letter nobody sees is not direct response. Pair the control with native attention where that avatar already is.",
-    },
-    {
-      id: "doctrine-same-day",
-      kind: "doctrine",
-      from: "robbins",
-      teaches: ["hormozi", "kennedy", "brunson", "garyvee", "belfort", "cardone", "godin"],
-      whenTerms: ["procrastinat", "stuck", "not doing", "afraid", "mindset"],
-      delta: 0.2,
-      text: "Robbins to the desk: a strategy with no state and no same-day action dies in the notes. End every brief with the next physical move.",
-    },
-    {
-      id: "doctrine-counted",
-      kind: "doctrine",
-      from: "cardone",
-      teaches: ["robbins"],
-      whenTerms: ["procrastinat", "stuck", "mindset", "discipline", "not doing"],
-      delta: 0.25,
-      text: "Cardone to Robbins: a standard without a counted number of conversations is a mood. Attach today to a number.",
-    },
-  ],
-  skills: [
-    {
-      id: "godin",
-      name: "Seth Godin",
-      role: "Marketing",
-      file: "skills/godin/SKILL.md",
-      revenueJob: "Pick the smallest group that will spread a promise worth keeping, so the rest of the team is not shouting at everyone.",
-      useWhen: [
-        "The offer could be for anyone.",
-        "Content is average and volume is the plan.",
-        "You need word of mouth more than another ad.",
-        "AI has made the category sound the same.",
-      ],
-      notWhen: [
-        "The audience and the promise are already sharp and the job is a letter, a call, or a cadence.",
-      ],
-      handoff: "Hormozi, to price a promise this audience will repeat.",
-      triggers: [
-        { term: "positioning", w: 5 },
-        { term: "remarkable", w: 5 },
-        { term: "purple cow", w: 5 },
-        { term: "who is this for", w: 5 },
-        { term: "smallest viable", w: 5 },
-        { term: "permission", w: 4 },
-        { term: "tribe", w: 4 },
-        { term: "word of mouth", w: 4 },
-        { term: "brand", w: 3 },
-        { term: "generic", w: 3 },
-        { term: "audience", w: 2 },
-      ],
-      negative: [{ term: "sales letter", w: 2 }],
-      moves: [
-        "Name the smallest viable audience in their language: people like us do things like this.",
-        "Write the remark. If telling a peer does not raise the teller's status, affiliation, or utility, it is not marketing yet.",
-        "Earn permission: anticipated, personal, relevant. Do not rent attention you cannot be welcomed back into.",
-        "Make the brand a promise you keep when it costs you. Consistency beats an authenticity performance.",
-        "Use AI to serve this few better. Do not use it to say something average to more people.",
-      ],
-    },
-    {
-      id: "hormozi",
-      name: "Alex Hormozi",
-      role: "Offers",
-      file: "skills/hormozi/SKILL.md",
-      revenueJob: "Make the thing being sold so clear and so loaded that a qualified buyer feels stupid saying no, then sequence the next purchase.",
-      useWhen: [
-        "Pricing, packaging, guarantees, bonuses, or 'they won't buy'.",
-        "Lead magnet is weak or the core offer is vague.",
-        "You need a money model, not more traffic.",
-      ],
-      notWhen: ["The offer already converts on warm traffic and the bottleneck is a live call or daily follow-up."],
-      handoff: "Kennedy for the control, Brunson for the ladder of yeses.",
-      triggers: [
-        { term: "grand slam", w: 6 },
-        { term: "value equation", w: 6 },
-        { term: "money model", w: 6 },
-        { term: "offer", w: 4 },
-        { term: "pricing", w: 4 },
-        { term: "price", w: 3 },
-        { term: "guarantee", w: 4 },
-        { term: "bonus", w: 3 },
-        { term: "upsell", w: 4 },
-        { term: "downsell", w: 4 },
-        { term: "lead magnet", w: 3 },
-        { term: "ltv", w: 3 },
-      ],
-      moves: [
-        "Score the value equation: dream outcome times perceived likelihood, divided by time delay times effort. Fix the worst variable first.",
-        "List every obstacle between payment and the result. Pair each with a vehicle. That list is the stack.",
-        "Name the offer for the outcome. Add a guarantee you can actually pay, and scarcity only if the limit is real.",
-        "Build the money model in order: attraction, then one upsell, then a honest downsell, then continuity for a problem that repeats.",
-        "Do not buy traffic until warm outreach has produced a paid yes at this price.",
-      ],
-    },
-    {
-      id: "kennedy",
-      name: "Dan Kennedy",
-      role: "Direct response",
-      file: "skills/kennedy/SKILL.md",
-      revenueJob: "Turn the offer into one measurable message for one market, with a deadline, a response device, and math that kills losers.",
-      useWhen: [
-        "You need a sales letter, ad, email, or mail piece that asks for an action.",
-        "Spend is happening and nobody can say what came back.",
-        "The message is for a crowd instead of a person.",
-      ],
-      notWhen: ["You still do not know the result the offer promises. That is Hormozi's job first."],
-      handoff: "Brunson to put the control inside a funnel, GaryVee to get it seen in native formats.",
-      triggers: [
-        { term: "direct response", w: 6 },
-        { term: "sales letter", w: 6 },
-        { term: "direct mail", w: 5 },
-        { term: "magnetic marketing", w: 5 },
-        { term: "headline", w: 4 },
-        { term: "deadline", w: 3 },
-        { term: "swipe", w: 3 },
-        { term: "response device", w: 4 },
-        { term: "usps", w: 3 },
-        { term: "campaign", w: 2 },
-      ],
-      moves: [
-        "Market, message, media, math — in that order. Who, the reason they respond, where they already look, what the numbers say.",
-        "Every asset asks for one action you can count. Brand ads that only hope to be remembered are not this skill.",
-        "Headline, specific promise, proof you have, offer, reason-why, true deadline, one response device.",
-        "Set allowable acquisition cost from gross profit before you spend. Track cost per response and cost per sale.",
-        "One control. One variable per test. Keep what pays. AI may draft variants; it may not skip the test.",
-      ],
-    },
-    {
-      id: "brunson",
-      name: "Russell Brunson",
-      role: "Funnels",
-      file: "skills/brunson/SKILL.md",
-      revenueJob: "Build the path of yeses: bait, frontend, core, backend, continuity — each rung earning the next.",
-      useWhen: [
-        "You need a funnel, webinar, challenge, book, or application path.",
-        "There is a core offer and no deliberate next purchase.",
-        "You need hooks, an epiphany story, or a value stack presentation.",
-      ],
-      notWhen: ["There is no offer yet. Do not build pages for a promise you have not priced."],
-      handoff: "GaryVee for attention into the hook, Belfort for the call at the top of the ladder.",
-      triggers: [
-        { term: "value ladder", w: 6 },
-        { term: "funnel", w: 5 },
-        { term: "webinar", w: 5 },
-        { term: "hook story", w: 5 },
-        { term: "dream 100", w: 5 },
-        { term: "tripwire", w: 4 },
-        { term: "epiphany", w: 3 },
-        { term: "challenge", w: 3 },
-        { term: "clickfunnels", w: 3 },
-        { term: "lead squeeze", w: 3 },
-      ],
-      moves: [
-        "Name the dream customer and the new opportunity. If the pitch is only faster, better, or cheaper, it is an improvement and it will lose.",
-        "Write the one belief (the big domino) that makes other objections quiet. It has to be true.",
-        "Hook, story, offer. The story is the epiphany that found the vehicle, not a list of credentials.",
-        "Stack the value on the way down, total it, then show price. One funnel, one next yes.",
-        "Dream 100: serve your way into the audiences that already gather your buyers before you pay to interrupt them.",
-      ],
-    },
-    {
-      id: "garyvee",
-      name: "Gary Vaynerchuk",
-      role: "Content",
-      file: "skills/garyvee/SKILL.md",
-      revenueJob: "Find underpriced attention and turn real footage into native content that earns the right to ask.",
-      useWhen: [
-        "You need a content system, short-form, or a platform choice.",
-        "Organic reach is flat because the creative is not native.",
-        "There is an offer and a funnel that nobody sees.",
-      ],
-      notWhen: ["The offer is unproven. Attention on a weak promise just makes the weakness famous."],
-      handoff: "Kennedy to turn the winning organic piece into a tracked control. Cardone if the ask needs a human follow-up.",
-      triggers: [
-        { term: "day trading attention", w: 6 },
-        { term: "underpriced attention", w: 6 },
-        { term: "short-form", w: 5 },
-        { term: "short form", w: 5 },
-        { term: "tiktok", w: 5 },
-        { term: "reels", w: 4 },
-        { term: "jab", w: 4 },
-        { term: "content", w: 3 },
-        { term: "organic", w: 3 },
-        { term: "linkedin", w: 3 },
-        { term: "youtube", w: 3 },
-        { term: "social", w: 2 },
-      ],
-      moves: [
-        "Audit underpriced attention: where the buyer already is, and whether the creative cost is low relative to the attention you can earn.",
-        "Cohorts with teeth. A different hook per buyer situation, not one corporate line.",
-        "Record the real work. Cut a pillar into native pieces. The first three seconds decide the rest.",
-        "Jab, jab, jab, right hook: give, give, give, then ask. A no sends you back to giving.",
-        "Put money only behind pieces that already hold attention. Context stays human. AI may cut and caption, not invent a fake life.",
-      ],
-    },
-    {
-      id: "belfort",
-      name: "Jordan Belfort",
-      role: "Sales psychology",
-      file: "skills/belfort/SKILL.md",
-      revenueJob: "Run the live conversation so a qualified buyer reaches honest certainty and makes a decision.",
-      useWhen: [
-        "A sales call, a stall, or 'I need to think about it'.",
-        "Objections are being argued instead of diagnosed.",
-        "The rep is liked but the buyer is not certain.",
-      ],
-      notWhen: [
-        "You need a new offer or a new market. Certainty about a bad promise is how you create refunds and complaints.",
-      ],
-      handoff: "Cardone for the next ten conversations. Robbins if the rep will not get on the call.",
-      triggers: [
-        { term: "straight line", w: 6 },
-        { term: "think about it", w: 6 },
-        { term: "need to think", w: 6 },
-        { term: "tonality", w: 5 },
-        { term: "objection", w: 4 },
-        { term: "sales call", w: 4 },
-        { term: "three tens", w: 5 },
-        { term: "closing", w: 3 },
-        { term: "looping", w: 4 },
-      ],
-      moves: [
-        "Take control of the frame without trapping them. Gather pain, duration, prior attempts, who decides, and what done looks like.",
-        "Score the three tens: certainty in the product for them, trust in you, trust in the company. Sell only the lowest score.",
-        "On a stall, ask if the idea makes sense. If it does, loop back with real proof on the weak ten and ask again. Do not debate the objection at face value.",
-        "Tone: certainty, sincerity, reasonable person. Use scarcity only when the limit exists.",
-        "Refuse the old crime: no invented returns, no hidden material facts, no buyer who should not buy.",
-      ],
-    },
-    {
-      id: "cardone",
-      name: "Grant Cardone",
-      role: "Sales",
-      file: "skills/cardone/SKILL.md",
-      revenueJob: "Turn a working offer into a counted volume of legal, useful follow-up until the buyer says yes, no, or stop.",
-      useWhen: [
-        "Leads are sitting. Follow-up dies after one try.",
-        "The team has no activity number tied to the revenue target.",
-        "Speed to lead is slow.",
-      ],
-      notWhen: ["The offer has never been bought. Ten times zero is zero. Fix the offer first."],
-      handoff: "Belfort when a conversation starts. Robbins when the team will not make the calls.",
-      triggers: [
-        { term: "follow-up", w: 5 },
-        { term: "follow up", w: 5 },
-        { term: "speed to lead", w: 5 },
-        { term: "10x", w: 4 },
-        { term: "dials", w: 4 },
-        { term: "quota", w: 4 },
-        { term: "pipeline", w: 3 },
-        { term: "sales team", w: 3 },
-        { term: "leads", w: 3 },
-        { term: "inbound", w: 2 },
-      ],
-      negative: [{ term: "webinar", w: 3 }],
-      moves: [
-        "Write the 10X target as math: revenue, observed close rate, conversations required, attempts required.",
-        "Find the leaking stage. Do not 'do more marketing' if the leak is first contact.",
-        "Contact new leads the same day. Cadence with a new useful point each touch: day 0, 1, 2, 4, 7, 14, 30, then monthly.",
-        "Call, text, and email. The moment they opt out, stop. Persistence after stop is not this skill.",
-        "Put a scoreboard on attempts and collected cash. Pay and praise the people who create revenue, not the people who sound busy.",
-      ],
-    },
-    {
-      id: "robbins",
-      name: "Tony Robbins",
-      role: "Performance",
-      file: "skills/robbins/SKILL.md",
-      revenueJob: "Get the operator and the team to do the revenue work today, in the right state, against a standard.",
-      useWhen: [
-        "The plan is known and it is not being executed.",
-        "Fear, mood, or inconsistency is the bottleneck.",
-        "A buyer decision is emotional and the pitch only has features.",
-      ],
-      notWhen: ["You are hiding from a weak offer by working on mindset. Strategy does not rescue a promise nobody wants."],
-      handoff: "Whoever owns the asset the operator is avoiding.",
-      triggers: [
-        { term: "procrastinat", w: 5 },
-        { term: "not doing", w: 5 },
-        { term: "priming", w: 4 },
-        { term: "mindset", w: 3 },
-        { term: "discipline", w: 3 },
-        { term: "stuck", w: 3 },
-        { term: "afraid", w: 3 },
-        { term: "standards", w: 3 },
-        { term: "six human needs", w: 5 },
-      ],
-      moves: [
-        "Change state before strategy: physiology, focus, language. Two minutes, then the work.",
-        "RPM: a result with a number and a date, a purpose strong enough to start, three actions today.",
-        "Read the buyer's loudest unmet need — usually certainty or significance — and address it with something true.",
-        "Raise the standard to the counted activity Cardone already set. Identity follows evidence.",
-        "Log one improvement from the last outcome before you add a new tactic.",
-      ],
-    },
-  ],
-};
+const HERE = dirname(fileURLToPath(import.meta.url));
+
+function readJson(path) {
+  try {
+    return JSON.parse(readFileSync(path, "utf8"));
+  } catch (error) {
+    if (error && error.code === "ENOENT") return null;
+    throw new Error(`Could not read ${path}: ${error.message}`);
+  }
+}
+
+function loadSkills(root) {
+  const dir = join(root, "skills");
+  let names = [];
+  try {
+    names = readdirSync(dir, { withFileTypes: true });
+  } catch (error) {
+    if (error && error.code === "ENOENT") return [];
+    throw error;
+  }
+  const skills = [];
+  for (const entry of names) {
+    if (!entry.isDirectory() || entry.name.startsWith("_") || entry.name.startsWith(".")) continue;
+    const path = join(dir, entry.name, "member.json");
+    const raw = readJson(path);
+    if (!raw) continue;
+    const id = raw.id || entry.name;
+    if (id !== entry.name) throw new Error(`${path} id is "${id}" but the directory is "${entry.name}"`);
+    skills.push({
+      id,
+      name: raw.name || id,
+      role: raw.role || "",
+      pipelineOrder: Number.isFinite(Number(raw.pipelineOrder)) ? Number(raw.pipelineOrder) : 90,
+      revenueJob: raw.revenueJob || "",
+      handoff: raw.handoff || "",
+      priorStrength: Number(raw.priorStrength ?? 4),
+      sources: raw.sources || [],
+      triggers: raw.triggers || [],
+      negative: raw.negative || [],
+      priors: raw.priors || {},
+      principles: raw.principles || {},
+      moves: raw.moves || [],
+      file: `skills/${id}/SKILL.md`,
+      research: `skills/${id}/RESEARCH.md`,
+    });
+  }
+  skills.sort((a, b) => a.pipelineOrder - b.pipelineOrder || a.id.localeCompare(b.id));
+  return skills;
+}
+
+function loadPlaybooks(root) {
+  const dir = join(root, "playbooks");
+  let names = [];
+  try {
+    names = readdirSync(dir);
+  } catch (error) {
+    if (error && error.code === "ENOENT") return [];
+    throw error;
+  }
+  const books = [];
+  for (const name of names) {
+    if (!name.endsWith(".json")) continue;
+    const book = readJson(join(dir, name));
+    if (!book) continue;
+    if (!book.id) book.id = name.replace(/\.json$/, "");
+    books.push(book);
+  }
+  books.sort((a, b) => String(a.id).localeCompare(String(b.id)));
+  return books;
+}
+
+/** Load the desk from each skills directory member.json and the playbooks directory. */
+export function loadCatalog(root = HERE) {
+  const skills = loadSkills(root);
+  const playbooks = loadPlaybooks(root);
+  const doctrine = readJson(join(root, "protocol", "doctrine.json")) || [];
+  const intents = playbooks.map((book) => ({
+    id: (book.taskTypes && book.taskTypes[0]) || book.id,
+    label: book.label || book.title || book.id,
+    terms: book.signals || [],
+  }));
+  return {
+    name: "Dream Team",
+    version: "2.0.0",
+    goal: "Collect revenue from promises the business can keep.",
+    pipeline: skills.map((skill) => skill.id),
+    intents,
+    doctrine,
+    playbooks,
+    skills,
+  };
+}
+
+export const catalog = loadCatalog();

@@ -1,0 +1,22 @@
+{
+  "id": "performance",
+  "title": "Do the work today",
+  "label": "Performance",
+  "taskTypes": ["performance"],
+  "lead": "robbins",
+  "members": ["robbins", "cardone"],
+  "signals": ["procrastinat", "stuck", "mindset", "priming", "not doing", "discipline", "standards", "afraid", "six human needs"],
+  "steps": [
+    "Two minutes: breath, posture, one line said out loud about who you are on this job. Then the work.",
+    "Result with a number and a date. Purpose strong enough to start. Three actions that happen today.",
+    "If the plan is known and the calls are not happening, the number of conversations is the standard. Not a new tactic.",
+    "Do not hide a weak offer inside a mindset exercise. If nobody has bought, that is the offer's job.",
+    "Log one change from the last outcome before adding anything new."
+  ],
+  "produces": [
+    "The result, the date, the purpose",
+    "Three moves today",
+    "The counted number attached to today",
+    "The one lesson from last time"
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "id": "positioning",
+  "title": "Decide who it is for",
+  "label": "Who it is for",
+  "taskTypes": ["positioning"],
+  "lead": "godin",
+  "members": ["godin", "hormozi"],
+  "signals": ["positioning", "remarkable", "brand", "audience", "purple cow", "tribe", "who is this for", "differentiat", "word of mouth", "permission", "generic", "smallest viable"],
+  "steps": [
+    "Name the smallest group that would miss this if it disappeared. One sentence, in their words.",
+    "Write the remark a member would repeat to a peer. It has to move status, affiliation, or utility.",
+    "State the promise you will keep when it is expensive. If the current plan is average, stop and rewrite it before anyone writes ads or scripts.",
+    "Only then name the offer that promise becomes. Do not invent proof to make the sentence sound bigger."
+  ],
+  "produces": [
+    "The smallest audience, named",
+    "The sentence they would repeat",
+    "The promise, and the expensive way it is kept",
+    "A veto if the plan is still average"
+  ]
+}

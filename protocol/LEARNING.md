@@ -1,52 +1,76 @@
 # Learning protocol
 
-The skills do not fine-tune a model. They write a small state file the router reads on the next task. That is deliberate. It is inspectable, git-diffable, and reversible.
+The members do not fine-tune a model. They append an event the router reads on the next task. The log is inspectable, diffable, and reversible. Nothing here phones home.
 
-## What is stored
+## Files
 
-`learning/state.json`
+| File | What it is |
+| --- | --- |
+| `learning/events.jsonl` | Source of truth. One JSON object per line. |
+| `learning/state.json` | Snapshot: weights, lessons, outcomes, pending rules, insights. Rebuilt from the log. |
+| `learning/rules.json` | Rules someone accepted. They keep applying after raw outcomes decay. |
+| `protocol/doctrine.json` | Standing lessons shipped with the desk. Outcomes do not delete them. |
 
-- `intentBias` — keys like `offer:hormozi`. A win on a task that the router tagged `offer` nudges every skill that was actually used, by `+0.35`, capped at `3`. A loss nudges `-0.25`, floored at `-2.5`.
-- `pairStats` — win/loss counts for a set of skills used together.
-- `lessons` — outcome lessons only. Doctrine lives in `catalog.mjs` and is merged at read time so a pull never loses the base.
-- `outcomes` — the log. Task, win, revenue, skills, teacher, note, time.
+`node cli.mjs learn rebuild` replays the log into the snapshot. On startup the CLI also rebuilds if the outcome counts disagree, and it imports a v1 `state.json` the first time it sees one. An empty log does not wipe a snapshot that still has outcomes.
 
-## How a skill teaches another
+## What an event is
 
-`applyFeedback` picks a **teacher** from the note:
+`outcome` — a win.
+
+`miss` — a loss. Carries `expected` and `actual`. Also carries a `suggestion`: one rule the desk thinks should change.
+
+`insight` — a sentence about one member, from `node cli.mjs insight`.
+
+`rule` — `accept` or `dismiss` of a suggestion. Accept copies it into `rules.json`. Dismiss drops it. Neither deletes the miss.
+
+## How a result moves the weights
+
+The members who were on the job (or the ones you pass with `--members`) each take the win or the loss on every task type the route detected.
+
+- A win adds `+0.35` to that member on that task type, capped at `3`.
+- A loss adds `-0.25`, floored at `-2.5`.
+- The same result is stored as wins, losses, and revenue. Scoring uses a 90-day half-life, so a miss from last quarter counts less than a miss from yesterday.
+- Before any data, `priors` on the member card stand in. A prior is worth 4 outcomes (`priorStrength`) at that prior's win rate, so one unlucky week does not erase a specialist.
+- As evidence accumulates, the score blends from "who the words and the prior suggested" toward "who is actually winning this task type."
+- Collected revenue is a small lift on top of the win rate, capped so a single large number cannot buy the seat.
+- Every fourth recorded outcome on a lane, one seat (never the lead) goes to a declared specialist with fewer than two tries. That is how a new member gets used.
+
+An accepted rule then adds its own delta on that member and task type, and it does not decay.
+
+## Who teaches
+
+The note picks a teacher. The lesson is written in their voice and shown the next time the task looks similar.
 
 | Note mentions | Teacher |
 | --- | --- |
 | offer, price, guarantee, bonus | Hormozi |
 | funnel, webinar, ladder, hook | Brunson |
-| follow-up, dials, speed, activity | Cardone |
+| follow, dial, speed, activity, nobody replied | Cardone |
 | objection, call, think, close, tone | Belfort |
-| letter, headline, deadline, direct | Kennedy |
-| content, tiktok, reel, post, organic | GaryVee |
+| letter, headline, subject, deadline, direct, email | Kennedy |
+| content, tiktok, reel, short, post, organic | GaryVee |
 | brand, audience, remarkable, generic | Godin |
 | stuck, fear, didn't do, state | Robbins |
 
-The lesson is addressed to the other skills on that job. Its `whenTerms` are the distinctive words from the original task. Next time those words show up, the router adds the lesson's delta to the pupils.
+A good note names the mechanism. "The guarantee closed it" teaches. "Nice" only moves the weights.
 
-Doctrine lessons already do this for known failure modes (volume before an offer, ads before a control, pressure before a remark worth making). Outcome lessons stack on top. They do not delete doctrine.
+The suggested rule on a miss points at the lead: do not give them the same lane unchanged until the thing the note describes is fixed. Accept it if you want that to survive decay. Dismiss it if the note was a one-off.
 
-## What a good note looks like
+```bash
+node cli.mjs rules accept <id>
+node cli.mjs rules dismiss <id>
+```
 
-Bad: "nice".
-Good: "The guarantee closed it. Price was not the issue. Two of seven stalls converted after the proof slide."
+## What the router will not do
 
-The teacher is chosen from those words. Vague notes still move the weights, but they teach the next run almost nothing. Ask for the sentence.
+- It will not treat a loss as a reason to invent proof next time.
+- It will not keep a lesson that contradicts `protocol/ETHICS.md`. Doctrine and ethics are not "balanced" by fake wins.
+- It will not store a customer list. Notes are about the tactic.
 
-## Cross-skill rule
+## Pairs
 
-A win does not mean every skill in the mix was necessary. If the note says the guarantee did it, Hormozi is the teacher even if Cardone dialed. The pupils are told to keep the conditions, not to take credit.
+When two or more members were on the job, `pairStats` counts the wins and losses of that mix. The report's pattern section is simpler: the same task type missed twice.
 
-A loss with "nobody answered" teaches Cardone's pupils that the channel or the speed failed, and it does **not** automatically indict the offer.
+## Private logs
 
-## Decay
-
-There is no silent decay. Bad lessons are removed by editing `state.json` or by logging a later win that outweighs them up to the cap. If a lesson is wrong, delete that object. Do not "balance" it with fake wins.
-
-## Browser console
-
-The preview desk stores the same overlay in the browser under `dream-team-learning-v1`. That copy does not write this file. The bot's source of truth is git.
+A public clone ships an empty log. Run outcomes in a private fork if the notes would identify a customer. `DREAM_TEAM_HOME` points the CLI at a different data directory when you want the code and the log in different places.

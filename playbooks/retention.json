@@ -1,0 +1,22 @@
+{
+  "id": "retention",
+  "title": "Keep customers",
+  "label": "Retention",
+  "taskTypes": ["retention"],
+  "lead": "hormozi",
+  "members": ["hormozi", "godin", "cardone"],
+  "signals": ["retention", "churn", "cancel", "continuity", "keep customers", "ltv"],
+  "steps": [
+    "Name the problem that actually repeats. If nothing repeats, do not invent a retainer.",
+    "The promise you keep when it is inconvenient is the retention strategy. A points program is not.",
+    "A check-in has to be useful. Same person, a new point, a next step they asked for.",
+    "Stop the moment they cancel or opt out. Winning them back later is a reactivation, not pressure.",
+    "Do not quote someone else's lifetime value as yours."
+  ],
+  "produces": [
+    "The repeated problem",
+    "What they get for staying, in plain language",
+    "The check-in cadence",
+    "The cancel path that actually stops contact"
+  ]
+}

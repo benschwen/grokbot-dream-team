@@ -1,0 +1,22 @@
+{
+  "id": "offer",
+  "title": "Design an offer",
+  "label": "Offer",
+  "taskTypes": ["offer"],
+  "lead": "hormozi",
+  "members": ["hormozi", "godin", "brunson"],
+  "signals": ["offer", "guarantee", "bonus", "upsell", "downsell", "value equation", "grand slam", "money model", "lead magnet"],
+  "steps": [
+    "Score dream outcome, likelihood you can prove, time to first win, and effort they still carry. Attack the worst number.",
+    "List every obstacle between payment and the result. Pair each with a vehicle. That list is the stack. Name the offer for the result.",
+    "Write a guarantee you can actually pay. Scarcity only if the cap is real. Mark missing proof as UNKNOWN.",
+    "Name the rung above and the rung below. One next yes, not a menu.",
+    "Do not hand this to traffic or a dial goal until someone who is not doing you a favor has paid."
+  ],
+  "produces": [
+    "Value equation scores and the variable being fixed",
+    "Offer name, stack, price, guarantee, and what is not included",
+    "The next offer and the trigger that unlocks it",
+    "UNKNOWN wherever proof is missing"
+  ]
+}

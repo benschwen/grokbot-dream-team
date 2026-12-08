@@ -1,0 +1,22 @@
+{
+  "id": "followup",
+  "title": "Follow-up cadence",
+  "label": "Follow-up",
+  "taskTypes": ["followup"],
+  "lead": "cardone",
+  "members": ["cardone", "kennedy", "belfort"],
+  "signals": ["follow up", "follow-up", "speed to lead", "dials", "quota", "pipeline", "inbound", "cadence", "leads", "10x"],
+  "steps": [
+    "Find the leak: lead, first contact, conversation, offer, follow-up, collected cash. Do not add marketing if the leak is the first touch.",
+    "Write the math: collected target, the close rate you have evidence for, conversations required, attempts required. If you do not know the rate, the target is twenty honest conversations.",
+    "Same-day first touch. Then day 0, 1, 2, 4, 7, 14, 30, monthly. Each touch adds a new useful point. Same offer, same next step.",
+    "Call, text, and email. The moment they opt out, stop, or say do not contact, the sequence ends.",
+    "If they pick up and stall, sell the weak ten with real proof. Do not dial harder at low certainty."
+  ],
+  "produces": [
+    "The leaking stage",
+    "The activity math",
+    "The cadence, touch by touch",
+    "The opt-out rule on the scoreboard"
+  ]
+}

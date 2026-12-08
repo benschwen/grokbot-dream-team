@@ -1,0 +1,22 @@
+{
+  "id": "content",
+  "title": "Run a content system",
+  "label": "Content",
+  "taskTypes": ["content"],
+  "lead": "garyvee",
+  "members": ["garyvee", "godin"],
+  "signals": ["content", "organic", "linkedin", "youtube", "jab", "social", "content calendar"],
+  "steps": [
+    "Where does this buyer already pay attention, and is that attention still cheap to earn?",
+    "One cohort with teeth. If the line could be any company's, do not post it.",
+    "Document a real moment. Give, give, give, then ask. A no sends you back to giving.",
+    "Turn the piece that holds attention into a tracked control before you spend.",
+    "Do not invent a life, a result, or a customer to make the post work."
+  ],
+  "produces": [
+    "The platform and the cohort",
+    "The pillar to record",
+    "Three gives before the ask",
+    "The number that says a piece is worth amplifying"
+  ]
+}

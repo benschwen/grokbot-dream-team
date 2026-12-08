@@ -1,0 +1,22 @@
+{
+  "id": "funnel",
+  "title": "Build a funnel",
+  "label": "Funnel",
+  "taskTypes": ["funnel"],
+  "lead": "brunson",
+  "members": ["brunson", "hormozi", "kennedy"],
+  "signals": ["funnel", "webinar", "value ladder", "tripwire", "dream 100", "hook story", "challenge", "epiphany", "lead squeeze"],
+  "steps": [
+    "Name the dream customer and the new opportunity. If it is only faster or cheaper, say so and fix the offer first.",
+    "Write the one belief that makes the other objections quiet. It has to be true.",
+    "Hook, then the epiphany story, then the offer. Stack value before price. One next yes.",
+    "The page is still a control: one action, proof you have, a deadline only if the date is real.",
+    "Do not buy the audience until the hook has earned a yes you can count."
+  ],
+  "produces": [
+    "The ladder: bait, frontend, core, next rung",
+    "The big domino, in one sentence",
+    "Hook, story beats, and the offer stack",
+    "The one action the page asks for"
+  ]
+}

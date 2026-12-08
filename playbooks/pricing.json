@@ -1,0 +1,21 @@
+{
+  "id": "pricing",
+  "title": "Set a price",
+  "label": "Pricing",
+  "taskTypes": ["pricing"],
+  "lead": "hormozi",
+  "members": ["hormozi", "kennedy"],
+  "signals": ["pricing", "price", "discount", "raise the price", "too expensive"],
+  "steps": [
+    "Price the outcome and the likelihood you can show, not the hours or the cheap competitor.",
+    "If likelihood is not evidenced, do not raise the price. Fix the proof or narrow the promise.",
+    "Write the gross profit and the allowable cost to acquire one customer before any discount.",
+    "A discount on a vague offer teaches the market that the price was theater. Change scope out loud if you must sell smaller."
+  ],
+  "produces": [
+    "The price and the outcome it is priced against",
+    "The proof that supports it, or UNKNOWN",
+    "Gross profit and allowable acquisition cost",
+    "What a smaller scope includes, if a downsell is honest"
+  ]
+}

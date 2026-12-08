@@ -1,0 +1,22 @@
+{
+  "id": "cold-email",
+  "title": "Write a cold email",
+  "label": "Cold email",
+  "taskTypes": ["cold-email"],
+  "lead": "kennedy",
+  "members": ["kennedy", "godin", "hormozi"],
+  "signals": ["cold email", "cold outreach", "outbound email", "prospecting email", "first touch email"],
+  "steps": [
+    "Name one reader and the sentence already in their head. If this could go to anyone, it is not ready.",
+    "One promise you can keep, one proof you actually have, one ask. The subject is a headline, not a trick.",
+    "A reason to reply now only if the reason is true. No fake deadline, no borrowed result, no income claim.",
+    "Put a real opt-out in the note. A reply of no or stop ends the sequence.",
+    "If a stranger has never paid for this promise, say so in the brief and do not pretend the list will."
+  ],
+  "produces": [
+    "Subject line",
+    "Body short enough to read on a phone",
+    "The single ask",
+    "The opt-out line"
+  ]
+}
