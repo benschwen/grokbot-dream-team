@@ -30,17 +30,33 @@ const schema = `
   CREATE VIRTUAL TABLE IF NOT EXISTS fts_members USING fts5(id UNINDEXED, body);
 `;
 
+const artifactsSchema = `
+  CREATE TABLE IF NOT EXISTS artifacts (id TEXT PRIMARY KEY, kind TEXT, platform TEXT, task_type TEXT, members TEXT,
+    expected_metric TEXT, expected_value REAL, actual_value REAL, measured_at TEXT, status TEXT);
+  CREATE TRIGGER IF NOT EXISTS events_index_artifacts AFTER INSERT ON events
+    WHEN new.kind IN ('artifact', 'measurement') BEGIN
+    INSERT OR REPLACE INTO artifacts
+      SELECT json_extract(new.json, '$.artifact.id'), json_extract(new.json, '$.artifact.kind'),
+        json_extract(new.json, '$.artifact.platform'), json_extract(new.json, '$.artifact.taskTypes[0]'),
+        json_extract(new.json, '$.artifact.members'), json_extract(new.json, '$.artifact.expectedMetric'),
+        json_extract(new.json, '$.artifact.expectedValue'), json_extract(new.json, '$.artifact.actualValue'),
+        json_extract(new.json, '$.artifact.measuredAt'), json_extract(new.json, '$.artifact.status');
+  END;
+`;
+
 export function sqliteStore(paths, DatabaseSync) {
   mkdirSync(paths.data, { recursive: true, mode: 0o700 });
   const db = new DatabaseSync(paths.database);
   try {
     chmodSync(paths.database, 0o600);
     db.exec("PRAGMA busy_timeout = 5000;");
-    if (!db.prepare("PRAGMA user_version").get().user_version) {
-      db.exec("PRAGMA journal_mode = WAL;");
+    const version = db.prepare("PRAGMA user_version").get().user_version;
+    if (version < 2) {
+      if (version === 0) db.exec("PRAGMA journal_mode = WAL;");
       db.exec("BEGIN IMMEDIATE;");
-      db.exec(schema);
-      db.exec("PRAGMA user_version = 1; COMMIT;");
+      if (version === 0) db.exec(schema);
+      db.exec(artifactsSchema);
+      db.exec("PRAGMA user_version = 2; COMMIT;");
     }
   } catch (error) {
     db.close();
@@ -134,6 +150,16 @@ export function sqliteStore(paths, DatabaseSync) {
         fts.run(member.id, [body, ...Object.values(member.principles), ...member.moves].join("\n"));
       }
       for (const book of catalog.playbooks) addBook.run(book.id, book.lead, JSON.stringify(book));
+    },
+    rebuildArtifacts() {
+      db.exec(`DELETE FROM artifacts;
+        INSERT OR REPLACE INTO artifacts
+          SELECT json_extract(json, '$.artifact.id'), json_extract(json, '$.artifact.kind'),
+            json_extract(json, '$.artifact.platform'), json_extract(json, '$.artifact.taskTypes[0]'),
+            json_extract(json, '$.artifact.members'), json_extract(json, '$.artifact.expectedMetric'),
+            json_extract(json, '$.artifact.expectedValue'), json_extract(json, '$.artifact.actualValue'),
+            json_extract(json, '$.artifact.measuredAt'), json_extract(json, '$.artifact.status')
+          FROM events WHERE kind IN ('artifact', 'measurement') ORDER BY rowid;`);
     },
     updateIndexes(state) {
       db.exec("DELETE FROM outcomes; DELETE FROM pair_stats; DELETE FROM lessons; DELETE FROM rules;");
