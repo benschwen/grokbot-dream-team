@@ -72,6 +72,18 @@ function labelList(catalog, ids) {
   return ids.map((id) => nameOf(catalog, id)).join(", ");
 }
 
+/**
+ * The suggested rule names someone who was actually on the job.
+ * An explicit lead is kept. The route's lead is kept only when they
+ * were among the attributed members. Otherwise the first attributed member owns it.
+ */
+function chooseLead(outcome, skills, priorPrimary) {
+  if (outcome.explicitLead && outcome.lead) return outcome.lead;
+  if (outcome.lead && skills.includes(outcome.lead)) return outcome.lead;
+  if (priorPrimary && skills.includes(priorPrimary)) return priorPrimary;
+  return skills[0] || null;
+}
+
 function suggestRule(catalog, { id, at, taskType, member, teacher, note, actual }) {
   const memberName = nameOf(catalog, member);
   const teacherName = nameOf(catalog, teacher);
@@ -134,7 +146,7 @@ export function applyFeedback(catalog, state, outcome) {
   const id = outcome.id || `out-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 6)}`;
   const expected = String(outcome.expected || "").trim() || "A result you could collect on from the members who ran this.";
   const actual = String(outcome.actual || "").trim() || note || "It underperformed.";
-  const lead = outcome.lead || prior.primary || skills[0] || teacher;
+  const lead = chooseLead(outcome, skills, prior.primary) || teacher;
   const lesson = {
     id,
     kind: "outcome",

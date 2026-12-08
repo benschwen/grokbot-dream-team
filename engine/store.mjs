@@ -118,7 +118,10 @@ export function replay(catalog, events) {
   const closed = new Set();
   for (const event of events) {
     if (event.kind === "rule") {
-      if (event.ruleId) closed.add(event.ruleId);
+      if (event.ruleId) {
+        closed.add(event.ruleId);
+        state.pendingRules = (state.pendingRules || []).filter((rule) => rule.id !== event.ruleId);
+      }
       continue;
     }
     if (event.kind === "insight") {
@@ -180,6 +183,15 @@ export function persistInsight(catalog, insight, paths = dataPaths()) {
   appendEvent(paths.events, result.event);
   saveLearning(result.state, paths);
   return result;
+}
+
+/** Repair the snapshot from the log. Migrate a v1 state before reading, so an empty log cannot wipe it. */
+export function rebuildLearning(catalog, paths = dataPaths()) {
+  ensureMigrated(paths);
+  const events = readEvents(paths.events);
+  const state = replay(catalog, events);
+  saveLearning(state, paths);
+  return { state, events };
 }
 
 export function resolveRule(catalog, id, action, paths = dataPaths()) {

@@ -5,8 +5,8 @@ import { catalog } from "./catalog.mjs";
 import { checkMembers, scaffoldMember } from "./engine/members.mjs";
 import { buildReport } from "./engine/report.mjs";
 import { statsFor } from "./engine/stats.mjs";
-import { readEvents, replay } from "./engine/store.mjs";
-import { acceptedRules, dataPaths, desk, handle, learningState, saveLearning } from "./index.mjs";
+import { rebuildLearning } from "./engine/store.mjs";
+import { acceptedRules, dataPaths, desk, handle, learningState } from "./index.mjs";
 
 const ROOT = dirname(fileURLToPath(import.meta.url));
 
@@ -195,9 +195,7 @@ if (cmd === "learn") {
     console.error("learn accepts: rebuild");
     process.exit(1);
   }
-  const events = readEvents(paths.events);
-  const state = replay(catalog, events);
-  saveLearning(state, paths);
+  const { events } = rebuildLearning(catalog, paths);
   console.log(`rebuilt ${paths.state} from ${events.length} events`);
   process.exit(0);
 }

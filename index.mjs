@@ -68,6 +68,7 @@ export function handle(input = {}) {
       expected: input.expected,
       actual: input.actual,
       lead: input.lead,
+      explicitLead: Boolean(input.lead),
     };
     if (overlay === undefined && input.persist === false) {
       const learning = loadLearning(catalog, paths);
