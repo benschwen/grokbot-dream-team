@@ -38,6 +38,7 @@ function loadSkills(root) {
       pipelineOrder: raw.pipelineOrder,
       stage: raw.stage || "",
       handoffTo: raw.handoffTo || [],
+      semanticHints: raw.semanticHints || [],
       revenueJob: raw.revenueJob || "",
       handoff: raw.handoff || "",
       priorStrength: Number(raw.priorStrength ?? 4),

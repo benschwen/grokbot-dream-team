@@ -2,12 +2,14 @@
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname } from "node:path";
 import { catalog } from "../catalog.mjs";
+import { semanticIndex } from "./semantic.mjs";
 import { routeTask } from "./router.mjs";
 import { attachLessons, composeBrief } from "./brief.mjs";
 import { applyFeedback, emptyOverlay, hydrate, toOverlay } from "./learn.mjs";
 import {
   dataPaths,
   loadLearning,
+  learningOperation,
   persistFeedback,
   persistInsight,
   resolveRule,
@@ -35,6 +37,7 @@ export const STATE_PATH = dataPaths().state;
 
 export function desk(task, overlay, paths = dataPaths(), currentCatalog = catalog) {
   const learning = overlay === undefined ? loadLearning(currentCatalog, paths) : hydrate(currentCatalog, overlay);
+  if (overlay === undefined) learningOperation(paths, (store) => semanticIndex(currentCatalog, { store }));
   const decision = attachLessons(routeTask(currentCatalog, task, learning), learning);
   const brief = composeBrief(currentCatalog, decision, task);
   return { decision, brief, prompt: brief.prompt || "", learning };

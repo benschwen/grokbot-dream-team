@@ -23,7 +23,6 @@
     { "term": "quota", "w": 4 },
     { "term": "pipeline", "w": 3 },
     { "term": "sales team", "w": 3 },
-    { "term": "leads", "w": 3 },
     { "term": "inbound", "w": 2 }
   ],
   "negative": [{ "term": "webinar", "w": 3 }],
@@ -43,6 +42,7 @@
     "cold-email": "The first note is Kennedy's. Cardone owns touch two and after, and only if they have not said stop.",
     "performance": "Attach today to a number of conversations. A standard without a count is a mood."
   },
+  "semanticHints": ["Unanswered phone calls leave customer inquiries waiting. Assign call coverage, return missed calls, measure the initial response and book the next sales conversation."],
   "moves": [
     "Write the 10X target as math: revenue, observed close rate, conversations required, attempts required.",
     "Find the leaking stage. Do not 'do more marketing' if the leak is first contact.",

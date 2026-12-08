@@ -4,7 +4,9 @@
     "maxMembers": "catalog",
     "minScore": 3,
     "scoreRatio": 0.45,
-    "epsilon": 0.1
+    "epsilon": 0.1,
+    "semanticThreshold": 0.24,
+    "weights": { "keyword": 0.35, "semantic": 0.30, "prior": 0.15, "learned": 0.15, "lessons": 0.05 }
   },
   "lessons": [
     {
