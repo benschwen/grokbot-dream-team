@@ -119,7 +119,7 @@ export function applyFeedback(catalog, state, outcome) {
   const prior = outcome.replaying && outcome.taskTypes?.length && outcome.members?.length && outcome.lead
     ? { ordered: outcome.members, intents: outcome.taskTypes, primary: outcome.lead }
     : routeTask(catalog, outcome.task, state);
-  const skills = (outcome.skills?.length ? outcome.skills : outcome.members?.length ? outcome.members : prior.ordered).filter(Boolean);
+  const skills = [...new Set((outcome.skills?.length ? outcome.skills : outcome.members?.length ? outcome.members : prior.ordered).filter(Boolean))];
   const intents = outcome.taskTypes?.length ? outcome.taskTypes : prior.intents?.length ? prior.intents : ["general"];
   const win = Boolean(outcome.win);
   const step = win ? 0.35 : -0.25;
@@ -130,12 +130,17 @@ export function applyFeedback(catalog, state, outcome) {
     }
   }
 
-  if (skills.length >= 2) {
-    const pair = [...skills].sort().join("+");
-    const stat = { ...(next.pairStats[pair] || { wins: 0, losses: 0 }) };
-    if (win) stat.wins += 1;
-    else stat.losses += 1;
-    next.pairStats[pair] = stat;
+  const teammates = [...new Set(skills)].sort();
+  for (const intent of intents) {
+    for (const [index, skill] of teammates.entries()) {
+      for (const other of teammates.slice(index + 1)) {
+        const key = `${intent}:${skill}+${other}`;
+        const stat = { ...(next.pairStats[key] || { wins: 0, losses: 0 }) };
+        if (win) stat.wins += 1;
+        else stat.losses += 1;
+        next.pairStats[key] = stat;
+      }
+    }
   }
 
   const teacher = outcome.teacher && catalog.skills.some((skill) => skill.id === outcome.teacher)
@@ -166,18 +171,48 @@ export function applyFeedback(catalog, state, outcome) {
       ? `${nameOf(catalog, teacher)} to ${labelList(catalog, pupils.length ? pupils : skills)}: this shape won${revenue ? ` ($${revenue})` : ""}. ${note || "Keep the same mix when the job looks like this."}`
       : `${nameOf(catalog, teacher)} to ${labelList(catalog, pupils.length ? pupils : skills)}: this shape lost. ${note || "Change the promise, the proof, or the audience before running it again."}`,
   };
-  next.lessons.push(lesson);
+  if (!outcome.public) next.lessons.push(lesson);
 
   let suggestion = null;
-  if (!win && lead) {
-    const taskType = intents.find((intent) => intent !== "general") || intents[0] || "general";
-    suggestion = suggestRule(catalog, { id, at, taskType, member: lead, teacher, note, actual });
-    const index = next.pendingRules.findIndex((rule) => rule.member === suggestion.member && rule.taskType === suggestion.taskType);
-    if (index >= 0) {
-      suggestion.id = next.pendingRules[index].id;
-      next.pendingRules[index] = suggestion;
-    } else {
-      next.pendingRules.push(suggestion);
+  const taskType = intents.find((intent) => intent !== "general") || intents[0] || "general";
+  const recentStreak = (member) => {
+    let streak = 1;
+    const through = next.acceptedRules.findLast((rule) =>
+      rule.member === member && rule.taskType === taskType)?.throughOutcome;
+    for (const prior of [...next.outcomes].reverse()) {
+      if (prior.id === through) break;
+      if (prior.public || !prior.members.includes(member) || !prior.taskTypes.includes(taskType)) continue;
+      if (prior.win !== win) break;
+      streak += 1;
+    }
+    return streak;
+  };
+  if (!outcome.public) {
+    const owners = win ? [...new Set(skills)] : lead ? [lead, ...skills.filter((id) => id !== lead)] : skills;
+    for (const member of owners) {
+      const streak = recentStreak(member);
+      if ((win || member !== lead) && streak < 3) continue;
+      const rule = suggestRule(catalog, { id, at, taskType, member, teacher, note, actual });
+      if (member !== lead) rule.id += `-${member}`;
+      rule.streak = streak;
+      rule.confidence = streak / (streak + 1);
+      if ((outcome.tracked || streak >= 3) && taskType !== "general") {
+        const from = Number(catalog.skills.find(({ id }) => id === member)?.priors?.[taskType] || 0);
+        const to = Math.round(Math.min(1, Math.max(0, from + (win ? 0.05 : -0.05))) * 100) / 100;
+        if (from !== to) {
+          rule.edit = { from, to };
+          rule.delta = 0;
+          rule.text = `Change skills/${member}/member.json, priors.${taskType}, from ${from} to ${to} after ${streak} consecutive ${win ? "wins" : "losses"}.`;
+        } else if (win) continue;
+      }
+      const index = next.pendingRules.findIndex((prior) => prior.member === member && prior.taskType === taskType);
+      if (index >= 0) {
+        rule.id = next.pendingRules[index].id;
+        next.pendingRules[index] = rule;
+      } else {
+        next.pendingRules.push(rule);
+      }
+      suggestion ||= rule;
     }
   }
 
@@ -186,6 +221,8 @@ export function applyFeedback(catalog, state, outcome) {
     at,
     task: outcome.task,
     win,
+    public: Boolean(outcome.public),
+    tracked: Boolean(outcome.tracked),
     revenue,
     skills,
     members: skills,
@@ -195,7 +232,7 @@ export function applyFeedback(catalog, state, outcome) {
     taskTypes: intents,
     lead,
   };
-  if (!win) {
+  if (!win || outcome.expected !== undefined || outcome.actual !== undefined) {
     record.expected = expected;
     record.actual = actual;
   }

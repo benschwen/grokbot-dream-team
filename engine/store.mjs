@@ -7,6 +7,8 @@ import { fileURLToPath } from "node:url";
 import { applyFeedback, addInsight, emptyOverlay, hydrate, toOverlay } from "./learn.mjs";
 
 import { loadRules, readEvents, readJson } from "./storage-files.mjs";
+import { feedbackEvent, publicEventId } from "./public-learning.mjs";
+import { applyRuleEdit } from "./rule-edits.mjs";
 import { withStore } from "./storage.mjs";
 export { appendEvent, loadRules, readEvents, readJson, saveRules } from "./storage-files.mjs";
 
@@ -71,7 +73,7 @@ export function ensureMigrated(paths) {
     return legacy.length > 0;
   }
   const existing = readEvents(paths.events);
-  const imported = existing.some((event) => event.kind === "outcome" || event.kind === "miss");
+  const imported = existing.map(feedbackEvent).some((event) => event?.kind === "outcome" || event?.kind === "miss");
   if (!imported && legacy.length) {
     writeEvents(paths.events, [...existing, ...legacy]);
     return true;
@@ -82,7 +84,9 @@ export function ensureMigrated(paths) {
 export function replay(catalog, events) {
   let state = hydrate(catalog, emptyOverlay());
   const closed = new Set();
-  for (const event of events) {
+  for (const origin of events) {
+    const event = feedbackEvent(origin);
+    if (!event) continue;
     if (event.kind === "rule") {
       if (event.ruleId) {
         if (event.action === "accept" && event.rule) state.acceptedRules.push(event.rule);
@@ -105,6 +109,8 @@ export function replay(catalog, events) {
         note: event.note || "",
         members: event.members || event.skills,
         replaying: true,
+        tracked: event.tracked,
+        public: event.public,
         teacher: event.teacher,
         taskTypes: event.taskTypes || event.intents,
         expected: event.expected,
@@ -125,6 +131,10 @@ function eventsFor(paths, store) {
   const privateEvents = store.query();
   if (!paths.publicEvents) return privateEvents;
   const known = new Set(privateEvents.map(eventId));
+  for (const origin of privateEvents) {
+    const event = feedbackEvent(origin);
+    if (event?.id) known.add(publicEventId(event.id));
+  }
   const publicEvents = readEvents(paths.publicEvents).filter((event) => !known.has(eventId(event)));
   return publicEvents.length ? [...publicEvents, ...privateEvents].sort((a, b) =>
     String(a.at || "").localeCompare(String(b.at || ""))) : privateEvents;
@@ -140,7 +150,7 @@ function initialize(paths, store) {
     if (store.get("initialized")) return;
     const legacyOverlay = readJson(paths.state, emptyOverlay());
     const legacyEvents = readEvents(paths.events);
-    if (!legacyEvents.some(({ kind }) => kind === "outcome" || kind === "miss")) {
+    if (!legacyEvents.map(feedbackEvent).some((event) => event?.kind === "outcome" || event?.kind === "miss")) {
       legacyEvents.push(...(legacyOverlay.outcomes || []).map(eventFromLegacy));
     }
     for (const event of legacyEvents) store.appendEvent({ ...event, id: eventId(event) });
@@ -178,9 +188,13 @@ function saveState(store, state) {
   store.updateIndexes?.(state);
 }
 
-function writeLearning(catalog, paths, operation) {
+export function readLearningEvents(paths = dataPaths()) {
+  return learningOperation(paths, (store) => eventsFor(paths, store));
+}
+
+export function writeLearning(catalog, paths, operation) {
   return learningOperation(paths, (store) => store.transaction(() =>
-    operation(store, currentLearning(catalog, paths, store))));
+    operation(store, { ...currentLearning(catalog, paths, store), saveState: (state) => saveState(store, state) })));
 }
 
 export function persistFeedback(catalog, outcome, paths = dataPaths()) {
@@ -203,10 +217,11 @@ export function persistInsight(catalog, insight, paths = dataPaths()) {
 
 /** Rebuild derived state and indexes from private history and public JSONL. */
 export function rebuildLearning(catalog, paths = dataPaths()) {
-  return writeLearning(catalog, paths, (store, result) => {
+  return writeLearning(catalog, paths, (store, { state, events }) => {
     store.indexCatalog?.(catalog);
-    saveState(store, result.state);
-    return result;
+    store.rebuildArtifacts?.();
+    saveState(store, state);
+    return { state, events };
   });
 }
 
@@ -215,7 +230,10 @@ export function resolveRule(catalog, id, action, paths = dataPaths()) {
     const pending = (state.pendingRules || []).find((rule) => rule.id === id);
     if (!pending) return { ok: false, error: `No pending rule ${id}` };
     const at = new Date().toISOString();
-    const rule = action === "accept" ? { ...pending, status: "accepted", acceptedAt: at } : pending;
+    const throughOutcome = state.outcomes.findLast((outcome) => !outcome.public
+      && outcome.members.includes(pending.member) && outcome.taskTypes.includes(pending.taskType))?.id;
+    const rule = action === "accept" ? { ...pending, status: "accepted", acceptedAt: at, throughOutcome } : pending;
+    if (action === "accept") applyRuleEdit(catalog, rule);
     store.appendEvent({ id: randomUUID(), kind: "rule", action, ruleId: id, at, rule });
     if (action === "accept") state.acceptedRules.push(rule);
     state.pendingRules = state.pendingRules.filter((item) => item.id !== id);

@@ -64,9 +64,13 @@ then record what happened so the next route changes.
   node cli.mjs rules
   node cli.mjs rules accept <id>
   node cli.mjs rules dismiss <id>
+  node cli.mjs rules auto [--threshold 0.8]
   node cli.mjs member new <id> --name "<Name>" --role "<Role>"
   node cli.mjs member check
   node cli.mjs learn rebuild
+  node cli.mjs track --kind post --platform <platform> --task "<task>" --expect views=1000
+  node cli.mjs measure <id> --actual views=230
+  node cli.mjs export --public
   node cli.mjs embed reindex
   node cli.mjs search semantic "<task>"
   node cli.mjs fn list
@@ -124,6 +128,11 @@ const views = {
     }
   },
   "rules.accept": ({ rule }) => console.log(`accept ${rule.id}\n${rule.text}`),
+  "rules.auto": ({ accepted }) => {
+    for (const rule of accepted) console.log(`accept ${rule.id}
+${rule.text}`);
+    if (!accepted.length) console.log("No rules met the confidence threshold.");
+  },
   "rules.dismiss": ({ rule }) => console.log(`dismiss ${rule.id}\n${rule.text}`),
   "member.new": ({ dir, id }) => {
     console.log(`created ${dir}`);
@@ -144,6 +153,12 @@ const views = {
   "playbook.list": (books) => {
     for (const book of books) console.log(`${book.id}\t${book.lead}\t${(book.members || []).join(",")}\t${book.title}`);
   },
+  track: ({ artifact }) => console.log(`tracked ${artifact.id} (${artifact.expectedMetric}=${artifact.expectedValue})`),
+  measure: ({ artifact, feedback, repeated }) => {
+    console.log(`${artifact.id} ${artifact.status}: ${artifact.expectedMetric}=${artifact.actualValue}`);
+    if (!repeated && feedback?.suggestion) console.log(`suggested rule ${feedback.suggestion.id}: ${feedback.suggestion.text}`);
+  },
+  "export.public": ({ jsonl }) => { process.stdout.write(jsonl); },
   "embed.reindex": ({ chunks, provider }) => console.log(`indexed ${chunks} chunks (${provider})`),
   "search.semantic": (rows) => {
     for (const row of rows) console.log(`${row.ownerType}	${row.ownerId}	${row.score.toFixed(3)}	${row.text}`);
@@ -179,6 +194,21 @@ function command({ flags, opts, positionals: [cmd, sub, ...rest] }) {
     if (taskType) args.taskType = taskType;
     return ["insight", args];
   }
+  if (cmd === "track") {
+    const args = { kind: opts.kind, platform: opts.platform, task: opts.task, expect: opts.expect };
+    if (opts["loss-ratio"]) args.lossRatio = Number(opts["loss-ratio"]);
+    if (opts.members) args.members = opts.members.split(",").map((id) => id.trim()).filter(Boolean);
+    return ["track", args];
+  }
+  if (cmd === "measure") {
+    const args = { id: sub, actual: opts.actual };
+    if (opts.note) args.note = opts.note;
+    return ["measure", args];
+  }
+  if (cmd === "export") {
+    if (!flags.has("public")) throw new Error("Pass --public to export anonymized learning.");
+    return ["export.public", { public: true }];
+  }
   if (cmd === "search" && sub === "semantic") {
     return ["search.semantic", { task: (opts.task || rest.join(" ")).trim() }];
   }
@@ -188,6 +218,7 @@ function command({ flags, opts, positionals: [cmd, sub, ...rest] }) {
     if (opts.role !== undefined) args.role = opts.role;
     return ["member.new", args];
   }
+  if (cmd === "rules" && sub === "auto") return ["rules.auto", opts.threshold ? { threshold: Number(opts.threshold) } : {}];
   if (cmd === "rules" && ["accept", "dismiss"].includes(sub)) return [`rules.${sub}`, { id: rest[0] }];
   if (["member", "learn", "rules", "embed"].includes(cmd) && sub) {
     const name = `${cmd}.${sub}`;

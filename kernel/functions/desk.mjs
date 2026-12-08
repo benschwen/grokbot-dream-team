@@ -51,9 +51,32 @@ for (const action of ["accept", "dismiss"]) {
   register({
     name: `rules.${action}`, description: `${action} a pending rule.`, sideEffects: "write",
     input: object({ id: string }, ["id"]), output: { type: "object" },
-    handler: ({ id }, context) => handle({ mode: "rule", action, id, paths: context.paths }, context.catalog),
+    handler: ({ id }, context) => {
+      const result = handle({ mode: "rule", action, id, paths: context.paths }, context.catalog);
+      if (result.ok && action === "accept" && result.rule.edit) context.reloadCatalog(loadCatalog(context.root));
+      return result;
+    },
   });
 }
+register({
+  name: "rules.auto", description: "Accept repeated-outcome edits above a confidence threshold.", sideEffects: "write",
+  input: object({ threshold: number }), output: { type: "object" },
+  handler: ({ threshold = 0.8 }, context) => {
+    if (threshold < 0.75 || threshold > 1) throw new Error("The threshold must be between 0.75 and 1.");
+    const pending = learningState(context.paths, context.catalog).pendingRules
+      .filter((rule) => rule.edit && rule.confidence >= threshold);
+    let catalog = context.catalog;
+    const accepted = [];
+    for (const rule of pending) {
+      const result = handle({ mode: "rule", action: "accept", id: rule.id, paths: context.paths }, catalog);
+      if (!result.ok) throw new Error(result.error);
+      accepted.push(result.rule);
+      catalog = loadCatalog(context.root);
+      context.reloadCatalog(catalog);
+    }
+    return { accepted };
+  },
+});
 register({
   name: "member.new", description: "Scaffold a member.", sideEffects: "write",
   input: object({ id: string, name: text, role: text }, ["id"]), output: { type: "object" },
