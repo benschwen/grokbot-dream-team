@@ -3,6 +3,8 @@
   "name": "Russell Brunson",
   "role": "Funnels",
   "pipelineOrder": 40,
+  "stage": "funnel",
+  "handoffTo": ["garyvee", "belfort"],
   "revenueJob": "Build the path of yeses: bait, frontend, core, backend, continuity — each rung earning the next.",
   "handoff": "GaryVee for attention into the hook, Belfort for the call at the top of the ladder.",
   "priorStrength": 4,

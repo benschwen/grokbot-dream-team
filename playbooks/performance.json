@@ -4,6 +4,7 @@
   "label": "Performance",
   "taskTypes": ["performance"],
   "lead": "robbins",
+  "stages": ["follow-through", "sales"],
   "members": ["robbins", "cardone"],
   "signals": ["procrastinat", "stuck", "mindset", "priming", "not doing", "discipline", "standards", "afraid", "six human needs"],
   "steps": [

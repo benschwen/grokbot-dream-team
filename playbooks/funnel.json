@@ -4,6 +4,7 @@
   "label": "Funnel",
   "taskTypes": ["funnel"],
   "lead": "brunson",
+  "stages": ["funnel", "offer"],
   "members": ["brunson", "hormozi", "kennedy"],
   "signals": ["funnel", "webinar", "value ladder", "tripwire", "dream 100", "hook story", "challenge", "epiphany", "lead squeeze"],
   "steps": [

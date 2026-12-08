@@ -3,6 +3,8 @@
   "name": "Dan Kennedy",
   "role": "Direct response",
   "pipelineOrder": 30,
+  "stage": "copy",
+  "handoffTo": ["brunson", "garyvee"],
   "revenueJob": "Turn the offer into one measurable message for one market, with a deadline, a response device, and math that kills losers.",
   "handoff": "Brunson to put the control inside a funnel, GaryVee to get it seen in native formats.",
   "priorStrength": 4,

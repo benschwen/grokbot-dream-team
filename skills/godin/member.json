@@ -3,6 +3,8 @@
   "name": "Seth Godin",
   "role": "Marketing",
   "pipelineOrder": 10,
+  "stage": "strategy",
+  "handoffTo": ["hormozi"],
   "revenueJob": "Pick the smallest group that will spread a promise worth keeping, so the rest of the team is not shouting at everyone.",
   "handoff": "Hormozi, to price a promise this audience will repeat.",
   "priorStrength": 4,

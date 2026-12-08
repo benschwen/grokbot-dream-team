@@ -4,6 +4,7 @@
   "label": "Growth",
   "taskTypes": ["growth"],
   "lead": "hormozi",
+  "stages": ["offer", "strategy"],
   "members": ["hormozi", "kennedy", "godin"],
   "signals": ["scale", "scaling", "ad spend", "buy ads", "more traffic", "grow the"],
   "steps": [

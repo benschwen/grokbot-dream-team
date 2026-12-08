@@ -3,6 +3,8 @@
   "name": "Jordan Belfort",
   "role": "Sales psychology",
   "pipelineOrder": 60,
+  "stage": "sales",
+  "handoffTo": ["cardone", "robbins"],
   "revenueJob": "Run the live conversation so a qualified buyer reaches honest certainty and makes a decision.",
   "handoff": "Cardone for the next ten conversations. Robbins if the rep will not get on the call.",
   "priorStrength": 4,

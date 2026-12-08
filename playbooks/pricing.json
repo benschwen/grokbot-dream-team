@@ -4,6 +4,7 @@
   "label": "Pricing",
   "taskTypes": ["pricing"],
   "lead": "hormozi",
+  "stages": ["offer", "copy"],
   "members": ["hormozi", "kennedy"],
   "signals": ["pricing", "price", "discount", "raise the price", "too expensive"],
   "steps": [

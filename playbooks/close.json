@@ -4,6 +4,7 @@
   "label": "Live close",
   "taskTypes": ["close"],
   "lead": "belfort",
+  "stages": ["sales"],
   "members": ["belfort", "cardone", "robbins"],
   "signals": ["objection", "think about it", "need to think", "sales call", "tonality", "straight line", "closing", "three tens", "looping"],
   "steps": [

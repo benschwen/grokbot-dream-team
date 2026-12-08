@@ -20,7 +20,7 @@ function parseArgs(argv) {
   return { flags, opts, positionals };
 }
 
-function printDecision(packed) {
+function printDecision(packed, { explain } = {}) {
   const { decision } = packed;
   console.log(`mode: ${decision.mode}`);
   console.log(`lead: ${decision.primary}`);
@@ -34,6 +34,12 @@ function printDecision(packed) {
   }
   console.log("why:");
   for (const id of decision.ordered) console.log(`  ${id}: ${decision.reasons[id]}`);
+  if (explain) {
+    for (const id of decision.ordered) {
+      const part = decision.why[id];
+      console.log(`  ${id}: ${part.stage}; picked ${part.picked.join(", ")}; ${JSON.stringify(part)}`);
+    }
+  }
   if (decision.warnings.length) {
     console.log("warnings:");
     for (const warning of decision.warnings) console.log(`  - ${warning}`);
@@ -214,7 +220,7 @@ function run(argv) {
   }
   if (generic) return 0;
   if (name === "feedback" && !args.note) console.error("Add a --note so the next route can learn. Weights still moved.");
-  return views[name](result.data) || 0;
+  return views[name](result.data, { explain: parsed.flags.has("explain") }) || 0;
 }
 
 try {

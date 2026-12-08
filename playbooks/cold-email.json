@@ -4,6 +4,7 @@
   "label": "Cold email",
   "taskTypes": ["cold-email"],
   "lead": "kennedy",
+  "stages": ["copy", "strategy"],
   "members": ["kennedy", "godin", "hormozi"],
   "signals": ["cold email", "cold outreach", "outbound email", "prospecting email", "first touch email"],
   "steps": [
