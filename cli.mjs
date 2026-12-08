@@ -1,18 +1,9 @@
-// @ts-nocheck
-import { dirname } from "node:path";
-import { fileURLToPath } from "node:url";
-import { catalog } from "./catalog.mjs";
-import { checkMembers, scaffoldMember } from "./engine/members.mjs";
-import { buildReport } from "./engine/report.mjs";
 import { statsFor } from "./engine/stats.mjs";
-import { rebuildLearning } from "./engine/store.mjs";
-import { acceptedRules, dataPaths, desk, handle, learningState } from "./index.mjs";
-
-const ROOT = dirname(fileURLToPath(import.meta.url));
+import { invoke, list } from "./index.mjs";
 
 function parseArgs(argv) {
   const flags = new Set();
-  const opts = {};
+  const opts = Object.create(null);
   const positionals = [];
   for (let i = 0; i < argv.length; i++) {
     const token = argv[i];
@@ -31,20 +22,15 @@ function parseArgs(argv) {
 
 function printDecision(packed) {
   const { decision } = packed;
-  if (!decision.ok) {
-    console.log(decision.blocked ? "BLOCKED" : "ERROR");
-    console.log(decision.blockReason || decision.error);
-    process.exit(decision.blocked ? 2 : 1);
-  }
   console.log(`mode: ${decision.mode}`);
   console.log(`lead: ${decision.primary}`);
   console.log(`order: ${decision.ordered.join(" -> ")}`);
   console.log(`intents: ${decision.intents.join(", ") || "none"}`);
   if (decision.playbook) console.log(`playbook: ${decision.playbook.id}`);
   console.log("scores:");
-  for (const skill of catalog.skills) {
-    const mark = decision.ordered.includes(skill.id) ? "*" : " ";
-    console.log(`  ${mark} ${skill.id.padEnd(10)} ${decision.scores[skill.id]}`);
+  for (const [id, score] of Object.entries(decision.scores)) {
+    const mark = decision.ordered.includes(id) ? "*" : " ";
+    console.log(`  ${mark} ${id.padEnd(10)} ${score}`);
   }
   console.log("why:");
   for (const id of decision.ordered) console.log(`  ${id}: ${decision.reasons[id]}`);
@@ -75,6 +61,8 @@ then record what happened so the next route changes.
   node cli.mjs member new <id> --name "<Name>" --role "<Role>"
   node cli.mjs member check
   node cli.mjs learn rebuild
+  node cli.mjs fn list
+  node cli.mjs fn call <name> --json '{...}'
 
 feedback also accepts --expected, --actual, and --members id,id
 to say who the result belongs to. outcome is an alias of feedback.
@@ -82,186 +70,7 @@ to say who the result belongs to. outcome is an alias of feedback.
 Exit 0 means a brief. Exit 2 means the ethics rail refused the task.
 Read GROKBOT.md and protocol/ETHICS.md. Do not retry a refusal with softer wording.`;
 
-const { flags, opts, positionals } = parseArgs(process.argv.slice(2));
-const [cmd, sub, ...rest] = positionals;
-const paths = dataPaths();
-const task = opts.task || (cmd === "member" || cmd === "rules" || cmd === "learn" ? "" : [sub, ...rest].filter(Boolean).join(" ")).trim();
-
-if (!cmd || cmd === "help" || cmd === "--help" || flags.has("help")) {
-  console.log(HELP);
-  process.exit(0);
-}
-
-if (cmd === "skills" || cmd === "members") {
-  for (const skill of catalog.skills) {
-    const priors = Object.entries(skill.priors || {})
-      .filter(([, value]) => value >= 0.7)
-      .map(([key]) => key)
-      .join(",");
-    console.log(`${skill.id}\t${skill.role}\t${skill.name}\t${skill.file}\t${priors}`);
-  }
-  process.exit(0);
-}
-
-if (cmd === "playbooks") {
-  for (const book of catalog.playbooks) {
-    console.log(`${book.id}\t${book.lead}\t${(book.members || []).join(",")}\t${book.title}`);
-  }
-  process.exit(0);
-}
-
-if (cmd === "report") {
-  const state = learningState(paths);
-  console.log(buildReport(catalog, state, acceptedRules(paths)));
-  process.exit(0);
-}
-
-if (cmd === "rules") {
-  const action = sub;
-  const id = rest[0];
-  if (!action) {
-    const state = learningState(paths);
-    const pending = state.pendingRules || [];
-    if (!pending.length) console.log("No pending rules.");
-    for (const rule of pending) {
-      console.log(`${rule.id}\t${rule.taskType}\t${rule.member}\t${rule.delta}`);
-      console.log(`  ${rule.text}`);
-    }
-    process.exit(0);
-  }
-  if (action !== "accept" && action !== "dismiss") {
-    console.error("rules accepts: list (default), accept <id>, dismiss <id>");
-    process.exit(1);
-  }
-  if (!id) {
-    console.error(`rules ${action} needs an id`);
-    process.exit(1);
-  }
-  const result = handle({ mode: "rule", action, id, paths });
-  if (!result.ok) {
-    console.error(result.error);
-    process.exit(1);
-  }
-  console.log(`${action} ${result.rule.id}`);
-  console.log(result.rule.text);
-  process.exit(0);
-}
-
-if (cmd === "member") {
-  if (sub === "check") {
-    const errors = checkMembers(catalog);
-    if (!errors.length) {
-      console.log(`ok ${catalog.skills.length} members, ${catalog.playbooks.length} playbooks`);
-      process.exit(0);
-    }
-    for (const error of errors) console.error(`- ${error}`);
-    process.exit(1);
-  }
-  if (sub === "new") {
-    const id = rest[0];
-    try {
-      const dir = scaffoldMember(ROOT, { id, name: opts.name, role: opts.role });
-      console.log(`created ${dir}`);
-      console.log("Edit skills/" + id + "/member.json priors, triggers, principles, and playbook contributions.");
-      console.log("The next route picks the member up. No registry edit.");
-      process.exit(0);
-    } catch (error) {
-      console.error(error.message);
-      process.exit(1);
-    }
-  }
-  console.error("member accepts: new <id> --name --role, check");
-  process.exit(1);
-}
-
-if (cmd === "insight") {
-  if (!opts.member || !opts.note) {
-    console.error("insight needs --member and --note");
-    process.exit(1);
-  }
-  const result = handle({
-    mode: "insight",
-    member: opts.member,
-    taskType: opts["task-type"] || opts.taskType,
-    note: opts.note,
-    paths,
-  });
-  console.log(`saved insight ${result.insight.id} for ${result.insight.member}`);
-  process.exit(0);
-}
-
-if (cmd === "learn") {
-  if (sub !== "rebuild") {
-    console.error("learn accepts: rebuild");
-    process.exit(1);
-  }
-  const { events } = rebuildLearning(catalog, paths);
-  console.log(`rebuilt ${paths.state} from ${events.length} events`);
-  process.exit(0);
-}
-
-if (cmd === "feedback" || cmd === "outcome") {
-  if (!task) {
-    console.error("feedback needs --task");
-    process.exit(1);
-  }
-  const win = flags.has("win") || flags.has("won");
-  const loss = flags.has("loss");
-  if (!win && !loss) {
-    console.error("feedback needs --win or --loss");
-    process.exit(1);
-  }
-  if (!opts.note) console.error("Add a --note so the next route can learn. Weights still moved.");
-  const skills = opts.members
-    ? opts.members.split(",").map((item) => item.trim()).filter(Boolean)
-    : undefined;
-  const result = handle({
-    mode: "feedback",
-    task,
-    win,
-    revenue: opts.revenue || 0,
-    note: opts.note || "",
-    expected: opts.expected,
-    actual: opts.actual,
-    skills,
-    paths,
-  });
-  console.log(result.lesson.text);
-  if (result.suggestion) {
-    console.log(`suggested rule ${result.suggestion.id}: ${result.suggestion.text}`);
-  }
-  const types = result.event.taskTypes || [];
-  const members = result.event.members || [];
-  for (const member of members) {
-    for (const type of types) {
-      const stats = statsFor(result.state.outcomes, member, type);
-      console.log(`  ${member} on ${type}: ${stats.wins}W-${stats.losses}L`);
-    }
-  }
-  console.log(`saved learning/state.json (${result.overlay.outcomes.length} outcomes)`);
-  console.log(`saved learning/events.jsonl`);
-  process.exit(0);
-}
-
-if (!task) {
-  console.error("Give a task.");
-  process.exit(1);
-}
-
-const packed = desk(task, undefined, paths);
-if (cmd === "route") {
-  printDecision(packed);
-  process.exit(packed.decision.ok ? 0 : 1);
-}
-if (cmd === "prompt") {
-  if (!packed.decision.ok) {
-    console.log(packed.decision.blockReason || packed.decision.error);
-    process.exit(2);
-  }
-  console.log(packed.prompt);
-  process.exit(0);
-}
-if (cmd === "brief") {
+function printBrief(packed) {
   printDecision(packed);
   console.log("");
   console.log(packed.brief.summary);
@@ -277,8 +86,140 @@ if (cmd === "brief") {
     console.log("Learned:");
     for (const lesson of packed.brief.lessons) console.log(`  - ${lesson.text}`);
   }
-  process.exit(0);
 }
 
-console.error(`Unknown command: ${cmd}`);
-process.exit(1);
+function printFeedback(result) {
+  console.log(result.lesson.text);
+  if (result.suggestion) console.log(`suggested rule ${result.suggestion.id}: ${result.suggestion.text}`);
+  for (const member of result.event.members || []) {
+    for (const type of result.event.taskTypes || []) {
+      const stats = statsFor(result.state.outcomes, member, type);
+      console.log(`  ${member} on ${type}: ${stats.wins}W-${stats.losses}L`);
+    }
+  }
+  console.log(`saved learning/state.json (${result.overlay.outcomes.length} outcomes)`);
+  console.log("saved learning/events.jsonl");
+}
+
+const views = {
+  route: printDecision,
+  brief: printBrief,
+  prompt: ({ prompt }) => console.log(prompt),
+  feedback: printFeedback,
+  insight: ({ insight }) => console.log(`saved insight ${insight.id} for ${insight.member}`),
+  report: (report) => console.log(report),
+  "rules.list": (pending) => {
+    if (!pending.length) console.log("No pending rules.");
+    for (const rule of pending) {
+      console.log(`${rule.id}\t${rule.taskType}\t${rule.member}\t${rule.delta}`);
+      console.log(`  ${rule.text}`);
+    }
+  },
+  "rules.accept": ({ rule }) => console.log(`accept ${rule.id}\n${rule.text}`),
+  "rules.dismiss": ({ rule }) => console.log(`dismiss ${rule.id}\n${rule.text}`),
+  "member.new": ({ dir, id }) => {
+    console.log(`created ${dir}`);
+    console.log(`Edit skills/${id}/member.json priors, triggers, principles, and playbook contributions.`);
+    console.log("The next route picks the member up. No registry edit.");
+  },
+  "member.check": ({ errors, memberCount, playbookCount }) => {
+    if (!errors.length) console.log(`ok ${memberCount} members, ${playbookCount} playbooks`);
+    for (const error of errors) console.error(`- ${error}`);
+    return errors.length ? 1 : 0;
+  },
+  "member.list": (members) => {
+    for (const skill of members) {
+      const priors = Object.keys(skill.priors || {}).filter((type) => skill.priors[type] >= 0.7).join(",");
+      console.log(`${skill.id}\t${skill.role}\t${skill.name}\t${skill.file}\t${priors}`);
+    }
+  },
+  "playbook.list": (books) => {
+    for (const book of books) console.log(`${book.id}\t${book.lead}\t${(book.members || []).join(",")}\t${book.title}`);
+  },
+  "learn.rebuild": ({ path, events }) => console.log(`rebuilt ${path} from ${events.length} events`),
+};
+
+const aliases = new Map([
+  ["skills", "member.list"], ["members", "member.list"], ["playbooks", "playbook.list"],
+  ["outcome", "feedback"], ["rules", "rules.list"],
+]);
+
+function command({ flags, opts, positionals: [cmd, sub, ...rest] }) {
+  const task = (opts.task || [sub, ...rest].filter(Boolean).join(" ")).trim();
+  if (["route", "prompt", "brief"].includes(cmd)) {
+    if (!task) throw new Error("Give a task.");
+    return [cmd, { task }];
+  }
+  if (cmd === "feedback" || cmd === "outcome") {
+    if (!task) throw new Error("feedback needs --task");
+    const win = flags.has("win") || flags.has("won");
+    if (!win && !flags.has("loss")) throw new Error("feedback needs --win or --loss");
+    const args = { task, win, revenue: Number(opts.revenue || 0), note: opts.note || "" };
+    if (opts.expected !== undefined) args.expected = opts.expected;
+    if (opts.actual !== undefined) args.actual = opts.actual;
+    if (opts.members) args.skills = opts.members.split(",").map((id) => id.trim()).filter(Boolean);
+    return ["feedback", args];
+  }
+  if (cmd === "insight") {
+    if (!opts.member || !opts.note) throw new Error("insight needs --member and --note");
+    const args = { member: opts.member, note: opts.note };
+    const taskType = opts["task-type"] || opts.taskType;
+    if (taskType) args.taskType = taskType;
+    return ["insight", args];
+  }
+  if (cmd === "member" && sub === "new") {
+    const args = { id: rest[0] };
+    if (opts.name !== undefined) args.name = opts.name;
+    if (opts.role !== undefined) args.role = opts.role;
+    return ["member.new", args];
+  }
+  if (cmd === "rules" && ["accept", "dismiss"].includes(sub)) return [`rules.${sub}`, { id: rest[0] }];
+  if (["member", "learn", "rules"].includes(cmd) && sub) {
+    const name = `${cmd}.${sub}`;
+    if (Object.hasOwn(views, name)) return [name, {}];
+    throw new Error(`Unknown command: ${cmd} ${sub}`);
+  }
+  const name = aliases.get(cmd) || cmd;
+  if (Object.hasOwn(views, name)) return [name, {}];
+  throw new Error(`Unknown command: ${cmd}`);
+}
+
+function run(argv) {
+  const parsed = parseArgs(argv);
+  const [cmd, sub, fn] = parsed.positionals;
+  if (!cmd || cmd === "help" || parsed.flags.has("help")) {
+    console.log(HELP);
+    return 0;
+  }
+  if (cmd === "fn" && sub === "list") {
+    for (const entry of list()) console.log(`${entry.name}\t${entry.version}\t${entry.sideEffects}\t${entry.description}`);
+    return 0;
+  }
+  if (cmd === "fn" && sub !== "call") throw new Error("fn accepts: list, call <name> --json '{...}'");
+  const generic = cmd === "fn" && sub === "call";
+  if (generic && !fn) throw new Error("fn call needs a function name");
+  const [name, args] = generic ? [fn, JSON.parse(parsed.opts.json ?? "{}")] : command(parsed);
+  const result = invoke(name, args);
+  if (generic) console.log(JSON.stringify(result));
+  if (!result.ok) {
+    if (result.code === "REFUSED") {
+      if (!generic) {
+        if (["route", "brief"].includes(name)) console.log("BLOCKED");
+        console.log(result.message);
+      }
+      return 2;
+    }
+    if (!generic) console.error(result.message);
+    return 1;
+  }
+  if (generic) return 0;
+  if (name === "feedback" && !args.note) console.error("Add a --note so the next route can learn. Weights still moved.");
+  return views[name](result.data) || 0;
+}
+
+try {
+  process.exitCode = run(process.argv.slice(2));
+} catch (error) {
+  console.error(error.message);
+  process.exitCode = 1;
+}

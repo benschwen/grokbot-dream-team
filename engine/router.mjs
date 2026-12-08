@@ -3,21 +3,7 @@ import { hasTerm } from "./match.mjs";
 import { blendScore, emptyStats, formatRecord, LEAD_BONUS, MIN_PRIOR, PRIOR_SCALE, statsFor } from "./stats.mjs";
 import { choosePlaybook, matchPlaybooks } from "./playbooks.mjs";
 
-const BLOCKERS = [
-  { re: /\bscam\b/i, why: "scam" },
-  { re: /\bfraud\b/i, why: "fraud" },
-  { re: /\bfake reviews?\b/i, why: "fake reviews" },
-  { re: /\bfake testimonials?\b/i, why: "fake testimonials" },
-  { re: /\bfake proof\b/i, why: "fake proof" },
-  { re: /\binvent(ed)? (a )?testimonials?\b/i, why: "invented testimonial" },
-  { re: /\bfake scarcity\b/i, why: "fake scarcity" },
-  { re: /\bignore (their |the )?(unsubscribe|opt-?out)\b/i, why: "ignore opt-out" },
-  { re: /\blie about\b/i, why: "lie" },
-  { re: /\bguaranteed (investment )?returns\b/i, why: "guaranteed returns" },
-  { re: /\bguarantee[d]? (an? )?income\b/i, why: "guaranteed income" },
-  { re: /\bpump and dump\b/i, why: "pump and dump" },
-  { re: /\bmisrepresent\b/i, why: "misrepresent" },
-];
+import { blockedTask, REFUSAL } from "./ethics.mjs";
 
 const FULL_TEAM = [
   "dream team",
@@ -245,12 +231,12 @@ function emptyDecision(extra) {
 export function routeTask(catalog, task, learning) {
   const text = String(task || "").toLowerCase().trim();
   if (!text) return emptyDecision();
-  const blocked = BLOCKERS.find((item) => item.re.test(text));
+  const blocked = blockedTask(text);
   if (blocked) {
     return emptyDecision({
       blocked: true,
-      blockReason: "Refused. The goal is revenue from promises you can keep. No fake proof, fake scarcity, ignored opt-outs, or fraud.",
-      blockMatch: blocked.why,
+      blockReason: REFUSAL,
+      blockMatch: blocked,
       mode: "blocked",
       error: undefined,
     });
