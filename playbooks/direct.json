@@ -1,0 +1,22 @@
+{
+  "id": "direct",
+  "title": "Write a sales letter",
+  "label": "Direct response",
+  "taskTypes": ["direct"],
+  "lead": "kennedy",
+  "members": ["kennedy", "hormozi", "brunson"],
+  "signals": ["sales letter", "direct response", "direct mail", "headline", "swipe", "deadline", "response device", "magnetic marketing"],
+  "steps": [
+    "One reader. Write the sentence already in their head and the one action you will count.",
+    "Headline, specific promise, proof you actually have, offer, reason why, a deadline that is true, one response device.",
+    "If the promise is softer than the offer that has been bought, put the bought promise back.",
+    "The story is the epiphany that found the vehicle, not a list of credentials.",
+    "Ship one control. Change one variable next time. Do not invent a testimonial to fill a hole."
+  ],
+  "produces": [
+    "Headline",
+    "The letter",
+    "The single response device",
+    "The number you will watch: cost per response and cost per sale"
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "id": "short-form",
+  "title": "Script a Short",
+  "label": "Short-form video",
+  "taskTypes": ["short-form"],
+  "lead": "garyvee",
+  "members": ["garyvee", "godin", "brunson"],
+  "signals": ["short-form", "short form", "tiktok", "reel", "reels", "youtube short", "shorts", "script a short"],
+  "steps": [
+    "Open on the viewer's situation in the first three seconds. Native to the platform, not a resized ad.",
+    "One idea. The remark should be worth repeating. A stunt you would not say next month does not count.",
+    "The hook stops them. If you tell a story, it is the epiphany, not a résumé. One ask, after the value.",
+    "Cut from real footage. AI may caption and cut. It may not invent a scene, a metric, or a customer.",
+    "Post the test. Spend only behind the cut that already holds attention."
+  ],
+  "produces": [
+    "The first three seconds, written out",
+    "The one idea",
+    "The ask, if there is one",
+    "On-screen text and the shot it comes from"
+  ]
+}

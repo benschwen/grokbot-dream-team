@@ -1,0 +1,22 @@
+{
+  "id": "growth",
+  "title": "Scale what already sells",
+  "label": "Growth",
+  "taskTypes": ["growth"],
+  "lead": "hormozi",
+  "members": ["hormozi", "kennedy", "godin"],
+  "signals": ["scale", "scaling", "ad spend", "buy ads", "more traffic", "grow the"],
+  "steps": [
+    "Has a buyer who is not doing you a favor paid this price? If not, do not scale. Fix the offer.",
+    "Would a peer repeat the promise? If not, traffic makes the weakness famous.",
+    "Market, message, media, math. Allowable acquisition cost from gross profit. One control. One variable.",
+    "More of the channel that already pays, then better, then a new channel. Not three new channels at once.",
+    "Every new dollar needs a number: cost per response, cost per sale, collected cash. Hope is not a channel."
+  ],
+  "produces": [
+    "The evidence someone paid, or a stop",
+    "The control you will scale",
+    "Allowable cost and the number you will watch",
+    "The one channel getting more, not a new menu"
+  ]
+}

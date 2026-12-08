@@ -134,7 +134,9 @@ export function composeBrief(catalog, decision, task) {
       ? "No lane was obvious, so the desk starts at who it is for, what they buy, and a message you can measure."
       : decision.mode === "full-team"
         ? "Full desk. Each skill does its job in pipeline order. Do not let the loudest one skip the offer."
-        : `${byId[decision.primary].name} leads. ${sections.length === 1 ? "One skill is enough." : "Support stays in its lane."}`;
+        : decision.playbook
+          ? `${byId[decision.primary].name} leads ${decision.playbook.title}. ${sections.length === 1 ? "One member is enough." : "The others stay in their lane."}`
+          : `${byId[decision.primary].name} leads. ${sections.length === 1 ? "One skill is enough." : "Support stays in its lane."}`;
   return {
     blocked: false,
     headline: byId[decision.primary].role,
@@ -164,40 +166,82 @@ function pickLessons(catalog, decision, task) {
   return stateLessons.slice(-6);
 }
 
+function stepsFor(decision, sections) {
+  if (decision.playbook?.steps?.length) return decision.playbook.steps;
+  const steps = [];
+  for (const section of sections) {
+    for (const move of (section.moves || []).slice(0, 2)) steps.push(`${section.name}: ${move}`);
+  }
+  return steps;
+}
+
 export function buildPrompt(catalog, decision, task, sections, lessons) {
   const lines = [];
-  lines.push("You are the Dream Team desk. One operator. Eight skills. The only score that matters is revenue you can collect without lying.");
+  const count = catalog.skills?.length || sections.length;
+  lines.push(`You are the Dream Team desk. ${count} members. Call only the ones named here. The only score is revenue you can collect from a promise you can keep.`);
   lines.push(`Task: ${task.trim()}`);
-  lines.push(`Mode: ${decision.mode}. Lead skill: ${decision.primary}. Order: ${decision.ordered.join(" → ")}.`);
+  if (decision.playbook) lines.push(`Playbook: ${decision.playbook.id} — ${decision.playbook.title}`);
+  lines.push(`Mode: ${decision.mode}. Lead: ${decision.primary}. Order: ${decision.ordered.join(" → ")}.`);
+  lines.push("Why these members:");
+  for (const section of sections) {
+    const mark = section.id === decision.primary ? " (lead)" : "";
+    lines.push(`- ${section.id}${mark}: ${section.why}`);
+  }
   lines.push("Rules:");
   lines.push("- Do not invent proof, testimonials, scarcity, or income claims.");
-  lines.push("- Honor opt-outs. No pressure that misstates the offer.");
-  lines.push("- If a skill conflicts, earlier pipeline steps win on the promise; later steps only execute it.");
-  lines.push("- End with the single next action that can happen today and the number you will watch.");
+  lines.push("- Honor opt-outs. Stop means stop.");
+  lines.push("- Earlier pipeline steps own the promise. Later steps only deliver it.");
+  lines.push("- Label unknowns UNKNOWN. End with the action that happens today and the number you will watch.");
   if (decision.warnings?.length) {
     lines.push("Warnings:");
     for (const warning of decision.warnings) lines.push(`- ${warning}`);
   }
-  for (const section of sections) {
+  const steps = stepsFor(decision, sections);
+  if (steps.length) {
     lines.push("");
-    lines.push(`## ${section.name} — ${section.role}`);
-    lines.push(section.why);
     lines.push("Do:");
-    for (const move of section.moves) lines.push(`- ${move}`);
-    lines.push("Produce:");
-    for (const line of section.artifact) lines.push(`- ${line}`);
-    lines.push(`Then hand to: ${section.handoff}`);
+    steps.forEach((step, index) => lines.push(`${index + 1}. ${step}`));
   }
-  if (lessons.length) {
+  const produces = decision.playbook?.produces?.length
+    ? decision.playbook.produces
+    : ["The assets the task asked for", "The number you will watch"];
+  lines.push("");
+  lines.push("Produce:");
+  for (const item of produces) lines.push(`- ${item}`);
+  if (decision.principles?.length) {
     lines.push("");
-    lines.push("## What the team has already learned");
-    for (const lesson of lessons) lines.push(`- ${lesson.text}`);
+    lines.push("Principles:");
+    for (const item of decision.principles) lines.push(`- ${item.name}: ${item.line}`);
+  }
+  const learned = (lessons || []).slice(-3);
+  if (learned.length) {
+    lines.push("");
+    lines.push("Already learned:");
+    for (const lesson of learned) lines.push(`- ${lesson.text}`);
+  }
+  const insights = decision.insights || [];
+  if (insights.length) {
+    lines.push("");
+    lines.push("Member notes:");
+    for (const insight of insights) lines.push(`- ${insight.member}: ${insight.text}`);
   }
   lines.push("");
-  lines.push("Write the assets now. Label anything still unknown as UNKNOWN. Do not fill unknowns with fiction.");
+  lines.push(`Open only: ${sections.map((section) => `skills/${section.id}/SKILL.md`).join(", ")}`);
+  lines.push("Do not load the other members for this task. Research files only when you are about to cite a result.");
+  lines.push("Write the assets now.");
   return lines.join("\n");
 }
 
 export function attachLessons(decision, learning) {
-  return { ...decision, lessonBank: learning?.lessons || [] };
+  const insights = [];
+  for (const id of decision.ordered || []) {
+    const rows = (learning?.insights || []).filter((row) => {
+      if (row.member !== id) return false;
+      if (!row.taskType) return true;
+      return (decision.intents || []).includes(row.taskType) || row.taskType === decision.playbook?.id;
+    });
+    const last = rows[rows.length - 1];
+    if (last) insights.push(last);
+  }
+  return { ...decision, lessonBank: learning?.lessons || [], insights };
 }

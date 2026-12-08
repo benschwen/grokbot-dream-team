@@ -1,6 +1,9 @@
 {
+  "version": 2,
   "intentBias": {},
   "pairStats": {},
   "lessons": [],
-  "outcomes": []
+  "outcomes": [],
+  "pendingRules": [],
+  "insights": []
 }

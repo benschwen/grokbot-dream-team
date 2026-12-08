@@ -1,0 +1,74 @@
+[
+  {
+    "id": "doctrine-offer-before-volume",
+    "kind": "doctrine",
+    "from": "hormozi",
+    "teaches": ["cardone", "garyvee"],
+    "whenTerms": ["dials", "follow-up", "follow up", "content", "tiktok", "ads", "traffic"],
+    "delta": 0.35,
+    "text": "Hormozi to Cardone and GaryVee: do not scale activity or content until a warm buyer has paid for the current offer at a price you can fulfill."
+  },
+  {
+    "id": "doctrine-match-before-media",
+    "kind": "doctrine",
+    "from": "kennedy",
+    "teaches": ["garyvee", "brunson"],
+    "whenTerms": ["funnel", "tiktok", "content", "webinar", "organic", "ads"],
+    "delta": 0.3,
+    "text": "Kennedy to the traffic skills: a channel is not a strategy. No spend until market, message, offer, a true deadline, and a tracked response exist."
+  },
+  {
+    "id": "doctrine-remarkable-before-pressure",
+    "kind": "doctrine",
+    "from": "godin",
+    "teaches": ["cardone", "belfort"],
+    "whenTerms": ["close", "objection", "dials", "follow-up", "follow up", "sales call"],
+    "delta": 0.3,
+    "text": "Godin to the closers: volume and tonality cannot rescue an average promise. If a peer would not remark on it, rewrite before the next outreach."
+  },
+  {
+    "id": "doctrine-next-yes",
+    "kind": "doctrine",
+    "from": "brunson",
+    "teaches": ["hormozi"],
+    "whenTerms": ["offer", "pricing", "guarantee", "grand slam"],
+    "delta": 0.25,
+    "text": "Brunson to Hormozi: an offer with no next yes is a single transaction. Name the rung above and below before you spend on the hook."
+  },
+  {
+    "id": "doctrine-certainty-before-dials",
+    "kind": "doctrine",
+    "from": "belfort",
+    "teaches": ["cardone"],
+    "whenTerms": ["dials", "follow-up", "follow up", "10x", "pipeline"],
+    "delta": 0.3,
+    "text": "Belfort to Cardone: more dials at low certainty on the product, the rep, and the company just multiply no's. Fix the proof, then raise the activity."
+  },
+  {
+    "id": "doctrine-seen-or-dead",
+    "kind": "doctrine",
+    "from": "garyvee",
+    "teaches": ["kennedy"],
+    "whenTerms": ["sales letter", "direct mail", "headline", "direct response"],
+    "delta": 0.25,
+    "text": "GaryVee to Kennedy: a perfect letter nobody sees is not direct response. Pair the control with native attention where that avatar already is."
+  },
+  {
+    "id": "doctrine-same-day",
+    "kind": "doctrine",
+    "from": "robbins",
+    "teaches": ["hormozi", "kennedy", "brunson", "garyvee", "belfort", "cardone", "godin"],
+    "whenTerms": ["procrastinat", "stuck", "not doing", "afraid", "mindset"],
+    "delta": 0.2,
+    "text": "Robbins to the desk: a strategy with no state and no same-day action dies in the notes. End every brief with the next physical move."
+  },
+  {
+    "id": "doctrine-counted",
+    "kind": "doctrine",
+    "from": "cardone",
+    "teaches": ["robbins"],
+    "whenTerms": ["procrastinat", "stuck", "mindset", "discipline", "not doing"],
+    "delta": 0.25,
+    "text": "Cardone to Robbins: a standard without a counted number of conversations is a mood. Attach today to a number."
+  }
+]

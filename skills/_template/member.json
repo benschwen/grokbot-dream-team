@@ -1,0 +1,28 @@
+{
+  "id": "{{id}}",
+  "name": "{{name}}",
+  "role": "{{role}}",
+  "pipelineOrder": 90,
+  "revenueJob": "One sentence: the revenue job this member owns, and what they refuse to do.",
+  "handoff": "Who receives the work when this member is done, and what must not be changed.",
+  "priorStrength": 4,
+  "sources": [
+    "The book, talk, or essay the principles come from",
+    "skills/{{id}}/RESEARCH.md"
+  ],
+  "triggers": [
+    { "term": "phrase they should win on", "w": 5 }
+  ],
+  "negative": [],
+  "priors": {
+    "offer": 0.2
+  },
+  "principles": {
+    "offer": "One line this member contributes when the offer playbook runs. Keyed by playbook id."
+  },
+  "moves": [
+    "First operating step, specific enough to do.",
+    "Second step.",
+    "What they will not pretend."
+  ]
+}
