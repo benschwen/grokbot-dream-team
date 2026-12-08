@@ -87,6 +87,7 @@ export function loadCatalog(root = HERE) {
     terms: book.signals || [],
   }));
   return {
+    root,
     name: "Dream Team",
     version: "2.0.0",
     goal: "Collect revenue from promises the business can keep.",

@@ -8,7 +8,6 @@ import { applyFeedback, emptyOverlay, hydrate, toOverlay } from "./learn.mjs";
 import {
   dataPaths,
   loadLearning,
-  loadRules,
   persistFeedback,
   persistInsight,
   resolveRule,
@@ -35,8 +34,7 @@ export function saveOverlay(overlay, path = dataPaths().state) {
 export const STATE_PATH = dataPaths().state;
 
 export function desk(task, overlay, paths = dataPaths(), currentCatalog = catalog) {
-  const learning = hydrate(currentCatalog, overlay ?? toOverlay(loadLearning(currentCatalog, paths)));
-  learning.acceptedRules = overlay !== undefined ? overlay.acceptedRules || [] : loadRules(paths.rules).rules;
+  const learning = overlay === undefined ? loadLearning(currentCatalog, paths) : hydrate(currentCatalog, overlay);
   const decision = attachLessons(routeTask(currentCatalog, task, learning), learning);
   const brief = composeBrief(currentCatalog, decision, task);
   return { decision, brief, prompt: brief.prompt || "", learning };
@@ -95,6 +93,6 @@ export function learningState(paths = dataPaths(), currentCatalog = catalog) {
   return loadLearning(currentCatalog, paths);
 }
 
-export function acceptedRules(paths = dataPaths()) {
-  return loadRules(paths.rules).rules;
+export function acceptedRules(paths = dataPaths(), currentCatalog = catalog) {
+  return loadLearning(currentCatalog, paths).acceptedRules;
 }

@@ -94,7 +94,7 @@ test("learn rebuild imports a v1 log before it rewrites the snapshot", () => {
       ],
     }),
   );
-  const { events } = rebuildLearning(catalog, dataPaths(home));
+  const { events } = rebuildLearning(catalog, dataPaths(home, { adapter: "files" }));
   assert.equal(events.length, 1);
   const overlay = JSON.parse(readFileSync(join(home, "learning", "state.json"), "utf8"));
   assert.equal(overlay.outcomes.length, 1);

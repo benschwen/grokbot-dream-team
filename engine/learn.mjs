@@ -1,4 +1,5 @@
 // @ts-nocheck
+import { randomUUID } from "node:crypto";
 import { routeTask } from "./router.mjs";
 import { taskTerms } from "./match.mjs";
 
@@ -115,7 +116,9 @@ export function applyFeedback(catalog, state, outcome) {
     insights: [...(state.insights || [])],
     acceptedRules: [...(state.acceptedRules || [])],
   };
-  const prior = routeTask(catalog, outcome.task, state);
+  const prior = outcome.replaying && outcome.taskTypes?.length && outcome.members?.length && outcome.lead
+    ? { ordered: outcome.members, intents: outcome.taskTypes, primary: outcome.lead }
+    : routeTask(catalog, outcome.task, state);
   const skills = (outcome.skills?.length ? outcome.skills : outcome.members?.length ? outcome.members : prior.ordered).filter(Boolean);
   const intents = outcome.taskTypes?.length ? outcome.taskTypes : prior.intents?.length ? prior.intents : ["general"];
   const win = Boolean(outcome.win);
@@ -143,7 +146,7 @@ export function applyFeedback(catalog, state, outcome) {
   const revenue = Number(outcome.revenue) || 0;
   const note = String(outcome.note || "").trim();
   const at = outcome.at || new Date().toISOString();
-  const id = outcome.id || `out-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 6)}`;
+  const id = outcome.id || `out-${randomUUID()}`;
   const expected = String(outcome.expected || "").trim() || "A result you could collect on from the members who ran this.";
   const actual = String(outcome.actual || "").trim() || note || "It underperformed.";
   const lead = chooseLead(outcome, skills, prior.primary) || teacher;
@@ -219,7 +222,7 @@ export function addInsight(state, insight) {
     acceptedRules: [...(state.acceptedRules || [])],
   };
   const row = {
-    id: insight.id || `insight-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 6)}`,
+    id: insight.id || `insight-${randomUUID()}`,
     member: insight.member,
     taskType: insight.taskType || null,
     text: String(insight.text || "").trim(),
