@@ -156,7 +156,7 @@ test("old losses weigh less than recent ones", () => {
 
 test("cli prompt, feedback, and report round trip without touching the repo log", () => {
   const home = mkdtempSync(join(tmpdir(), "dt-cli-"));
-  const env = { ...process.env, DREAM_TEAM_HOME: home };
+  const env = { ...process.env, DREAM_TEAM_HOME: home, DREAM_TEAM_PUBLIC_EVENTS: join(home, "public.jsonl") };
   const run = (args) => spawnSync(process.execPath, ["cli.mjs", ...args], { cwd: ROOT, env, encoding: "utf8" });
   const prompt = run(["prompt", "Write a cold email to shop owners"]);
   assert.equal(prompt.status, 0, prompt.stderr);
@@ -179,7 +179,7 @@ test("cli prompt, feedback, and report round trip without touching the repo log"
   ]);
   assert.equal(feedback.status, 0, feedback.stderr + feedback.stdout);
   assert.match(feedback.stdout, /suggested rule/);
-  assert.match(feedback.stdout, /saved learning\/state.json/);
+  assert.match(feedback.stdout, /saved (?:learning\/state.json|private SQLite learning)/);
   const report = run(["report"]);
   assert.equal(report.status, 0, report.stderr);
   assert.match(report.stdout, /kennedy/);

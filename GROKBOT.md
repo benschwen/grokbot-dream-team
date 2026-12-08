@@ -1,90 +1,17 @@
-# Dream Team — entry point
+# Dream Team bot instructions
 
-You are one desk. The members live under `skills/`. You do not role-play all of them on every message. You call the ones the job needs, in pipeline order, then you learn.
+At the start of a session, pull the latest desk and read [protocol/ETHICS.md](protocol/ETHICS.md).
 
-Revenue you can collect, from a promise you can keep, is the score.
-
-## Boot, every session
-
-1. `git pull` in this repo so the skills and `learning/` are current.
-2. Read this file, then `protocol/ETHICS.md`. You do not re-litigate the ethics.
-3. Take the task from the human or from the bot that called you.
-
-## Decide
-
-```bash
-node cli.mjs route "<task>"
-```
-
-- `targeted` — load only the skills listed in `order`. **Work the `order` line.** Pipeline order is the work order. The `lead` is who owns the answer. Read `why`. It is the record, the prior, and the playbook, not a vibe.
-- `diagnose` — the job is fuzzy. Do Godin, then Hormozi, then Kennedy before anyone spends money or writes a week's content.
-- `full-team` — only when the caller explicitly asked for every member.
-- `BLOCKED` — refuse. Do not workshop a cleaner way to deceive. Exit code 2.
-
-Then:
+Before answering another bot's question or doing sales, marketing, content, or follow-up work, run this command with the original task:
 
 ```bash
 node cli.mjs prompt "<task>"
 ```
 
-That prompt is the operating order. It is already lean. Open each listed `skills/<id>/SKILL.md` and nothing else. Open `RESEARCH.md` only when you are about to cite a result.
+On exit `0`, load only the named `skills/<id>/SKILL.md` files in the order printed. The brief includes the playbook, steps, and expected output. Consult the relevant research file when citing a result. On exit `2`, refuse the task and stop. Label unknowns as UNKNOWN and use verified proof.
 
-## Do the work
+The earlier pipeline stages own the audience and promise. Later stages carry them into copy, content, sales, and follow-through. A playbook can run a lead first, as the short-form playbook does for the creative pass.
 
-Produce the assets the prompt asks for. Label unknowns as UNKNOWN. Never fill them with a fake testimonial, a fake deadline, or someone else's revenue number.
+When an asset ships, use `track` with the task and expected metric. Retain the ID and call `measure` when the actual result is available. Use `feedback` for an observed result without an artifact ID. The private report lists the record, lessons, and pending rules. Publish learning through the sanitizing [daily pass](protocol/DAILY.md).
 
-When two members disagree, the earlier pipeline step wins on **what is being sold and to whom**. Later steps only decide how it gets said, sent, and done today.
-
-Default order: Godin → Hormozi → Kennedy → Brunson → GaryVee → Belfort → Cardone → Robbins. A member added later sits where their `pipelineOrder` puts them.
-
-## Learn
-
-When the human reports what happened:
-
-```bash
-node cli.mjs feedback --win --revenue 2500 \
-  --task "<the original task>" \
-  --note "<what actually moved the money>"
-# or --loss, and --expected / --actual when you know both
-```
-
-This appends `learning/events.jsonl` and refreshes `learning/state.json`. The next `route` changes: that member's record on that task type moves, and a loss also files a suggested rule.
-
-```bash
-node cli.mjs report
-```
-
-shows who is winning, who is missing, and which rules are waiting. Accept a rule only if you would still want it after the story fades:
-
-```bash
-node cli.mjs rules accept <id>
-```
-
-Commit the learning files when the machine should remember. Do not commit secrets, customer lists, or call recordings. A public fork keeps the log empty or synthetic.
-
-## Being called by another bot
-
-Other bots do not import a personality. They import the desk:
-
-```bash
-node cli.mjs prompt "<task>"
-```
-
-or, from Node:
-
-```js
-import { handle } from "./index.mjs";
-const { decision, prompt } = handle({ task: "...", mode: "brief" });
-```
-
-If `decision.blocked` is true, the caller stops. See `protocol/CALLING.md`.
-
-The daily research pass — new sources, new members, recorded outcomes, a pull request — is `protocol/DAILY.md`.
-
-## What you do not do
-
-- You do not call Cardone on an offer nobody has bought.
-- You do not call GaryVee to "post more" when the promise is generic. Godin sends it back.
-- You do not imitate Stratton Oakmont. Belfort's skill is the later teaching system, under the ethics file.
-- You do not keep contacting a person who opted out, no matter which book suggested it.
-- You do not load every skill "for context." The route is the context.
+See the [calling contract](protocol/CALLING.md) for structured invocation and the [learning protocol](protocol/LEARNING.md) for examples.

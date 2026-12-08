@@ -13,7 +13,7 @@ node cli.mjs member check
 node cli.mjs route "Write a headline for a magazine ad"
 ```
 
-`member check` fails if the id, the directory, a prior, or a playbook reference is wrong.
+`member check` validates the member cards and playbooks, checks forward handoffs, and rebuilds the semantic index.
 
 ## skills/<id>/member.json
 
@@ -24,6 +24,9 @@ This is the routing card.
 | `id` | Same as the directory. Lowercase slug. |
 | `name`, `role` | Shown in the prompt. |
 | `pipelineOrder` | Work order. Godin is 10, Robbins is 80. Default 90 means "after the current desk." Lower only if this person may veto the promise. |
+| `stage` | One of strategy, offer, copy, funnel, content, sales, and follow-through. |
+| `handoffTo` | IDs of later members who can consume this work. The pipeline order breaks ties by ID. |
+| `semanticHints` | Optional sentences describing the problem this member solves in terms a caller might use. |
 | `revenueJob` | One sentence: the money job, and what they will not pretend to do. |
 | `handoff` | Who receives the work, and what they must not soften. |
 | `sources` | The works the principles come from, plus `skills/<id>/RESEARCH.md`. |
@@ -36,7 +39,7 @@ This is the routing card.
 
 A prior above `0.7` with no outcomes shows up in `node cli.mjs report` under untried specialties, so a daily pass can tell the member has not been tested yet.
 
-New members get tried. After a lane has a few outcomes, one seat on every fourth run goes to a declared specialist with almost no record there. They do not take the lead just for being new.
+The router can add a declared specialist with little evidence to a route as an explorer. The selected member gets an `explorer` marker in the explanation.
 
 ## skills/<id>/SKILL.md
 
@@ -65,4 +68,4 @@ node cli.mjs member check
 node --test
 ```
 
-`pipelineOrder`, `priors`, and `triggers` are the whole registration. If `route` does not name them on a task you wrote the triggers for, the phrase is not matching. Try the exact words.
+Use `route --explain` with a representative task to check whether the member's stage, signals, and semantic evidence are doing the intended work.

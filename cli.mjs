@@ -109,8 +109,12 @@ function printFeedback(result) {
       console.log(`  ${member} on ${type}: ${stats.wins}W-${stats.losses}L`);
     }
   }
-  console.log(`saved learning/state.json (${result.overlay.outcomes.length} outcomes)`);
-  console.log("saved learning/events.jsonl");
+  if (result.adapter === "files") {
+    console.log(`saved learning/state.json (${result.overlay.outcomes.length} outcomes)`);
+    console.log("saved learning/events.jsonl");
+  } else {
+    console.log(`saved private SQLite learning (${result.overlay.outcomes.length} outcomes)`);
+  }
 }
 
 const views = {

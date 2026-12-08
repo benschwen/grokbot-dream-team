@@ -3,6 +3,7 @@ import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname } from "node:path";
 import { catalog } from "../catalog.mjs";
 import { semanticIndex } from "./semantic.mjs";
+import { blockedTask, REFUSAL } from "./ethics.mjs";
 import { routeTask } from "./router.mjs";
 import { attachLessons, composeBrief } from "./brief.mjs";
 import { applyFeedback, emptyOverlay, hydrate, toOverlay } from "./learn.mjs";
@@ -44,6 +45,7 @@ export function desk(task, overlay, paths = dataPaths(), currentCatalog = catalo
 }
 
 export function record(outcome, overlay, paths = dataPaths(), currentCatalog = catalog) {
+  if (blockedTask(outcome.task)) return { ok: false, blocked: true, error: REFUSAL };
   if (overlay === undefined) {
     const result = persistFeedback(currentCatalog, outcome, paths);
     return { ...result, overlay: toOverlay(result.state) };
@@ -60,9 +62,11 @@ export function handle(input = {}, currentCatalog = catalog) {
   const paths = input.paths || (input.home ? dataPaths(input.home) : dataPaths());
   const overlay = input.overlay;
   if (input.mode === "feedback") {
+    if (blockedTask(task)) return { ok: false, blocked: true, error: REFUSAL };
     const outcome = {
       task,
       win: Boolean(input.win),
+      at: input.at,
       revenue: input.revenue,
       note: input.note || "",
       skills: input.skills,
@@ -82,7 +86,7 @@ export function handle(input = {}, currentCatalog = catalog) {
   if (input.mode === "insight") {
     return persistInsight(
       currentCatalog,
-      { member: input.member, taskType: input.taskType, text: input.note || input.text || "" },
+      { member: input.member, taskType: input.taskType, at: input.at, text: input.note || input.text || "" },
       paths,
     );
   }

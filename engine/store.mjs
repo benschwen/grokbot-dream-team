@@ -8,6 +8,7 @@ import { applyFeedback, addInsight, emptyOverlay, hydrate, toOverlay } from "./l
 
 import { loadRules, readEvents, readJson } from "./storage-files.mjs";
 import { feedbackEvent, publicEventId } from "./public-learning.mjs";
+import { blockedTask, REFUSAL } from "./ethics.mjs";
 import { applyRuleEdit } from "./rule-edits.mjs";
 import { withStore } from "./storage.mjs";
 export { appendEvent, loadRules, readEvents, readJson, saveRules } from "./storage-files.mjs";
@@ -25,7 +26,7 @@ export function dataPaths(root = process.env.DREAM_TEAM_HOME || join(homedir(), 
     rules: join(learning, "rules.json"),
     invocations: join(data, "invocations.jsonl"),
     database: join(data, "desk.db"),
-    publicEvents: join(ROOT, "learning", "events.jsonl"),
+    publicEvents: options.publicEvents ?? process.env.DREAM_TEAM_PUBLIC_EVENTS ?? join(ROOT, "learning", "events.jsonl"),
     adapter: options.adapter,
   };
 }
@@ -67,7 +68,7 @@ function writeEvents(path, events) {
  */
 export function ensureMigrated(paths) {
   const overlay = readJson(paths.state, emptyOverlay());
-  const legacy = (overlay.outcomes || []).map(eventFromLegacy);
+  const legacy = (overlay.outcomes || []).filter((outcome) => !outcome.public).map(eventFromLegacy);
   if (!existsSync(paths.events)) {
     writeEvents(paths.events, legacy);
     return legacy.length > 0;
@@ -151,9 +152,10 @@ function initialize(paths, store) {
     const legacyOverlay = readJson(paths.state, emptyOverlay());
     const legacyEvents = readEvents(paths.events);
     if (!legacyEvents.map(feedbackEvent).some((event) => event?.kind === "outcome" || event?.kind === "miss")) {
-      legacyEvents.push(...(legacyOverlay.outcomes || []).map(eventFromLegacy));
+      legacyEvents.push(...(legacyOverlay.outcomes || []).filter((outcome) => !outcome.public).map(eventFromLegacy));
     }
     for (const event of legacyEvents) store.appendEvent({ ...event, id: eventId(event) });
+    if (!legacyEvents.length) store.put("overlay", legacyOverlay);
     store.put("rules", loadRules(paths.rules));
     store.put("initialized", true);
   });
@@ -198,11 +200,12 @@ export function writeLearning(catalog, paths, operation) {
 }
 
 export function persistFeedback(catalog, outcome, paths = dataPaths()) {
+  if (blockedTask(outcome.task)) return { ok: false, blocked: true, error: REFUSAL };
   return writeLearning(catalog, paths, (store, { state }) => {
     const result = applyFeedback(catalog, state, outcome);
     store.appendEvent(result.event);
     saveState(store, result.state);
-    return result;
+    return { ...result, adapter: store.adapter };
   });
 }
 

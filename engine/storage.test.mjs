@@ -11,7 +11,7 @@ import { sqliteAvailable, withStore } from "./storage.mjs";
 function tempHome(t, adapter) {
   const home = mkdtempSync(join(tmpdir(), "desk-storage-"));
   t.after(() => rmSync(home, { recursive: true, force: true }));
-  return dataPaths(home, { adapter });
+  return dataPaths(home, { adapter, publicEvents: join(home, "public.jsonl") });
 }
 
 for (const adapter of ["files", "sqlite"]) {

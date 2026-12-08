@@ -3,3 +3,5 @@ node_modules/
 *.log
 learning/*.tmp
 /data/
+/learning/state.json
+/learning/rules.json
