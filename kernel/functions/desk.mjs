@@ -108,7 +108,5 @@ register({
 register({
   name: "learn.rebuild", description: "Replay learning events.", sideEffects: "write",
   output: { type: "object" },
-  handler: (_, { catalog, paths }) => ({
-    ...rebuildLearning(catalog, paths), path: paths.state,
-  }),
+  handler: (_, { catalog, paths }) => rebuildLearning(catalog, paths),
 });
