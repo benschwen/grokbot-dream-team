@@ -1,5 +1,5 @@
 import { loadCatalog } from "../../catalog.mjs";
-import { desk, handle, learningState, acceptedRules } from "../../engine/desk.mjs";
+import { desk, handle, learningState } from "../../engine/desk.mjs";
 import { checkMembers, scaffoldMember } from "../../engine/members.mjs";
 import { buildReport } from "../../engine/report.mjs";
 import { rebuildLearning } from "../../engine/store.mjs";
@@ -37,7 +37,10 @@ register({
 });
 register({
   name: "report", description: "Summarize the desk's record.", output: string,
-  handler: (_, { catalog, paths }) => buildReport(catalog, learningState(paths, catalog), acceptedRules(paths)),
+  handler: (_, { catalog, paths }) => {
+    const state = learningState(paths, catalog);
+    return buildReport(catalog, state, state.acceptedRules);
+  },
 });
 register({
   name: "rules.list", description: "List pending rules.", output: array({ type: "object" }),

@@ -1,10 +1,9 @@
 import { randomUUID } from "node:crypto";
-import { mkdirSync, appendFileSync } from "node:fs";
-import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { loadCatalog, catalog as defaultCatalog } from "../catalog.mjs";
 import { blockedTask, REFUSAL } from "../engine/ethics.mjs";
 import { dataPaths } from "../engine/store.mjs";
+import { withStore } from "../engine/storage.mjs";
 import { find, list, validate } from "./registry.mjs";
 import "./functions/desk.mjs";
 
@@ -49,11 +48,7 @@ export function invoke(name, args = {}, ctx = {}) {
   };
   try {
     if (ctx.logger) ctx.logger(event);
-    else {
-      const path = join(paths.root, "data", "invocations.jsonl");
-      mkdirSync(dirname(path), { recursive: true, mode: 0o700 });
-      appendFileSync(path, `${JSON.stringify(event)}\n`, { mode: 0o600 });
-    }
+    else withStore(paths, (store) => store.appendEvent(event));
   } catch {
     // Invocation telemetry cannot turn a completed write into a reported failure.
   }
