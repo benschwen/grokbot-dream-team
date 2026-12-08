@@ -1,76 +1,44 @@
 # Learning protocol
 
-The members do not fine-tune a model. They append an event the router reads on the next task. The log is inspectable, diffable, and reversible. Nothing here phones home.
-
-## Files
-
-| File | What it is |
-| --- | --- |
-| `learning/events.jsonl` | Source of truth. One JSON object per line. |
-| `learning/state.json` | Snapshot: weights, lessons, outcomes, pending rules, insights. Rebuilt from the log. |
-| `learning/rules.json` | Rules someone accepted. They keep applying after raw outcomes decay. |
-| `protocol/doctrine.json` | Standing lessons shipped with the desk. Outcomes do not delete them. |
-
-`node cli.mjs learn rebuild` replays the log into the snapshot. On startup the CLI also rebuilds if the outcome counts disagree, and it imports a v1 `state.json` the first time it sees one. An empty log does not wipe a snapshot that still has outcomes.
-
-## What an event is
-
-`outcome` — a win.
-
-`miss` — a loss. Carries `expected` and `actual`. Also carries a `suggestion`: one rule the desk thinks should change.
-
-`insight` — a sentence about one member, from `node cli.mjs insight`.
-
-`rule` — `accept` or `dismiss` of a suggestion. Accept copies it into `rules.json`. Dismiss drops it. Neither deletes the miss.
-
-## How a result moves the weights
-
-The members who were on the job (or the ones you pass with `--members`) each take the win or the loss on every task type the route detected.
-
-- A win adds `+0.35` to that member on that task type, capped at `3`.
-- A loss adds `-0.25`, floored at `-2.5`.
-- The same result is stored as wins, losses, and revenue. Scoring uses a 90-day half-life, so a miss from last quarter counts less than a miss from yesterday.
-- Before any data, `priors` on the member card stand in. A prior is worth 4 outcomes (`priorStrength`) at that prior's win rate, so one unlucky week does not erase a specialist.
-- As evidence accumulates, the score blends from "who the words and the prior suggested" toward "who is actually winning this task type."
-- Collected revenue is a small lift on top of the win rate, capped so a single large number cannot buy the seat.
-- Every fourth recorded outcome on a lane, one seat (never the lead) goes to a declared specialist with fewer than two tries. That is how a new member gets used.
-
-An accepted rule then adds its own delta on that member and task type, and it does not decay.
-
-## Who teaches
-
-The note picks a teacher. The lesson is written in their voice and shown the next time the task looks similar.
-
-| Note mentions | Teacher |
-| --- | --- |
-| offer, price, guarantee, bonus | Hormozi |
-| funnel, webinar, ladder, hook | Brunson |
-| follow, dial, speed, activity, nobody replied | Cardone |
-| objection, call, think, close, tone | Belfort |
-| letter, headline, subject, deadline, direct, email | Kennedy |
-| content, tiktok, reel, short, post, organic | GaryVee |
-| brand, audience, remarkable, generic | Godin |
-| stuck, fear, didn't do, state | Robbins |
-
-A good note names the mechanism. "The guarantee closed it" teaches. "Nice" only moves the weights.
-
-The suggested rule on a miss points at the lead: do not give them the same lane unchanged until the thing the note describes is fixed. Accept it if you want that to survive decay. Dismiss it if the note was a one-off.
+## Track an expected result
 
 ```bash
-node cli.mjs rules accept <id>
-node cli.mjs rules dismiss <id>
+node cli.mjs track --kind post --platform shorts --task "Write a short-form video" --expect views=1000
+node cli.mjs measure <id> --actual views=230
 ```
 
-## What the router will not do
+Track the item when it ships. Save the ID with the item in the publishing system. Counts and rates use `metric=value` with a nonnegative number and a consistent unit. A measurement at or above the expectation is a win. A result below `--loss-ratio` times the expectation is a loss. The default loss ratio is `0.5`. Between those thresholds, the item stays pending so you can measure it again. Retrying the same final measurement returns the recorded result and leaves the outcome count unchanged.
 
-- It will not treat a loss as a reason to invent proof next time.
-- It will not keep a lesson that contradicts `protocol/ETHICS.md`. Doctrine and ethics are not "balanced" by fake wins.
-- It will not store a customer list. Notes are about the tactic.
+Give a specific note if you know what affected the result. `--members id,id` on `track` or `feedback` attributes the result to the people who owned the work. Record observed results with `feedback` when there is no artifact ID.
 
-## Pairs
+```bash
+node cli.mjs feedback --loss --task "Write a follow-up email" \
+  --expected "same-day replies" --actual "none" --note "The ask took three paragraphs."
+node cli.mjs report
+```
 
-When two or more members were on the job, `pairStats` counts the wins and losses of that mix. The report's pattern section is simpler: the same task type missed twice.
+## Update routing and rules
 
-## Private logs
+Each outcome updates task-type records and the stats for every attributed member pair. The router uses those records alongside keyword fit, semantic fit, priors, and lessons. The learned win/loss record decays over time. A missed artifact proposes a rule for its lead. Repeated wins and losses can propose changing a member's task-type prior.
 
-A public clone ships an empty log. Run outcomes in a private fork if the notes would identify a customer. `DREAM_TEAM_HOME` points the CLI at a different data directory when you want the code and the log in different places.
+```bash
+node cli.mjs rules list
+node cli.mjs rules accept <id>
+node cli.mjs rules dismiss <id>
+node cli.mjs rules auto --threshold 0.8
+```
+
+Accepting a proposed prior edit updates its member card and records a generic changelog entry. Low-confidence edits can be reviewed individually. Automatic acceptance defaults to confidence `0.8`, which requires at least four consecutive outcomes. Start a fresh evidence streak after acceptance. All source changes travel through a PR.
+
+## Replay and export
+
+| Path | Purpose |
+| --- | --- |
+| `$DREAM_TEAM_HOME/data/desk.db` | Private SQLite history, state, artifact measurements, and indexes |
+| `$DREAM_TEAM_HOME/learning/` | Private JSONL and snapshot on the file adapter. Also the import location for older data |
+| `learning/events.jsonl` in the repo | Anonymized public outcomes |
+| `protocol/doctrine.json` | Routing settings and standing lessons |
+
+Use `node cli.mjs learn rebuild` to replay private history and the public JSONL, without counting your own exported records twice. To migrate a v2 checkout with an existing log, copy its `learning/` contents into the private home before the first SQLite run, then rebuild. Keep the original files until you confirm the outcome count.
+
+`node cli.mjs export --public` writes public JSONL to stdout. It contains hashed event IDs, month-level dates, known member and task-type IDs, and win/loss. Tasks, notes, artifact measurements, revenue, contact details, and URLs stay in private storage. Export to a temporary file before replacing the repo's JSONL so the export can read existing public records.

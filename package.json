@@ -1,6 +1,6 @@
 {
   "name": "dream-team",
-  "version": "2.0.0",
+  "version": "3.0.0",
   "description": "A self-improving business brain. Routes work to the operators whose advice wins, then learns from the outcome.",
   "type": "module",
   "engines": {
@@ -8,6 +8,7 @@
   },
   "scripts": {
     "test": "node --test",
+    "learn:daily": "sh scripts/daily-learning.sh",
     "start": "node cli.mjs help"
   }
 }

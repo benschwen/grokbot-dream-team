@@ -17,7 +17,10 @@ for (const [name, description] of [
 ]) {
   register({
     name, description, input: taskInput, output: { type: "object" },
-    handler: ({ task }, context) => desk(task, undefined, context.paths, context.catalog),
+    handler: ({ task }, context) => {
+      const result = desk(task, undefined, context.paths, context.catalog);
+      return result.decision.ok ? result : { ok: false, error: result.decision.error };
+    },
   });
 }
 
@@ -28,13 +31,13 @@ register({
     actual: scalar, skills: array(string), lead: string, persist: boolean,
   }, ["task", "win"]),
   output: { type: "object" },
-  handler: (args, context) => handle({ ...args, mode: "feedback", paths: context.paths }, context.catalog),
+  handler: (args, context) => handle({ ...args, at: context.clock().toISOString(), mode: "feedback", paths: context.paths }, context.catalog),
 });
 register({
   name: "insight", description: "Record a lesson about a member.", sideEffects: "write",
   input: object({ member: string, note: string, taskType: string }, ["member", "note"]),
   output: { type: "object" },
-  handler: (args, context) => handle({ ...args, mode: "insight", paths: context.paths }, context.catalog),
+  handler: (args, context) => handle({ ...args, at: context.clock().toISOString(), mode: "insight", paths: context.paths }, context.catalog),
 });
 register({
   name: "report", description: "Summarize the desk's record.", output: string,
@@ -87,7 +90,7 @@ register({
   },
 });
 register({
-  name: "member.check", description: "Check the catalog.", output: { type: "object" },
+  name: "member.check", description: "Check the catalog and refresh the local index.", sideEffects: "write", output: { type: "object" },
   handler: (_, { catalog, paths }) => {
     const errors = checkMembers(catalog);
     if (!errors.length) learningOperation(paths, (store) => store.transaction(() => rebuildSemantic(catalog, store)));

@@ -90,7 +90,7 @@ export function loadCatalog(root = HERE) {
   return {
     root,
     name: "Dream Team",
-    version: "2.0.0",
+    version: readJson(join(root, "package.json"))?.version ?? "3.0.0",
     goal: "Collect revenue from promises the business can keep.",
     pipeline: skills.map((skill) => skill.id),
     intents,

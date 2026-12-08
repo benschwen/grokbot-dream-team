@@ -96,7 +96,7 @@ test("public export strips private tasks, contacts, URLs, timestamps, revenue, a
   const hostile = { ...outcome.data.event, id: note, taskTypes: ["short-form", note], members: ["garyvee", note] };
   assert.deepEqual(publicLearning(catalog, [hostile])[0].members, ["garyvee"]);
   const cli = execFileSync(process.execPath, ["cli.mjs", "export", "--public"], {
-    env: { ...process.env, DREAM_TEAM_HOME: ctx.paths.root, DREAM_TEAM_STORE: "files" },
+    env: { ...process.env, DREAM_TEAM_HOME: ctx.paths.root, DREAM_TEAM_STORE: "files", DREAM_TEAM_PUBLIC_EVENTS: ctx.paths.publicEvents },
     encoding: "utf8",
   });
   assert.equal(cli, jsonl);

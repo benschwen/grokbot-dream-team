@@ -6,8 +6,8 @@ Dream Team is a desk, not a group chat. A change should make the next route more
 
 - [protocol/ETHICS.md](protocol/ETHICS.md) wins any argument with a member file. Do not import a tactic the ethics file forbids, even if the person is famous for it.
 - Do not invent proof, interviews, or numbers. In `RESEARCH.md`, separate what they published, what they claimed, and what does not transfer.
-- Do not commit customer names, emails, lead lists, schedules, or private revenue. `feedback` examples in docs stay generic. Your real log can live in a private fork.
-- One to three members on a normal task. If a change pulls a fourth into an ordinary job, it is probably wrong.
+- Do not commit customer names, emails, lead lists, schedules, or private revenue. `feedback` examples in docs stay generic. Keep live learning in the private data home.
+- A route needs at least two members. Check stage coverage and score explanations when a change increases the team size.
 - `node cli.mjs prompt "<task>"` and `node cli.mjs feedback --win|--loss --revenue <n> --task "<task>" --note "..."` stay compatible.
 
 ## Add a member
@@ -39,6 +39,7 @@ Create `playbooks/<id>.json`:
   "label": "Cold email",
   "taskTypes": ["cold-email"],
   "lead": "kennedy",
+  "stages": ["strategy", "copy"],
   "members": ["kennedy", "godin"],
   "signals": ["cold email", "cold outreach"],
   "steps": ["One reader, one promise, one ask."],
@@ -48,7 +49,7 @@ Create `playbooks/<id>.json`:
 
 `signals` are the words that select this playbook. Phrases should be specific. A short common word ("email", "sale", "control") will steal unrelated jobs.
 
-`members` is the candidate list, not a guarantee they all speak. The router still keeps the top one to three. Put the principle each member contributes on their `member.json` under `principles.<playbook id>`.
+`members` is the candidate list, not a guarantee they all speak. The router uses the playbook lead, scores, and required stages to choose the members. Put the principle each member contributes on their `member.json` under `principles.<playbook id>`.
 
 Task types are playbook ids. `node cli.mjs playbooks` is the registry.
 
@@ -77,14 +78,7 @@ node cli.mjs rules dismiss <id>
 
 ## Where learning lives
 
-| File | Role |
-| --- | --- |
-| `learning/events.jsonl` | Append-only log. Source of truth. |
-| `learning/state.json` | Snapshot rebuilt from the log. |
-| `learning/rules.json` | Rules a person accepted. |
-| `protocol/doctrine.json` | Standing lessons. Not overwritten by outcomes. |
-
-`node cli.mjs learn rebuild` replays the log into the snapshot. `node cli.mjs report` is the board.
+Live events, snapshots, and SQLite files stay under `DREAM_TEAM_HOME`. The repo's `learning/events.jsonl` contains only sanitized outcomes. Use `learn rebuild` to replay history and `export --public` to prepare the JSONL for review. See [protocol/LEARNING.md](protocol/LEARNING.md).
 
 ## Tests
 

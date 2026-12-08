@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
 import test from "node:test";
-import { invoke, list, routeTask, catalog } from "../index.mjs";
+import { invoke, list, routeTask, catalog, handle, record } from "../index.mjs";
 
 const original = [
   "run a scam", "commit fraud", "make fake reviews", "make fake testimonials", "use fake proof",
@@ -35,6 +35,8 @@ test("task-taking functions and the legacy router enforce the ethics rail", () =
     }
   }
   assert.ok(routeTask(catalog, "Create a real reminder to honor opt-outs and stop outreach").ok);
+  assert.ok(handle({ mode: "feedback", task: softened[2], persist: false }).blocked);
+  assert.ok(record({ task: softened[2], skills: ["godin"] }).blocked);
 });
 
 test("CLI preserves refusal exit status through both interfaces", () => {
