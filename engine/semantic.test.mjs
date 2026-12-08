@@ -1,0 +1,59 @@
+import assert from "node:assert/strict";
+import { cpSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import test from "node:test";
+import { catalog, invoke } from "../index.mjs";
+import { detectIntents, routeTask } from "./router.mjs";
+import { dataPaths } from "./store.mjs";
+import { sqliteAvailable, withStore } from "./storage.mjs";
+
+test("unanswered phone paraphrases reach follow-up and sales without a keyword match", () => {
+  for (const task of ["nobody answers when leads call", "my phones ring and nobody answers"]) {
+    assert.deepEqual(detectIntents(catalog, task), []);
+    const result = routeTask(catalog, task);
+    assert.equal(result.playbook.id, "followup");
+    assert.equal(result.primary, "cardone");
+    for (const id of ["cardone", "belfort"]) {
+      assert.deepEqual(result.why[id].keywordHits, []);
+      assert.ok(result.why[id].semantic.text);
+    }
+  }
+});
+
+for (const adapter of ["files", "sqlite"]) {
+  test(`semantic reindex and search on ${adapter}`, { skip: adapter === "sqlite" && !sqliteAvailable }, (t) => {
+    const home = mkdtempSync(join(tmpdir(), "desk-semantic-"));
+    t.after(() => rmSync(home, { recursive: true, force: true }));
+    const paths = dataPaths(home, { adapter });
+    const ctx = { paths };
+    const index = invoke("embed.reindex", {}, ctx);
+    assert.ok(index.ok, index.message);
+    assert.equal(index.data.provider, "local");
+    assert.ok(index.data.chunks > 25);
+    const search = invoke("search.semantic", { task: "Customers keep reaching voicemail", limit: 4 }, ctx);
+    assert.ok(search.ok, search.message);
+    assert.ok(search.data.some((result) => result.ownerId === "followup" || result.ownerId === "cardone"));
+    withStore(paths, (store) => assert.equal(store.query({ kind: "invocation" }).length, 2));
+  });
+}
+
+test("a member from member.new can take a route without a registry change", (t) => {
+  const root = mkdtempSync(join(tmpdir(), "desk-new-member-"));
+  t.after(() => rmSync(root, { recursive: true, force: true }));
+  for (const directory of ["skills", "playbooks", "protocol"]) {
+    cpSync(join(catalog.root, directory), join(root, directory), { recursive: true });
+  }
+  const ctx = { root, paths: dataPaths(root, { adapter: "files" }) };
+  const created = invoke("member.new", { id: "example", name: 'Ada "Demo"', role: "Specialist" }, ctx);
+  assert.ok(created.ok, created.message);
+  const file = join(created.data.dir, "member.json");
+  const member = JSON.parse(readFileSync(file, "utf8"));
+  member.triggers = [{ term: "unique example specialty", w: 15 }];
+  writeFileSync(file, JSON.stringify(member));
+  const checked = invoke("member.check", {}, ctx);
+  assert.deepEqual(checked.data.errors, []);
+  const run = invoke("route", { task: "Use the unique example specialty" }, ctx);
+  assert.ok(run.ok, run.message);
+  assert.ok(run.data.decision.ordered.includes("example"));
+});

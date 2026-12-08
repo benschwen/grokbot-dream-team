@@ -6,6 +6,7 @@ import { dataPaths } from "../engine/store.mjs";
 import { withStore } from "../engine/storage.mjs";
 import { find, list, validate } from "./registry.mjs";
 import "./functions/desk.mjs";
+import "./functions/semantic.mjs";
 
 const ROOT = fileURLToPath(new URL("../", import.meta.url));
 let repoCatalog = defaultCatalog;

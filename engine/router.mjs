@@ -4,6 +4,7 @@ import { hasTerm } from "./match.mjs";
 import { blendScore, emptyStats, formatRecord, LEAD_BONUS, MIN_PRIOR, PRIOR_SCALE, statsFor } from "./stats.mjs";
 import { choosePlaybook, matchPlaybooks } from "./playbooks.mjs";
 
+import { semanticIndex, semanticMatches } from "./semantic.mjs";
 import { blockedTask, REFUSAL } from "./ethics.mjs";
 
 const FULL_TEAM = [
@@ -18,7 +19,8 @@ const FULL_TEAM = [
   "whole team",
 ];
 
-const DEFAULT_ROUTING = { minMembers: 2, minScore: 3, scoreRatio: 0.45, epsilon: 0.1 };
+const DEFAULT_ROUTING = { minMembers: 2, minScore: 3, scoreRatio: 0.45, epsilon: 0.1, semanticThreshold: 0.24 };
+const DEFAULT_WEIGHTS = { keyword: 0.35, semantic: 0.30, prior: 0.15, learned: 0.15, lessons: 0.05 };
 
 export function detectIntents(catalog, text) {
   const found = [];
@@ -84,9 +86,11 @@ function ruleDelta(rules, skillId, intents) {
  * until outcomes exist. Decayed wins, losses, and revenue then pull the score
  * toward the record. Accepted rules apply on top.
  */
-export function scoreSkills(catalog, text, learning, playbook) {
+export function scoreSkills(catalog, text, learning, playbook, matches = new Map()) {
   const state = learning || { intentBias: {}, lessons: [], outcomes: [], acceptedRules: [] };
   const intents = detectIntents(catalog, text);
+  if (!intents.length && playbook) intents.push(...(playbook.taskTypes || [playbook.id]));
+  const weights = { ...DEFAULT_WEIGHTS, ...catalog.routing?.weights };
   const outcomes = state.outcomes || [];
   const scores = {};
   const hits = {};
@@ -104,11 +108,39 @@ export function scoreSkills(catalog, text, learning, playbook) {
     let lessons = 0;
     for (const lesson of state.lessons || []) lessons += lessonDelta(lesson, skill.id, text);
     const rules = ruleDelta(state.acceptedRules, skill.id, intents);
-    const score = round(blended + bias + lessons + rules.delta);
+    const semantic = matches.get(skill.id);
+    const strength = Math.max(0.1, skill.priorStrength || 4);
+    const posterior = (picked.stats.decayedWins + (picked.prior || 0.5) * strength)
+      / (picked.stats.decayedWins + picked.stats.decayedLosses + strength);
+    const synergy = (playbook?.members || []).filter((id) => id !== skill.id).map((id) => {
+      const pair = [id, skill.id].sort().join("+");
+      const result = state.pairStats?.[`${picked.taskType}:${pair}`] || state.pairStats?.[pair];
+      return result ? (result.wins - result.losses) / (result.wins + result.losses + 4) : 0;
+    });
+    const pairSynergy = synergy.length ? synergy.reduce((sum, current) => sum + current, 0) / synergy.length : 0;
+    const learned = picked.stats.trials ? (posterior - (picked.prior || 0.5)) + pairSynergy * 0.25 : 0;
+    const keyword = Math.max(-1, Math.min(1, trig.score / 10));
+    const similarity = Math.min(1, (semantic?.score ?? 0) * 1.4);
+    const contributions = {
+      keyword: 10 * weights.keyword * keyword,
+      semantic: 10 * weights.semantic * similarity,
+      prior: 10 * weights.prior * picked.prior,
+      learned: 10 * weights.learned * learned,
+      lessons: 10 * weights.lessons * lessons,
+      lead: isLead ? LEAD_BONUS : 0,
+      bias,
+      rules: rules.delta,
+    };
+    const score = round(Object.values(contributions).reduce((sum, points) => sum + points, 0));
     scores[skill.id] = score;
     hits[skill.id] = trig.matched;
     parts[skill.id] = {
       trigger: round(trig.score),
+      semantic: semantic ? { score: round(semantic.score), chunk: semantic.chunk, text: semantic.text } : null,
+      contributions: Object.fromEntries(Object.entries(contributions).map(([key, points]) => [key, round(points)])),
+      posterior: round(posterior),
+      pairSynergy: round(pairSynergy),
+      learned: round(learned),
       prior: picked.prior,
       taskType: picked.taskType,
       fit: round(fit),
@@ -166,6 +198,7 @@ function reasonFor(catalog, id, mode, parts, hits, explored, playbook) {
   if (mode === "diagnose" && matched.length === 0) return `The job is not in a lane yet. Start here: ${skill.revenueJob}`;
   let because = "Pulled in by prior.";
   if (matched.length) because = `Signals: ${matched.join(", ")}.`;
+  else if (part.semantic?.score >= 0.23) because = `Semantic match (${part.semantic.score.toFixed(2)}).`;
   else if (playbook && (playbook.members || []).includes(id)) because = `On the ${playbook.id} playbook.`;
   const prior = part.prior ? ` Prior ${part.prior.toFixed(2)} on ${part.taskType}.` : "";
   const explore = explored === id ? " Included to try a member with little record on this task type." : "";
@@ -216,11 +249,17 @@ export function routeTask(catalog, task, learning) {
 
   const full = FULL_TEAM.some((phrase) => text.includes(phrase));
   const rankedBooks = full ? [] : matchPlaybooks(catalog.playbooks || [], text);
+  const semantic = semanticMatches(semanticIndex(catalog), text);
+  const semanticBooks = [...semantic.playbook.values()].sort((a, b) =>
+    b.score - a.score || a.ownerId.localeCompare(b.ownerId));
+  const threshold = catalog.routing?.semanticThreshold ?? DEFAULT_ROUTING.semanticThreshold;
+  const semanticBook = !full && semanticBooks[0]?.score >= threshold
+    ? catalog.playbooks.find((book) => book.id === semanticBooks[0].ownerId) : null;
   const playbook = choosePlaybook(rankedBooks, (book) => {
     const lead = catalog.skills.find((skill) => skill.id === book.lead);
     return lead ? triggerScore(lead, text).score : 0;
-  });
-  const { scores, hits, intents, parts } = scoreSkills(catalog, text, learning, playbook);
+  }) || semanticBook;
+  const { scores, hits, intents, parts } = scoreSkills(catalog, text, learning, playbook, semantic.member);
 
   const { minMembers, minScore, scoreRatio, epsilon } = { ...DEFAULT_ROUTING, ...catalog.routing };
   const skills = new Map(catalog.skills.map((skill) => [skill.id, skill]));

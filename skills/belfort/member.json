@@ -32,6 +32,7 @@
     "close": "Sell the lowest of the three tens with proof you have. Loop the stall. No invented returns, no buyer who should not buy.",
     "followup": "A conversation at low certainty multiplies no's. Rebuild the weak ten before the next dial."
   },
+  "semanticHints": ["After a missed phone call, get the inquiry into a live sales conversation. Listen to the buyer, qualify the need, and agree on the next step."],
   "moves": [
     "Take control of the frame without trapping them. Gather pain, duration, prior attempts, who decides, and what done looks like.",
     "Score the three tens: certainty in the product for them, trust in you, trust in the company. Sell only the lowest score.",

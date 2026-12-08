@@ -6,7 +6,8 @@
   "lead": "cardone",
   "stages": ["sales"],
   "members": ["cardone", "kennedy", "belfort"],
-  "signals": ["follow up", "follow-up", "speed to lead", "dials", "quota", "pipeline", "inbound", "cadence", "leads", "10x"],
+  "signals": ["follow up", "follow-up", "speed to lead", "dials", "quota", "pipeline", "inbound", "cadence", "10x"],
+  "semanticHints": ["Unanswered phone calls and voicemails mean interested prospects never reach a person. Cover the phone, return missed calls, and respond quickly to new inquiries."],
   "steps": [
     "Find the leak: lead, first contact, conversation, offer, follow-up, collected cash. Do not add marketing if the leak is the first touch.",
     "Write the math: collected target, the close rate you have evidence for, conversations required, attempts required. If you do not know the rate, the target is twenty honest conversations.",

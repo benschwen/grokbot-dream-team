@@ -97,6 +97,25 @@ export function sqliteStore(paths, DatabaseSync) {
         throw error;
       }
     },
+    loadEmbeddings(signature) {
+      const metadata = JSON.parse(get.get("embeddings")?.json ?? "null");
+      if (metadata?.signature !== signature) return null;
+      const chunks = db.prepare("SELECT vec, json FROM embeddings ORDER BY rowid").all().map(({ vec, json }) => {
+        const aligned = Uint8Array.from(vec);
+        return { ...JSON.parse(json), vec: new Float32Array(aligned.buffer) };
+      });
+      return { chunks, idf: metadata.idf };
+    },
+    saveEmbeddings(signature, { chunks, idf }) {
+      db.exec("DELETE FROM embeddings");
+      const add = db.prepare("INSERT INTO embeddings VALUES (?, ?, ?, ?, ?, ?, ?)");
+      for (const { vec, ...chunk } of chunks) {
+        const bytes = new Float32Array(vec);
+        add.run(chunk.ownerType, chunk.ownerId, chunk.chunk, bytes.length, Buffer.from(bytes.buffer),
+          chunk.hash, JSON.stringify(chunk));
+      }
+      put.run("embeddings", JSON.stringify({ signature, idf }));
+    },
     indexCatalog(catalog) {
       db.exec("DELETE FROM members; DELETE FROM playbooks; DELETE FROM fts_members;");
       const addMember = db.prepare("INSERT INTO members VALUES (?, ?, ?, ?, ?, ?)");

@@ -67,6 +67,8 @@ then record what happened so the next route changes.
   node cli.mjs member new <id> --name "<Name>" --role "<Role>"
   node cli.mjs member check
   node cli.mjs learn rebuild
+  node cli.mjs embed reindex
+  node cli.mjs search semantic "<task>"
   node cli.mjs fn list
   node cli.mjs fn call <name> --json '{...}'
 
@@ -142,6 +144,10 @@ const views = {
   "playbook.list": (books) => {
     for (const book of books) console.log(`${book.id}\t${book.lead}\t${(book.members || []).join(",")}\t${book.title}`);
   },
+  "embed.reindex": ({ chunks, provider }) => console.log(`indexed ${chunks} chunks (${provider})`),
+  "search.semantic": (rows) => {
+    for (const row of rows) console.log(`${row.ownerType}	${row.ownerId}	${row.score.toFixed(3)}	${row.text}`);
+  },
   "learn.rebuild": ({ path, events }) => console.log(`rebuilt ${path} from ${events.length} events`),
 };
 
@@ -173,6 +179,9 @@ function command({ flags, opts, positionals: [cmd, sub, ...rest] }) {
     if (taskType) args.taskType = taskType;
     return ["insight", args];
   }
+  if (cmd === "search" && sub === "semantic") {
+    return ["search.semantic", { task: (opts.task || rest.join(" ")).trim() }];
+  }
   if (cmd === "member" && sub === "new") {
     const args = { id: rest[0] };
     if (opts.name !== undefined) args.name = opts.name;
@@ -180,7 +189,7 @@ function command({ flags, opts, positionals: [cmd, sub, ...rest] }) {
     return ["member.new", args];
   }
   if (cmd === "rules" && ["accept", "dismiss"].includes(sub)) return [`rules.${sub}`, { id: rest[0] }];
-  if (["member", "learn", "rules"].includes(cmd) && sub) {
+  if (["member", "learn", "rules", "embed"].includes(cmd) && sub) {
     const name = `${cmd}.${sub}`;
     if (Object.hasOwn(views, name)) return [name, {}];
     throw new Error(`Unknown command: ${cmd} ${sub}`);

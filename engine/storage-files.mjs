@@ -67,6 +67,14 @@ export function filesStore(paths) {
       return readEvents(source).filter((event) =>
         (!kind || event.kind === kind) && (!taskType || (event.taskTypes || []).includes(taskType)));
     },
+    loadEmbeddings(signature) {
+      const saved = readJson(location("embeddings"), null);
+      return saved?.signature === signature ? saved : null;
+    },
+    saveEmbeddings(signature, { chunks, idf }) {
+      writeJson(location("embeddings"), { signature, idf, chunks: chunks.map((chunk) =>
+        ({ ...chunk, vec: Array.from(chunk.vec) })) });
+    },
     transaction: (operation) => operation(),
     close() {},
   };

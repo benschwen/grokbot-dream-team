@@ -2,7 +2,8 @@ import { loadCatalog } from "../../catalog.mjs";
 import { desk, handle, learningState } from "../../engine/desk.mjs";
 import { checkMembers, scaffoldMember } from "../../engine/members.mjs";
 import { buildReport } from "../../engine/report.mjs";
-import { rebuildLearning } from "../../engine/store.mjs";
+import { rebuildLearning, learningOperation } from "../../engine/store.mjs";
+import { rebuildSemantic } from "../../engine/semantic.mjs";
 import { array, boolean, number, object, register, string } from "../registry.mjs";
 
 const taskInput = object({ task: string }, ["task"]);
@@ -64,9 +65,11 @@ register({
 });
 register({
   name: "member.check", description: "Check the catalog.", output: { type: "object" },
-  handler: (_, { catalog }) => ({
-    errors: checkMembers(catalog), memberCount: catalog.skills.length, playbookCount: catalog.playbooks.length,
-  }),
+  handler: (_, { catalog, paths }) => {
+    const errors = checkMembers(catalog);
+    if (!errors.length) learningOperation(paths, (store) => store.transaction(() => rebuildSemantic(catalog, store)));
+    return { errors, memberCount: catalog.skills.length, playbookCount: catalog.playbooks.length };
+  },
 });
 register({
   name: "member.list", description: "List members.", output: array({ type: "object" }),
