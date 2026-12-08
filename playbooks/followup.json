@@ -4,6 +4,7 @@
   "label": "Follow-up",
   "taskTypes": ["followup"],
   "lead": "cardone",
+  "stages": ["sales"],
   "members": ["cardone", "kennedy", "belfort"],
   "signals": ["follow up", "follow-up", "speed to lead", "dials", "quota", "pipeline", "inbound", "cadence", "leads", "10x"],
   "steps": [

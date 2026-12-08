@@ -4,6 +4,7 @@
   "label": "Who it is for",
   "taskTypes": ["positioning"],
   "lead": "godin",
+  "stages": ["strategy", "offer"],
   "members": ["godin", "hormozi"],
   "signals": ["positioning", "remarkable", "brand", "audience", "purple cow", "tribe", "who is this for", "differentiat", "word of mouth", "permission", "generic", "smallest viable"],
   "steps": [

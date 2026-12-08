@@ -4,6 +4,7 @@
   "label": "Offer",
   "taskTypes": ["offer"],
   "lead": "hormozi",
+  "stages": ["offer", "strategy"],
   "members": ["hormozi", "godin", "brunson"],
   "signals": ["offer", "guarantee", "bonus", "upsell", "downsell", "value equation", "grand slam", "money model", "lead magnet"],
   "steps": [

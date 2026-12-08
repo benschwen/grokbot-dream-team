@@ -3,6 +3,8 @@
   "name": "Tony Robbins",
   "role": "Performance",
   "pipelineOrder": 80,
+  "stage": "follow-through",
+  "handoffTo": [],
   "revenueJob": "Get the operator and the team to do the revenue work today, in the right state, against a standard.",
   "handoff": "Whoever owns the asset the operator is avoiding.",
   "priorStrength": 4,

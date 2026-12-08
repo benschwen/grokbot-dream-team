@@ -4,6 +4,7 @@
   "label": "Reactivation",
   "taskTypes": ["reactivation"],
   "lead": "kennedy",
+  "stages": ["copy", "sales"],
   "members": ["kennedy", "cardone", "hormozi", "godin"],
   "signals": ["reactivation", "win back", "dormant", "past customers", "re-engage", "lapsed"],
   "steps": [

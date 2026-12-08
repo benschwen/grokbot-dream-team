@@ -14,7 +14,7 @@ test("grand slam offer leads with Hormozi", () => {
   const decision = desk("Write a grand slam offer and a guarantee");
   assert.equal(decision.primary, "hormozi");
   assert.ok(decision.ordered.includes("hormozi"));
-  assert.equal(decision.ordered[0], "hormozi");
+  assert.deepEqual(decision.ordered.slice(0, 2), ["godin", "hormozi"]);
 });
 
 test("webinar and value ladder lead with Brunson", () => {
@@ -94,4 +94,35 @@ test("brief names the lead and refuses to invent the prompt's proof", () => {
   assert.equal(brief.primary, "hormozi");
   assert.match(brief.prompt, /Do not invent proof/);
   assert.ok(brief.sections[0].artifact.length > 3);
+});
+
+test("targeted routes explain each pick and cover required stages in pipeline order", () => {
+  for (const task of ["Do the work", "Write a sales letter", "Build a webinar funnel", "Call inbound leads"]) {
+    const decision = desk(task);
+    assert.ok(decision.ok);
+    assert.ok(decision.ordered.length >= 2 && decision.ordered.length <= catalog.skills.length);
+    assert.deepEqual(decision.ordered, catalog.pipeline.filter((id) => decision.ordered.includes(id)));
+    for (const id of decision.ordered) {
+      const why = decision.why[id];
+      assert.equal(why.score, decision.scores[id]);
+      assert.deepEqual(why.keywordHits, decision.hits[id]);
+      assert.ok(why.stage && why.picked.length);
+      assert.deepEqual(why.stats, decision.records[id]);
+      assert.ok(why.handoffTo.every((next) => decision.ordered.indexOf(next) > decision.ordered.indexOf(id)));
+    }
+    const requiredStages = catalog.playbooks.find((book) => book.id === decision.playbook?.id)?.stages || [];
+    assert.ok(requiredStages.every((stage) => decision.ordered.some((id) => decision.why[id].stage === stage)));
+  }
+  const task = "Make a short-form video";
+  assert.deepEqual(desk(task), desk(task));
+  assert.deepEqual(desk(task).ordered.slice(0, 2), ["garyvee", "godin"]);
+});
+
+test("full team is limited by catalog membership, including a new member", () => {
+  const added = { ...catalog.skills[0], id: "example", pipelineOrder: 11 };
+  const custom = { ...catalog, skills: [...catalog.skills, added] };
+  const decision = routeTask(custom, "Use the whole team", hydrate(custom, emptyOverlay()));
+  assert.equal(decision.ordered.length, custom.skills.length);
+  assert.equal(decision.ordered[1], added.id);
+  assert.deepEqual(decision.why[added.id].picked, ["full-team"]);
 });

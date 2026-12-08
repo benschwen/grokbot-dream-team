@@ -4,6 +4,8 @@
   "label": "Short-form video",
   "taskTypes": ["short-form"],
   "lead": "garyvee",
+  "stages": ["content", "strategy"],
+  "leadFirst": true,
   "members": ["garyvee", "godin", "brunson"],
   "signals": ["short-form", "short form", "tiktok", "reel", "reels", "youtube short", "shorts", "script a short"],
   "steps": [

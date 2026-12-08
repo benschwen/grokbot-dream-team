@@ -3,6 +3,8 @@
   "name": "{{name}}",
   "role": "{{role}}",
   "pipelineOrder": 90,
+  "stage": "follow-through",
+  "handoffTo": [],
   "revenueJob": "One sentence: the revenue job this member owns, and what they refuse to do.",
   "handoff": "Who receives the work when this member is done, and what must not be changed.",
   "priorStrength": 4,

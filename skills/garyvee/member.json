@@ -3,6 +3,8 @@
   "name": "Gary Vaynerchuk",
   "role": "Content",
   "pipelineOrder": 50,
+  "stage": "content",
+  "handoffTo": ["cardone"],
   "revenueJob": "Find underpriced attention and turn real footage into native content that earns the right to ask.",
   "handoff": "Kennedy to turn the winning organic piece into a tracked control. Cardone if the ask needs a human follow-up.",
   "priorStrength": 4,

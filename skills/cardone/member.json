@@ -3,6 +3,8 @@
   "name": "Grant Cardone",
   "role": "Sales",
   "pipelineOrder": 70,
+  "stage": "sales",
+  "handoffTo": ["robbins"],
   "revenueJob": "Turn a working offer into a counted volume of legal, useful follow-up until the buyer says yes, no, or stop.",
   "handoff": "Belfort when a conversation starts. Robbins when the team will not make the calls.",
   "priorStrength": 4,

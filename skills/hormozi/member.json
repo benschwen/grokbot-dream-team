@@ -3,6 +3,8 @@
   "name": "Alex Hormozi",
   "role": "Offers",
   "pipelineOrder": 20,
+  "stage": "offer",
+  "handoffTo": ["kennedy", "brunson"],
   "revenueJob": "Make the thing being sold so clear and so loaded that a qualified buyer feels stupid saying no, then sequence the next purchase.",
   "handoff": "Kennedy for the control, Brunson for the ladder of yeses.",
   "priorStrength": 4,

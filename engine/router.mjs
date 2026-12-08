@@ -1,3 +1,4 @@
+import { createHash } from "node:crypto";
 // @ts-nocheck
 import { hasTerm } from "./match.mjs";
 import { blendScore, emptyStats, formatRecord, LEAD_BONUS, MIN_PRIOR, PRIOR_SCALE, statsFor } from "./stats.mjs";
@@ -17,9 +18,7 @@ const FULL_TEAM = [
   "whole team",
 ];
 
-const MAX_MEMBERS = 3;
-const MIN_SCORE = 3;
-const SCORE_RATIO = 0.45;
+const DEFAULT_ROUTING = { minMembers: 2, minScore: 3, scoreRatio: 0.45, epsilon: 0.1 };
 
 export function detectIntents(catalog, text) {
   const found = [];
@@ -139,52 +138,24 @@ function warningsFor(text, ordered) {
   return warnings;
 }
 
-function diagnoseTeam(catalog) {
-  const preferred = ["godin", "hormozi", "kennedy"].filter((id) => (catalog.pipeline || []).includes(id));
-  if (preferred.length) return preferred;
-  return (catalog.pipeline || []).slice(0, MAX_MEMBERS);
+function byScore(ids, scores, preferred = []) {
+  const positions = new Map(preferred.map((id, index) => [id, index]));
+  const position = (id) => positions.get(id) ?? preferred.length;
+  return [...ids].sort((a, b) => (scores[b] || 0) - (scores[a] || 0)
+    || position(a) - position(b) || a.localeCompare(b));
 }
 
-function byScore(ids, scores) {
-  return [...ids].sort((a, b) => (scores[b] || 0) - (scores[a] || 0) || String(a).localeCompare(String(b)));
-}
-
-function takeTop(ranked, scores) {
-  const chosen = [];
-  const top = scores[ranked[0]] ?? 0;
-  for (const id of ranked) {
-    if (chosen.length >= MAX_MEMBERS) break;
-    if (scores[id] >= MIN_SCORE && (chosen.length === 0 || scores[id] >= top * SCORE_RATIO)) chosen.push(id);
-  }
-  return chosen;
-}
-
-/**
- * Every fourth recorded outcome on a lane, offer one seat to a declared
- * specialist who has almost no record there. Never replaces the lead.
- */
-function maybeExplore(chosen, ranked, scores, parts, learning, intents) {
-  const outcomes = learning?.outcomes || [];
-  const trials = outcomes.filter((outcome) => {
+function explorationSeat(ranked, picked, parts, learning, intents, text, epsilon) {
+  if (!intents.length) return;
+  const draw = createHash("sha256").update(text).digest().readUInt32BE() / 2 ** 32;
+  const trials = (learning?.outcomes || []).filter((outcome) => {
     const types = outcome.taskTypes || outcome.intents || [];
     return intents.some((type) => types.includes(type));
   }).length;
-  if (trials < 4 || trials % 4 !== 0) return { chosen, explored: null };
-  let explorer = null;
-  for (const id of ranked) {
-    if (chosen.includes(id)) continue;
-    const part = parts[id];
-    if (!part || part.prior < 0.4) continue;
-    if ((part.stats?.trials || 0) >= 2) continue;
-    if ((scores[id] || 0) < 2) continue;
-    explorer = id;
-    break;
-  }
-  if (!explorer) return { chosen, explored: null };
-  const next = [...chosen];
-  if (next.length < MAX_MEMBERS) next.push(explorer);
-  else next[next.length - 1] = explorer;
-  return { chosen: next, explored: explorer };
+  return ranked.find((id) => {
+    if (picked.has(id) || parts[id].prior < 0.4) return false;
+    return draw < epsilon || (parts[id].stats.trials < 3 && (trials === 0 || trials % 4 === 0));
+  });
 }
 
 function reasonFor(catalog, id, mode, parts, hits, explored, playbook) {
@@ -213,6 +184,7 @@ function emptyDecision(extra) {
     hits: {},
     intents: [],
     reasons: {},
+    why: {},
     warnings: [],
     primary: null,
     playbook: null,
@@ -225,8 +197,8 @@ function emptyDecision(extra) {
 }
 
 /**
- * Pick 1–3 members, or the whole pipeline on an explicit full-team ask.
- * Work order is pipeline order. The lead is whoever scored highest.
+ * Select members by fit and stage coverage. Pipeline order determines
+ * the handoff unless the playbook explicitly runs its lead first.
  */
 export function routeTask(catalog, task, learning) {
   const text = String(task || "").toLowerCase().trim();
@@ -250,51 +222,66 @@ export function routeTask(catalog, task, learning) {
   });
   const { scores, hits, intents, parts } = scoreSkills(catalog, text, learning, playbook);
 
-  let chosen;
-  let mode;
-  let explored = null;
+  const { minMembers, minScore, scoreRatio, epsilon } = { ...DEFAULT_ROUTING, ...catalog.routing };
+  const skills = new Map(catalog.skills.map((skill) => [skill.id, skill]));
+  const pipeline = [...skills.keys()].sort((a, b) =>
+    skills.get(a).pipelineOrder - skills.get(b).pipelineOrder || a.localeCompare(b));
+  if (pipeline.length < 2) return emptyDecision({ error: "A route requires at least two registered members." });
+
+  const ranked = byScore(pipeline, scores, playbook?.members);
+  const top = ranked[0];
+  const mode = full ? "full-team" : playbook || scores[top] >= minScore ? "targeted" : "diagnose";
+  const picked = new Map();
+  const pick = (id, reason) => {
+    if (!skills.has(id)) return;
+    if (!picked.has(id)) picked.set(id, []);
+    picked.get(id).push(reason);
+  };
   if (full) {
-    chosen = [...(catalog.pipeline || [])];
-    mode = "full-team";
-  } else if (playbook) {
-    const candidateIds = new Set(playbook.members || []);
-    for (const skill of catalog.skills) {
-      if ((parts[skill.id]?.trigger || 0) >= MIN_SCORE) candidateIds.add(skill.id);
-    }
-    const ranked = byScore([...candidateIds], scores);
-    chosen = ranked.length ? takeTop(ranked, scores) : [];
-    if (!chosen.length && ranked[0]) chosen = [ranked[0]];
-    const seat = maybeExplore(chosen, ranked, scores, parts, learning, intents);
-    chosen = seat.chosen;
-    explored = seat.explored;
-    mode = "targeted";
+    for (const id of pipeline) pick(id, "full-team");
   } else {
-    const ranked = byScore(catalog.skills.map((skill) => skill.id), scores);
-    const top = scores[ranked[0]] ?? 0;
-    if (top < MIN_SCORE) {
-      chosen = diagnoseTeam(catalog);
-      mode = "diagnose";
+    if (playbook) pick(playbook.lead, "lead");
+    if (mode === "diagnose") {
+      for (const stage of ["strategy", "offer", "copy"]) {
+        pick(pipeline.find((id) => skills.get(id).stage === stage), "diagnose");
+      }
     } else {
-      chosen = takeTop(ranked, scores);
-      mode = "targeted";
-      const seat = maybeExplore(chosen, ranked, scores, parts, learning, intents);
-      chosen = seat.chosen;
-      explored = seat.explored;
+      pick(ranked.find((id) => id !== playbook?.lead), "top");
+      for (const id of ranked) {
+        if (scores[id] >= minScore && scores[id] >= scores[top] * scoreRatio) pick(id, "ratio");
+      }
+      for (const stage of playbook?.stages || []) {
+        if ([...picked.keys()].some((id) => skills.get(id).stage === stage)) continue;
+        pick(ranked.find((id) => skills.get(id).stage === stage), "coverage");
+      }
+    }
+    for (const id of ranked) {
+      if (picked.size >= Math.max(2, minMembers)) break;
+      if (!picked.has(id)) pick(id, "minimum");
     }
   }
 
-  const pipeline = catalog.pipeline || [];
-  const ordered = pipeline.filter((id) => chosen.includes(id));
-  for (const id of chosen) {
-    if (!ordered.includes(id)) ordered.push(id);
+  const explored = full ? undefined : explorationSeat(ranked, picked, parts, learning, intents, text, epsilon);
+  if (explored) pick(explored, "explorer");
+  const ordered = pipeline.filter((id) => picked.has(id));
+  if (playbook?.leadFirst && picked.has(playbook.lead)) {
+    ordered.splice(ordered.indexOf(playbook.lead), 1);
+    ordered.unshift(playbook.lead);
   }
   const reasons = {};
   const records = {};
-  for (const id of ordered) {
+  const why = {};
+  for (const [index, id] of ordered.entries()) {
+    const skill = skills.get(id);
     reasons[id] = reasonFor(catalog, id, mode, parts, hits, explored, playbook);
     records[id] = parts[id]?.stats || emptyStats();
+    why[id] = {
+      score: scores[id], ...parts[id], keywordHits: hits[id], stage: skill.stage,
+      pipelineOrder: skill.pipelineOrder, picked: picked.get(id), explorer: explored === id,
+      handoffTo: (skill.handoffTo || []).filter((target) => ordered.indexOf(target) > index),
+    };
   }
-  const primary = byScore(ordered, scores)[0] || null;
+  const primary = ranked.find((id) => picked.has(id));
   const principles = ordered.map((id) => {
     const skill = catalog.skills.find((item) => item.id === id);
     const line = (playbook && skill.principles?.[playbook.id]) || skill.moves?.[0] || skill.revenueJob;
@@ -310,6 +297,7 @@ export function routeTask(catalog, task, learning) {
     hits,
     intents,
     reasons,
+    why,
     warnings: warningsFor(text, ordered),
     playbook: playbook
       ? {
@@ -322,7 +310,7 @@ export function routeTask(catalog, task, learning) {
           produces: playbook.produces || [],
         }
       : null,
-    explored,
+    explored: explored ?? null,
     records,
     parts,
     principles,

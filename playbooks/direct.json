@@ -4,6 +4,7 @@
   "label": "Direct response",
   "taskTypes": ["direct"],
   "lead": "kennedy",
+  "stages": ["copy", "offer"],
   "members": ["kennedy", "hormozi", "brunson"],
   "signals": ["sales letter", "direct response", "direct mail", "headline", "swipe", "deadline", "response device", "magnetic marketing"],
   "steps": [

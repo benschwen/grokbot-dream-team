@@ -4,6 +4,7 @@
   "label": "Retention",
   "taskTypes": ["retention"],
   "lead": "hormozi",
+  "stages": ["offer", "strategy"],
   "members": ["hormozi", "godin", "cardone"],
   "signals": ["retention", "churn", "cancel", "continuity", "keep customers", "ltv"],
   "steps": [

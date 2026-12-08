@@ -4,6 +4,7 @@
   "label": "Content",
   "taskTypes": ["content"],
   "lead": "garyvee",
+  "stages": ["content", "strategy"],
   "members": ["garyvee", "godin"],
   "signals": ["content", "organic", "linkedin", "youtube", "jab", "social", "content calendar"],
   "steps": [
