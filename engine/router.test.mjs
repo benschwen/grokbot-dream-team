@@ -127,12 +127,15 @@ test("full team is limited by catalog membership, including a new member", () =>
   assert.deepEqual(decision.why[added.id].picked, ["full-team"]);
 });
 
-test("specialists cover customer discovery, cash economics, activation and positioning", () => {
+test("new specialists cover the expanded revenue lifecycle", () => {
   for (const [task, specialist, book] of [
     ["Plan customer interviews to validate demand", "torres", "discovery"],
     ["Review cash flow and job profitability", "michalowicz", "economics"],
     ["Investigate cohort retention and user activation", "chen", "activation"],
     ["Explain our competitive alternatives", "dunford", null],
+    ["Find the fulfillment bottleneck and improve throughput", "goldratt", "operations"],
+    ["Improve team accountability and leadership", "lencioni", "leadership"],
+    ["Negotiate contract terms and counteroffer", "voss", "negotiation"],
   ]) {
     const decision = desk(task);
     assert.ok(decision.ordered.includes(specialist), task);

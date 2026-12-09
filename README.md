@@ -51,6 +51,8 @@ These figures are generic examples. Supply comparable cohort counts and the rele
 
 Live learning defaults to `~/.dream-team`. Set `DREAM_TEAM_HOME` to change it. The SQLite adapter stores private data at `$DREAM_TEAM_HOME/data/desk.db`; the Node 20 fallback uses files under the same private home. `DREAM_TEAM_STORE=sqlite|files` selects an adapter explicitly.
 
+SQLite caches deterministic replay and invalidates it when history, catalog or replay code changes. Run `node cli.mjs learn rebuild` to force a fresh replay. On Node with SQLite enabled, `npm run benchmark:learning` measures an isolated synthetic 10,000-outcome replay and removes its temporary data afterward.
+
 The public repo carries code, playbooks, member cards, and the allowlisted JSONL produced by `node cli.mjs export --public`. A clone on another machine can run the same commands and receive published learning when it pulls. Live learning remains local to each machine. See the [daily routine](protocol/DAILY.md) for publishing the anonymized export.
 
 ## Extend the desk

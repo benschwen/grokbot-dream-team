@@ -8,6 +8,7 @@
   },
   "scripts": {
     "test": "node --test",
+    "benchmark:learning": "node scripts/benchmark-learning.mjs",
     "learn:daily": "sh scripts/daily-learning.sh",
     "start": "node cli.mjs help"
   }
