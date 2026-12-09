@@ -56,7 +56,8 @@ test("not doing the work leads with Robbins", () => {
 test("vague revenue ask diagnoses before it spends", () => {
   const decision = desk("help me make money");
   assert.equal(decision.mode, "diagnose");
-  assert.deepEqual(decision.ordered, ["godin", "hormozi", "kennedy"]);
+  assert.equal(decision.primary, "goldratt");
+  assert.deepEqual(decision.ordered, ["torres", "chen", "goldratt", "michalowicz", "hormozi"]);
 });
 
 test("full team phrase calls every skill in pipeline order", () => {

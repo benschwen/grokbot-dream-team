@@ -131,7 +131,7 @@ export function composeBrief(catalog, decision, task) {
   }));
   const summary =
     decision.mode === "diagnose"
-      ? "No lane was obvious, so the desk starts at who it is for, what they buy, and a message you can measure."
+      ? "No lane was obvious, so assess customer demand, conversion, retention, capacity and collected cash before choosing a lever."
       : decision.mode === "full-team"
         ? "Full desk. Each skill does its job in pipeline order. Do not let the loudest one skip the offer."
         : decision.playbook

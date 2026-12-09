@@ -281,8 +281,11 @@ export function routeTask(catalog, task, learning) {
   } else {
     if (playbook) pick(playbook.lead, "lead");
     if (mode === "diagnose") {
-      for (const stage of ["strategy", "offer", "copy"]) {
-        pick(pipeline.find((id) => skills.get(id).stage === stage), "diagnose");
+      for (const id of catalog.routing?.diagnoseMembers || []) pick(id, "diagnose");
+      if (!picked.size) {
+        for (const stage of ["strategy", "offer", "copy"]) {
+          pick(pipeline.find((id) => skills.get(id).stage === stage), "diagnose");
+        }
       }
     } else {
       pick(ranked.find((id) => id !== playbook?.lead), "top");
@@ -320,7 +323,9 @@ export function routeTask(catalog, task, learning) {
       handoffTo: (skill.handoffTo || []).filter((target) => ordered.indexOf(target) > index),
     };
   }
-  const primary = ranked.find((id) => picked.has(id));
+  const diagnosticLead = mode === "diagnose" && picked.has(catalog.routing?.diagnoseLead)
+    ? catalog.routing.diagnoseLead : null;
+  const primary = diagnosticLead || ranked.find((id) => picked.has(id));
   const principles = ordered.map((id) => {
     const skill = catalog.skills.find((item) => item.id === id);
     const line = (playbook && skill.principles?.[playbook.id]) || skill.moves?.[0] || skill.revenueJob;
