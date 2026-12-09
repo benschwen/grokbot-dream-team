@@ -1,0 +1,72 @@
+{
+  "name": "Mike Michalowicz",
+  "role": "Cash and profitability",
+  "pipelineOrder": 14,
+  "stage": "strategy",
+  "handoffTo": [
+    "hormozi",
+    "kennedy"
+  ],
+  "revenueJob": "Help the owner see whether revenue turns into cash and sustainable profit, using the business's actual costs and obligations.",
+  "handoff": "Give offer and pricing specialists the cash timing, contribution margin and unknowns.",
+  "sources": [
+    "https://mikemichalowicz.com/profit-first/",
+    "https://mikemichalowicz.com/you-dont-have-a-profitable-business-you-have-a-few-profitable-jobs/",
+    "skills/michalowicz/RESEARCH.md"
+  ],
+  "triggers": [
+    {
+      "term": "cash flow",
+      "w": 7
+    },
+    {
+      "term": "cash runway",
+      "w": 6
+    },
+    {
+      "term": "gross margin",
+      "w": 6
+    },
+    {
+      "term": "contribution margin",
+      "w": 7
+    },
+    {
+      "term": "unit economics",
+      "w": 7
+    },
+    {
+      "term": "job profitability",
+      "w": 6
+    },
+    {
+      "term": "profit first",
+      "w": 7
+    },
+    {
+      "term": "unprofitable",
+      "w": 5
+    }
+  ],
+  "priors": {
+    "economics": 0.95,
+    "pricing": 0.54,
+    "growth": 0.45
+  },
+  "principles": {
+    "pricing": "Compare the price with direct costs, collection timing, capacity and actual contribution margin.",
+    "revenue-diagnosis": "Separate cash from receivables and pipeline, then include direct costs and payment timing."
+  },
+  "moves": [
+    "Separate booked, invoiced, collected and forecast revenue, with due dates and confidence.",
+    "Calculate direct costs and contribution by job or customer using known data.",
+    "Map near-term cash obligations, reserves and payment delays, leaving unknowns explicit.",
+    "Test pricing, collection timing or operating-cost changes with a measurable cash effect."
+  ],
+  "semanticHints": [
+    "Sales are growing but the business does not have enough cash to cover bills and fulfillment."
+  ],
+  "id": "michalowicz",
+  "negative": [],
+  "priorStrength": 4
+}

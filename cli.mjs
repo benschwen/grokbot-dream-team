@@ -71,6 +71,8 @@ then record what happened so the next route changes.
   node cli.mjs track --kind post --platform <platform> --task "<task>" --expect views=1000
   node cli.mjs measure <id> --actual views=230
   node cli.mjs export --public
+  node cli.mjs trends scan
+  node cli.mjs trends list [--query <text>] [--source <id>] [--new-since <ISO timestamp>]
   node cli.mjs embed reindex
   node cli.mjs search semantic "<task>"
   node cli.mjs fn list
@@ -163,6 +165,26 @@ ${rule.text}`);
     if (!repeated && feedback?.suggestion) console.log(`suggested rule ${feedback.suggestion.id}: ${feedback.suggestion.text}`);
   },
   "export.public": ({ jsonl }) => { process.stdout.write(jsonl); },
+  "trends.scan": ({ added, total, sources, successfulSources }) => {
+    console.log(`Collected ${added} new signals; ${total} stored.`);
+    for (const source of sources) {
+      console.log(`${source.name}: ${source.error ? `FAILED (${source.error})` : "ok"}`);
+    }
+    console.log("Signals are leads for research. Read the source and verify relevance before acting.");
+    return successfulSources ? 0 : 1;
+  },
+  "trends.list": ({ entries, sources, scanned }) => {
+    if (!scanned) return console.log("No scan yet. Run: node cli.mjs trends scan");
+    for (const source of sources) {
+      console.log(`source: ${source.name} | last success ${source.lastSuccess || "never"}${source.error ? ` | FAILED: ${source.error}` : ""}`);
+    }
+    for (const entry of entries) {
+      console.log(`
+${entry.title}
+  ${entry.source} | published ${entry.publishedAt || "unknown"} | first seen ${entry.firstSeen}
+  ${entry.url || "No link"}`);
+    }
+  },
   "embed.reindex": ({ chunks, provider }) => console.log(`indexed ${chunks} chunks (${provider})`),
   "search.semantic": (rows) => {
     for (const row of rows) console.log(`${row.ownerType}	${row.ownerId}	${row.score.toFixed(3)}	${row.text}`);
@@ -201,6 +223,8 @@ function command({ flags, opts, positionals: [cmd, sub, ...rest] }) {
   if (cmd === "track") {
     const args = { kind: opts.kind, platform: opts.platform, task: opts.task, expect: opts.expect };
     if (opts["loss-ratio"]) args.lossRatio = Number(opts["loss-ratio"]);
+    if (opts.direction) args.direction = opts.direction;
+    if (opts["evaluate-at"]) args.evaluateAt = opts["evaluate-at"];
     if (opts.members) args.members = opts.members.split(",").map((id) => id.trim()).filter(Boolean);
     return ["track", args];
   }
@@ -213,6 +237,14 @@ function command({ flags, opts, positionals: [cmd, sub, ...rest] }) {
     if (!flags.has("public")) throw new Error("Pass --public to export anonymized learning.");
     return ["export.public", { public: true }];
   }
+  if (cmd === "trends" && sub === "list") {
+    const args = {};
+    if (opts.query) args.query = opts.query;
+    if (opts.source) args.source = opts.source;
+    if (opts["new-since"]) args.newSince = opts["new-since"];
+    if (opts.limit) args.limit = Number(opts.limit);
+    return ["trends.list", args];
+  }
   if (cmd === "search" && sub === "semantic") {
     return ["search.semantic", { task: (opts.task || rest.join(" ")).trim() }];
   }
@@ -224,7 +256,7 @@ function command({ flags, opts, positionals: [cmd, sub, ...rest] }) {
   }
   if (cmd === "rules" && sub === "auto") return ["rules.auto", opts.threshold ? { threshold: Number(opts.threshold) } : {}];
   if (cmd === "rules" && ["accept", "dismiss"].includes(sub)) return [`rules.${sub}`, { id: rest[0] }];
-  if (["member", "learn", "rules", "embed"].includes(cmd) && sub) {
+  if (["member", "learn", "rules", "embed", "trends"].includes(cmd) && sub) {
     const name = `${cmd}.${sub}`;
     if (Object.hasOwn(views, name)) return [name, {}];
     throw new Error(`Unknown command: ${cmd} ${sub}`);

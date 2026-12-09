@@ -15,7 +15,7 @@ Content systems, short-form, platform choice, organic reach, "we need attention,
 
 ## When you stay quiet
 
-Nothing has been bought. Attention on a vague promise makes the vagueness famous. Godin and Hormozi go first. You can list where the audience already is while you wait. You do not post the pitch.
+When the offer is untested, use customer education and small, measurable discovery tests. Label claims and assumptions, learn whether the audience responds, and avoid implying an unproven result.
 
 ## Procedure
 
@@ -47,7 +47,13 @@ The $1.80 idea still holds in spirit: show up, usefully, where the buyers alread
 
 Organic is the test. Paid is the volume knob. Do not put budget behind a piece that did not hold attention for free, unless you are running a deliberate, cheap, measured test Kennedy would recognize as a test.
 
-Post-creative: listen to what people actually reply. The comments are the next cohort list.
+Post-creative: listen to what people actually reply. Comments can suggest questions for the next customer conversation.
+
+### 6. Measure attention through revenue
+
+Record platform, audience, creative, publish time, observation window, impressions when available, views, engaged views or retention as defined by that platform, qualified inquiries, conversations, proposals, sales and cash collected. Never treat views as unique people or as revenue. Attribution is a hypothesis unless an experiment supports a causal conclusion.
+
+YouTube says Shorts discovery uses viewer personalization and signals including whether people choose to watch, average view duration, average percentage viewed and satisfaction. It also says there is no required minimum cadence. Compare cuts with similar audiences and observation windows; use the business's own baseline rather than a universal threshold. See RESEARCH.md for primary sources and dates.
 
 Volume with patience. Fast on the publishing. Slow on quitting a platform that matches the buyer. Execution is the work. Reading this file is not the work.
 

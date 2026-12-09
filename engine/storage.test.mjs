@@ -5,7 +5,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import test from "node:test";
 import { catalog } from "../catalog.mjs";
-import { dataPaths, persistFeedback, persistInsight, rebuildLearning, resolveRule } from "./store.mjs";
+import { dataPaths, loadLearning, persistFeedback, persistInsight, rebuildLearning, resolveRule } from "./store.mjs";
 import { sqliteAvailable, withStore } from "./storage.mjs";
 
 function tempHome(t, adapter) {
@@ -68,4 +68,38 @@ test("two SQLite writers append 500 events each without loss", { skip: !sqliteAv
     assert.equal(events.length, 1000);
     assert.equal(new Set(events.map(({ id }) => id)).size, 1000);
   });
+});
+
+test("SQLite replay cache updates after writes, public changes, and catalog changes", { skip: !sqliteAvailable }, (t) => {
+  const paths = tempHome(t, "sqlite");
+  const first = persistFeedback(catalog, {
+    task: "Write a cold email", win: true, note: "A generic result.", skills: ["kennedy"],
+  }, paths);
+  const cached = rebuildLearning(catalog, paths);
+  assert.equal(cached.state.outcomes.length, 1);
+  withStore(paths, (store) => {
+    const cache = store.get("replay-cache");
+    assert.ok(cache?.fingerprint);
+    cache.state.outcomes = [];
+    store.put("replay-cache", cache);
+  });
+  assert.equal(rebuildLearning(catalog, paths).state.outcomes.length, 1);
+
+  persistInsight(catalog, { member: "kennedy", text: "New insight." }, paths);
+  assert.equal(rebuildLearning(catalog, paths).state.insights.length, 1);
+  const editedCatalog = structuredClone(catalog);
+  editedCatalog.doctrine.push({ id: "new-doctrine", kind: "doctrine", teaches: ["kennedy"], text: "New doctrine." });
+  assert.ok(rebuildLearning(editedCatalog, paths).state.lessons.some((lesson) => lesson.id === "new-doctrine"));
+
+  const oldFingerprint = withStore(paths, (store) => store.get("replay-cache").fingerprint);
+  writeFileSync(paths.publicEvents, JSON.stringify({
+    id: "public-test", kind: "outcome", public: true, win: true,
+    at: "2026-01-01T00:00:00.000Z", taskTypes: ["cold-email"], members: ["kennedy"],
+  }) + "\n");
+  assert.equal(loadLearning(catalog, paths).outcomes.length, 2);
+  assert.equal(withStore(paths, (store) => store.get("replay-cache").fingerprint), oldFingerprint,
+    "A redacted event needing fresh routing should bypass the deterministic cache");
+  const rebuilt = rebuildLearning(catalog, paths);
+  assert.equal(rebuilt.state.outcomes.length, 2);
+  assert.ok(rebuilt.state.outcomes.some((outcome) => outcome.id === first.event.id));
 });

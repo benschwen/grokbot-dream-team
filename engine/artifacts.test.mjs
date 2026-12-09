@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { execFileSync } from "node:child_process";
+import { execFileSync, spawn } from "node:child_process";
 import { cpSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
@@ -100,4 +100,59 @@ test("public export strips private tasks, contacts, URLs, timestamps, revenue, a
     encoding: "utf8",
   });
   assert.equal(cli, jsonl);
+});
+
+test("lower-is-better metrics wait for their evaluation time", (t) => {
+  const ctx = settings(t, "sqlite");
+  if (!sqliteAvailable) return t.skip("SQLite unavailable");
+  let now = new Date("2026-12-08T12:00:00Z");
+  ctx.clock = () => now;
+  const ambiguous = invoke("track", { task: "Write a short-form video", kind: "post", platform: "youtube",
+    expect: "cost=10", evaluateAt: "2026-12-09T12:00:00" }, ctx);
+  assert.equal(ambiguous.ok, false);
+  assert.match(ambiguous.message, /timezone/);
+  const artifact = track(ctx, "Write a short-form video", {
+    expect: "cost=10", direction: "lower", evaluateAt: "2026-12-09T12:00:00Z",
+  });
+  const before = invoke("measure", { id: artifact.id, actual: "cost=30" }, ctx);
+  assert.equal(before.ok, false);
+  assert.match(before.message, /scheduled/);
+  now = new Date("2026-12-09T12:00:00Z");
+  const neutral = invoke("measure", { id: artifact.id, actual: "cost=15" }, ctx);
+  assert.equal(neutral.data.artifact.status, "pending");
+  const result = invoke("measure", { id: artifact.id, actual: "cost=25" }, ctx);
+  assert.equal(result.data.artifact.status, "loss");
+  assert.match(result.data.feedback.note, /missed the loss threshold/);
+  assert.equal(invoke("learn.rebuild", {}, ctx).data.state.outcomes.length, 1);
+  const winner = track(ctx, "Write a short-form video", { expect: "cost=10", direction: "lower" });
+  assert.equal(invoke("measure", { id: winner.id, actual: "cost=8" }, ctx).data.artifact.status, "win");
+});
+
+test("concurrent identical measurements record one outcome in SQLite", { skip: !sqliteAvailable }, async (t) => {
+  const ctx = settings(t, "sqlite");
+  const artifact = track(ctx);
+  const worker = `
+    import { invoke } from "./index.mjs";
+    const result = invoke("measure", { id: process.argv[1], actual: "views=230" });
+    if (!result.ok) throw new Error(result.message);
+    process.stdout.write(JSON.stringify(result.data));
+  `;
+  const run = () => new Promise((resolve, reject) => {
+    const processHandle = spawn(process.execPath, ["--input-type=module", "-e", worker, artifact.id], {
+      env: { ...process.env, DREAM_TEAM_HOME: ctx.paths.root, DREAM_TEAM_STORE: "sqlite",
+        DREAM_TEAM_PUBLIC_EVENTS: ctx.paths.publicEvents },
+    });
+    let output = "";
+    let errors = "";
+    processHandle.stdout.setEncoding("utf8").on("data", (chunk) => { output += chunk; });
+    processHandle.stderr.setEncoding("utf8").on("data", (chunk) => { errors += chunk; });
+    processHandle.once("error", reject);
+    processHandle.once("close", (code) => {
+      if (code !== 0) reject(new Error(errors));
+      else resolve(JSON.parse(output));
+    });
+  });
+  const results = await Promise.all([run(), run()]);
+  assert.deepEqual(results.map((row) => row.repeated).sort(), [false, true]);
+  assert.equal(invoke("learn.rebuild", {}, ctx).data.state.outcomes.length, 1);
 });

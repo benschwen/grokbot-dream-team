@@ -1,0 +1,41 @@
+{
+  "id": "agentic-commerce",
+  "title": "Evaluate AI shopping and storefront readiness",
+  "label": "AI commerce readiness",
+  "lead": "brunson",
+  "stages": [
+    "strategy",
+    "funnel"
+  ],
+  "members": [
+    "brunson",
+    "dunford",
+    "chen",
+    "hormozi"
+  ],
+  "signals": [
+    "agentic checkout",
+    "agentic commerce",
+    "agentic storefront",
+    "ai shopping",
+    "ai storefront",
+    "shopping in ai",
+    "merchant center feed"
+  ],
+  "steps": [
+    "Define the buyer, channel, store platform, product category and observed sales baseline.",
+    "Check current store, product, country and channel eligibility in official documentation and the merchant's settings. For regulated products, verify product status, claims and platform rules before recommending distribution.",
+    "Audit product data, availability, prices, shipping and returns for accuracy. Investigate feed errors without assuming a particular platform.",
+    "Map product discovery through checkout and fulfillment. Distinguish a native checkout from a referral back to the store.",
+    "Run a small permitted test with a defined window and measure attributable qualified traffic, orders, contribution and cash. Verify current terms and seek authorization before changing channel settings."
+  ],
+  "produces": [
+    "Channel and product eligibility with dated sources",
+    "Catalog and checkout gaps",
+    "Experiment and ownership",
+    "Traffic, orders and contribution measurement"
+  ],
+  "taskTypes": [
+    "agentic-commerce"
+  ]
+}

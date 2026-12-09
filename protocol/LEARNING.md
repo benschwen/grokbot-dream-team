@@ -7,7 +7,7 @@ node cli.mjs track --kind post --platform shorts --task "Write a short-form vide
 node cli.mjs measure <id> --actual views=230
 ```
 
-Track the item when it ships. Save the ID with the item in the publishing system. Counts and rates use `metric=value` with a nonnegative number and a consistent unit. A measurement at or above the expectation is a win. A result below `--loss-ratio` times the expectation is a loss. The default loss ratio is `0.5`. Between those thresholds, the item stays pending so you can measure it again. Retrying the same final measurement returns the recorded result and leaves the outcome count unchanged.
+Track the item when it ships. Save the ID with the item in the publishing system. Counts and rates use `metric=value` with a nonnegative number and a consistent unit. A measurement at or above the expectation is a win. A result below `--loss-ratio` times the expectation is a loss. The default loss ratio is `0.5`. Between those thresholds, the item stays pending so you can measure it again. Higher values are better by default. Use `--direction lower` for metrics such as acquisition cost. Use `--evaluate-at 2026-12-10T12:00:00Z` to prevent an early measurement from finalizing a result. For lower-is-better metrics, a result at or below target wins and a result above target divided by the loss ratio loses. Retrying the same final measurement returns the recorded result and leaves the outcome count unchanged.
 
 Give a specific note if you know what affected the result. `--members id,id` on `track` or `feedback` attributes the result to the people who owned the work. Record observed results with `feedback` when there is no artifact ID.
 
@@ -28,7 +28,7 @@ node cli.mjs rules dismiss <id>
 node cli.mjs rules auto --threshold 0.8
 ```
 
-Accepting a proposed prior edit updates its member card and records a generic changelog entry. Low-confidence edits can be reviewed individually. Automatic acceptance defaults to confidence `0.8`, which requires at least four consecutive outcomes. Start a fresh evidence streak after acceptance. All source changes travel through a PR.
+Accepting a proposed prior edit updates its member card and records a generic changelog entry. Lower-scored edits can be reviewed individually. Automatic acceptance defaults to the heuristic score `0.8`, which requires at least four consecutive outcomes. The score is streak / (streak + 1), not a calibrated probability or proof that the selected members caused the outcome. Review context and use comparable baselines or controlled tests where possible; small streaks are vulnerable to noise and selection bias. Start a fresh evidence streak after acceptance. All source changes travel through a PR.
 
 ## Replay and export
 

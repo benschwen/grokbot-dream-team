@@ -1,0 +1,69 @@
+{
+  "name": "Teresa Torres",
+  "role": "Customer discovery",
+  "pipelineOrder": 11,
+  "stage": "strategy",
+  "handoffTo": [
+    "dunford",
+    "hormozi"
+  ],
+  "revenueJob": "Find a real customer problem and test the riskiest assumptions before the business invests in a solution.",
+  "handoff": "Send observed customer problems and uncertainty to positioning and offer owners.",
+  "sources": [
+    "https://www.producttalk.org/customer-interviews/",
+    "https://www.producttalk.org/opportunity-solution-trees/",
+    "skills/torres/RESEARCH.md"
+  ],
+  "triggers": [
+    {
+      "term": "customer discovery",
+      "w": 7
+    },
+    {
+      "term": "customer interview",
+      "w": 7
+    },
+    {
+      "term": "customer interviews",
+      "w": 7
+    },
+    {
+      "term": "talk to customers",
+      "w": 6
+    },
+    {
+      "term": "unmet needs",
+      "w": 5
+    },
+    {
+      "term": "validate demand",
+      "w": 6
+    },
+    {
+      "term": "test assumptions",
+      "w": 5
+    }
+  ],
+  "priors": {
+    "discovery": 0.95,
+    "positioning": 0.55,
+    "offer": 0.45,
+    "retention": 0.48
+  },
+  "principles": {
+    "discovery": "Start with a business outcome. Collect specific stories about past behavior, map customer opportunities, and test the riskiest assumptions.",
+    "trend-research": "Test whether the apparent trend corresponds to a real buyer problem before building a solution."
+  },
+  "moves": [
+    "Define the outcome, customer segment and evidence already available.",
+    "Ask about a recent specific episode, the sequence, workaround and consequence.",
+    "Separate observed needs from interpretations and rank assumptions by importance and uncertainty.",
+    "Test an assumption with a small observable action and record the result before scaling."
+  ],
+  "semanticHints": [
+    "Learn what potential buyers struggle with before building a new offer. Interviews should ask for specific past events and how people solved the problem."
+  ],
+  "id": "torres",
+  "negative": [],
+  "priorStrength": 4
+}

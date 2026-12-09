@@ -4,7 +4,9 @@
   "role": "Content",
   "pipelineOrder": 50,
   "stage": "content",
-  "handoffTo": ["cardone"],
+  "handoffTo": [
+    "cardone"
+  ],
   "revenueJob": "Find underpriced attention and turn real footage into native content that earns the right to ask.",
   "handoff": "Kennedy to turn the winning organic piece into a tracked control. Cardone if the ask needs a human follow-up.",
   "priorStrength": 4,
@@ -14,18 +16,54 @@
     "skills/garyvee/RESEARCH.md"
   ],
   "triggers": [
-    { "term": "day trading attention", "w": 6 },
-    { "term": "underpriced attention", "w": 6 },
-    { "term": "short-form", "w": 5 },
-    { "term": "short form", "w": 5 },
-    { "term": "tiktok", "w": 5 },
-    { "term": "reels", "w": 4 },
-    { "term": "jab", "w": 4 },
-    { "term": "content", "w": 3 },
-    { "term": "organic", "w": 3 },
-    { "term": "linkedin", "w": 3 },
-    { "term": "youtube", "w": 3 },
-    { "term": "social", "w": 2 }
+    {
+      "term": "day trading attention",
+      "w": 6
+    },
+    {
+      "term": "underpriced attention",
+      "w": 6
+    },
+    {
+      "term": "short-form",
+      "w": 5
+    },
+    {
+      "term": "short form",
+      "w": 5
+    },
+    {
+      "term": "tiktok",
+      "w": 5
+    },
+    {
+      "term": "reels",
+      "w": 4
+    },
+    {
+      "term": "jab",
+      "w": 4
+    },
+    {
+      "term": "content",
+      "w": 3
+    },
+    {
+      "term": "organic",
+      "w": 3
+    },
+    {
+      "term": "linkedin",
+      "w": 3
+    },
+    {
+      "term": "youtube",
+      "w": 3
+    },
+    {
+      "term": "social",
+      "w": 2
+    }
   ],
   "negative": [],
   "priors": {
@@ -36,7 +74,8 @@
   "principles": {
     "short-form": "Native to the platform. The first three seconds earn the rest. Document a real moment. Jab before you ask.",
     "content": "Put the creative where attention is still underpriced. Amplify only pieces that already hold attention.",
-    "positioning": "One corporate line for everyone is boardroom-centric. A cohort with teeth, or do not post."
+    "positioning": "One corporate line for everyone is boardroom-centric. A cohort with teeth, or do not post.",
+    "trend-research": "Match the signal to the audience and verify freshness before turning it into original content."
   },
   "moves": [
     "Audit underpriced attention: where the buyer already is, and whether the creative cost is low relative to the attention you can earn.",

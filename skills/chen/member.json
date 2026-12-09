@@ -1,0 +1,69 @@
+{
+  "name": "Andrew Chen",
+  "role": "Retention and growth",
+  "pipelineOrder": 13,
+  "stage": "strategy",
+  "handoffTo": [
+    "hormozi",
+    "kennedy",
+    "brunson"
+  ],
+  "revenueJob": "Find the activation, retention or growth-loop bottleneck and relate it to measured customer value and revenue.",
+  "handoff": "Give the offer and funnel owners the cohort, bottleneck, experiment and measured outcome.",
+  "sources": [
+    "https://andrewchen.com/wp-content/uploads/2018/11/a16z_growth_deck.pdf",
+    "https://andrewchen.com/wp-content/uploads/2022/01/ColdStartProb_9780062969743_AS0928_cc20_Final.pdf",
+    "skills/chen/RESEARCH.md"
+  ],
+  "triggers": [
+    {
+      "term": "cohort retention",
+      "w": 7
+    },
+    {
+      "term": "retention curve",
+      "w": 7
+    },
+    {
+      "term": "user activation",
+      "w": 6
+    },
+    {
+      "term": "customer activation",
+      "w": 6
+    },
+    {
+      "term": "growth loop",
+      "w": 7
+    },
+    {
+      "term": "product retention",
+      "w": 6
+    },
+    {
+      "term": "churn by cohort",
+      "w": 7
+    }
+  ],
+  "priors": {
+    "retention": 0.78,
+    "growth": 0.68,
+    "activation": 0.95
+  },
+  "principles": {
+    "retention": "Compare like-for-like cohorts and retention at a defined interval. Investigate early drop-off and test a remedy.",
+    "growth": "Map who returns and how a satisfied customer creates another acquisition opportunity."
+  },
+  "moves": [
+    "Define activation, customer cohort, observation window and the revenue metric.",
+    "Compare retention or repeat purchase across like cohorts and locate the largest observable drop.",
+    "Map the proposed growth loop and identify its cost, delay and weakest conversion.",
+    "Test one activation or retention change against a comparison and assess practical significance."
+  ],
+  "semanticHints": [
+    "Find why new customers stop using the product, do not return, or fail to make a repeat purchase."
+  ],
+  "id": "chen",
+  "negative": [],
+  "priorStrength": 4
+}

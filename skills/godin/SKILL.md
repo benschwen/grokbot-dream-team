@@ -60,3 +60,7 @@ Use the model to go deeper with this few: more specific help, faster replies, be
 ## Hand off
 
 Hormozi prices the promise this group will repeat. If he returns an offer this group would be ashamed to pass on, you let the rest of the desk work.
+
+## Positioning handoff
+
+Document the customer's actual alternative, including the present workaround, before claiming differentiation. Pair the promise with the specific capability and evidence that support it. Partner with Dunford for the competitive context and Torres when the customer's lived problem is unknown. See [April Dunford on positioning and competition](https://www.aprildunford.com/post/positioning-and-competition), reviewed 2026-12-09.

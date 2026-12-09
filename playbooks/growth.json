@@ -2,22 +2,39 @@
   "id": "growth",
   "title": "Scale what already sells",
   "label": "Growth",
-  "taskTypes": ["growth"],
+  "taskTypes": [
+    "growth"
+  ],
   "lead": "hormozi",
-  "stages": ["offer", "strategy"],
-  "members": ["hormozi", "kennedy", "godin"],
-  "signals": ["scale", "scaling", "ad spend", "buy ads", "more traffic", "grow the"],
+  "stages": [
+    "offer",
+    "strategy"
+  ],
+  "members": [
+    "hormozi",
+    "kennedy",
+    "godin",
+    "chen"
+  ],
+  "signals": [
+    "scale",
+    "scaling",
+    "ad spend",
+    "buy ads",
+    "more traffic",
+    "grow the"
+  ],
   "steps": [
-    "Has a buyer who is not doing you a favor paid this price? If not, do not scale. Fix the offer.",
-    "Would a peer repeat the promise? If not, traffic makes the weakness famous.",
-    "Market, message, media, math. Allowable acquisition cost from gross profit. One control. One variable.",
-    "More of the channel that already pays, then better, then a new channel. Not three new channels at once.",
-    "Every new dollar needs a number: cost per response, cost per sale, collected cash. Hope is not a channel."
+    "Distinguish observed demand, paid sales and collected cash from assumptions.",
+    "Identify the largest growth constraint across acquisition, conversion, delivery, retention and cash.",
+    "Estimate direct cost and capacity using known data, and label unknowns.",
+    "Choose a small channel or offer experiment with a meaningful metric and decision date.",
+    "Increase spend or capacity in proportion to evidence, unit economics and risk."
   ],
   "produces": [
-    "The evidence someone paid, or a stop",
-    "The control you will scale",
-    "Allowable cost and the number you will watch",
-    "The one channel getting more, not a new menu"
+    "Current evidence and unknowns",
+    "Growth constraint and buyer",
+    "Experiment, economics and decision rule",
+    "Owner and next action"
   ]
 }

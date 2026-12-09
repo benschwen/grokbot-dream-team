@@ -1,0 +1,37 @@
+{
+  "id": "local-discovery",
+  "title": "Improve local business discovery",
+  "label": "Local discovery",
+  "lead": "godin",
+  "stages": [
+    "strategy",
+    "copy"
+  ],
+  "members": [
+    "godin",
+    "kennedy",
+    "cardone"
+  ],
+  "signals": [
+    "local search",
+    "google business profile",
+    "google maps ranking",
+    "local visibility",
+    "local seo"
+  ],
+  "steps": [
+    "Identify the customer, geography and services actually offered. Check the existing business profile and site for accuracy.",
+    "Review primary platform guidance on relevance, distance and prominence. Do not promise a specific local ranking.",
+    "Develop useful local service information, a practical inquiry path and an ethical review request for real customers.",
+    "Track profile actions, qualified contacts, appointments and collected revenue by period where available."
+  ],
+  "produces": [
+    "Accurate business information and gaps",
+    "Customer questions and useful content",
+    "Ethical review and inquiry plan",
+    "Baseline and next measurement"
+  ],
+  "taskTypes": [
+    "local-discovery"
+  ]
+}

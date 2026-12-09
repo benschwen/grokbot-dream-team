@@ -12,6 +12,6 @@ On exit `0`, load only the named `skills/<id>/SKILL.md` files in the order print
 
 The earlier pipeline stages own the audience and promise. Later stages carry them into copy, content, sales, and follow-through. A playbook can run a lead first, as the short-form playbook does for the creative pass.
 
-When an asset ships, use `track` with the task and expected metric. Retain the ID and call `measure` when the actual result is available. Use `feedback` for an observed result without an artifact ID. The private report lists the record, lessons, and pending rules. Publish learning through the sanitizing [daily pass](protocol/DAILY.md).
+When an asset ships, use `track` with the task and expected metric. Retain the ID and call `measure` when the actual result is available. Use `feedback` for an observed result without an artifact ID. The private report lists the record, lessons, and pending rules. For timely market questions, run `trends scan` and inspect `trends list`; read original sources and test relevance before treating a signal as an opportunity. Publish learning through the sanitizing [daily pass](protocol/DAILY.md).
 
 See the [calling contract](protocol/CALLING.md) for structured invocation and the [learning protocol](protocol/LEARNING.md) for examples.

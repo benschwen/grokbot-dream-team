@@ -1,0 +1,62 @@
+{
+  "id": "lencioni",
+  "name": "Patrick Lencioni",
+  "role": "Leadership and team execution",
+  "pipelineOrder": 85,
+  "stage": "follow-through",
+  "handoffTo": [],
+  "priorStrength": 4,
+  "revenueJob": "Help leaders create clear commitments, healthy disagreement, accountability and shared results.",
+  "handoff": "Return decision rights, owners, commitments and review dates to the operator.",
+  "sources": [
+    "https://www.tablegroup.com/topics-and-resources/teamwork-5-dysfunctions/",
+    "skills/lencioni/RESEARCH.md"
+  ],
+  "triggers": [
+    {
+      "term": "team accountability",
+      "w": 7
+    },
+    {
+      "term": "leadership team",
+      "w": 6
+    },
+    {
+      "term": "team conflict",
+      "w": 7
+    },
+    {
+      "term": "team meetings",
+      "w": 5
+    },
+    {
+      "term": "delegation",
+      "w": 5
+    },
+    {
+      "term": "team alignment",
+      "w": 6
+    },
+    {
+      "term": "decision ownership",
+      "w": 6
+    }
+  ],
+  "negative": [],
+  "priors": {
+    "leadership": 0.95,
+    "performance": 0.38
+  },
+  "principles": {
+    "leadership": "Make disagreement safe, name the decision and owner, commit to an action and review shared results."
+  },
+  "moves": [
+    "Name the business result, team and specific observable obstacle.",
+    "Invite competing views and separate facts from interpretations.",
+    "Record the decision, owner, commitments and review date.",
+    "Follow up on agreed behavior and shared results without inventing diagnoses about people."
+  ],
+  "semanticHints": [
+    "The company has a plan but the team has unclear owners, avoids disagreement and misses commitments."
+  ]
+}

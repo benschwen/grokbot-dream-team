@@ -1,0 +1,39 @@
+{
+  "id": "leadership",
+  "title": "Improve team execution",
+  "label": "Leadership and execution",
+  "lead": "lencioni",
+  "stages": [
+    "strategy",
+    "follow-through"
+  ],
+  "members": [
+    "lencioni",
+    "robbins",
+    "godin"
+  ],
+  "signals": [
+    "team accountability",
+    "leadership team",
+    "team conflict",
+    "team meetings",
+    "delegation",
+    "team alignment",
+    "decision ownership"
+  ],
+  "steps": [
+    "Define the shared business outcome and the specific behavior affecting progress.",
+    "Hear multiple perspectives and identify the decision that is stalled.",
+    "Record the decision, owner, commitments and review date.",
+    "Review progress and adapt based on evidence without speculating about people's motives."
+  ],
+  "produces": [
+    "Shared result and observed obstacle",
+    "Decision and unresolved disagreements",
+    "Owners and commitments",
+    "Review date and measures"
+  ],
+  "taskTypes": [
+    "leadership"
+  ]
+}

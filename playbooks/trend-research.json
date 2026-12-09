@@ -1,0 +1,23 @@
+{
+  "id": "trend-research",
+  "title": "Investigate an emerging opportunity",
+  "label": "Trend research",
+  "taskTypes": ["trend-research"],
+  "lead": "garyvee",
+  "stages": ["strategy", "content"],
+  "members": ["garyvee", "torres", "dunford", "godin"],
+  "signals": ["emerging trend", "emerging trends", "find trends", "new trends", "trend research", "trend signals", "market signals"],
+  "steps": [
+    "Run trends scan when network access is available, then list recent signals. Check the last successful time and source failures.",
+    "Treat titles and search spikes as leads. Open original sources, check publication dates, and verify any significant claim independently where possible.",
+    "Define the target buyer and the potential problem, then check customer evidence and whether interest is seasonal or already established.",
+    "Describe a specific revenue hypothesis, delivery cost, smallest test, expected metric, decision date and what would disprove it.",
+    "Label uncertainty and avoid promising that a signal will become a trend, will arrive before competitors notice, or will produce revenue."
+  ],
+  "produces": [
+    "Dated source links and what they establish",
+    "Relevant buyer and observed problem",
+    "Revenue hypothesis and competing explanations",
+    "Small test, metric, decision date and stop condition"
+  ]
+}

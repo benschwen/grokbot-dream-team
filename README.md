@@ -21,6 +21,8 @@ Each route explains its keyword hits, semantic match, prior, outcome record, and
 ```bash
 node cli.mjs embed reindex
 node cli.mjs search semantic "Customers keep reaching voicemail"
+node cli.mjs trends scan
+node cli.mjs trends list --query "AI"
 node cli.mjs fn list
 node cli.mjs fn call route --json '{"task":"Write a follow-up email"}'
 ```
@@ -33,11 +35,23 @@ node cli.mjs measure <id> --actual views=230
 node cli.mjs rules list
 ```
 
-Save the artifact ID alongside the published item. A result at or above target is a win. A result below half the target is a loss by default. A result between those bounds can be measured again. You can also record a result directly with `feedback` or its alias `outcome`. See the [learning protocol](protocol/LEARNING.md).
+Save the artifact ID alongside the published item. A result at or above target is a win. A result below half the target is a loss by default. A result between those bounds can be measured again. A win means the selected metric reached its target; a win on views or leads does not establish revenue. Record collected cash separately. You can also record a result directly with `feedback` or its alias `outcome`. See the [learning protocol](protocol/LEARNING.md).
+
+A scan collects recent public feed entries and keeps first-seen and source freshness in private storage. Search terms filter collected titles. Open the linked sources, verify claims and check customer demand before acting. The scanner does not guarantee early detection. [Research notes](research/2026-12-09-revenue-desk.md)
+
+To summarize supplied numbers, call the registry without adding estimates to cash:
+
+```bash
+node cli.mjs fn call revenue.diagnose --json '{"period":"this month","collected":5000,"invoiced":2000,"pipeline":10000,"cashTarget":10000,"directCashCosts":1500,"stages":[{"name":"inquiries","count":40},{"name":"sales","count":4}]}'
+```
+
+These figures are generic examples. Supply comparable cohort counts and the relevant period. The cash target and direct costs should represent cash received or paid in that same period. Cash after those costs is not profit. The command flags incompatible stage counts and preserves unknowns.
 
 ## Storage
 
 Live learning defaults to `~/.dream-team`. Set `DREAM_TEAM_HOME` to change it. The SQLite adapter stores private data at `$DREAM_TEAM_HOME/data/desk.db`; the Node 20 fallback uses files under the same private home. `DREAM_TEAM_STORE=sqlite|files` selects an adapter explicitly.
+
+SQLite caches deterministic replay and invalidates it when history, catalog or replay code changes. Histories that need fresh routing, including some redacted public events, bypass the cache. Run `node cli.mjs learn rebuild` to force a fresh replay. On Node with SQLite enabled, `npm run benchmark:learning` measures an isolated synthetic 10,000-outcome replay and removes its temporary data afterward.
 
 The public repo carries code, playbooks, member cards, and the allowlisted JSONL produced by `node cli.mjs export --public`. A clone on another machine can run the same commands and receive published learning when it pulls. Live learning remains local to each machine. See the [daily routine](protocol/DAILY.md) for publishing the anonymized export.
 

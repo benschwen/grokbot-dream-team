@@ -1,6 +1,6 @@
 // @ts-nocheck
 import { createHash, randomUUID } from "node:crypto";
-import { existsSync, mkdirSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { homedir } from "node:os";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -14,6 +14,10 @@ import { withStore } from "./storage.mjs";
 export { appendEvent, loadRules, readEvents, readJson, saveRules } from "./storage-files.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
+const REPLAY_FILES = ["store.mjs", "learn.mjs", "router.mjs", "stats.mjs", "match.mjs", "playbooks.mjs", "ethics.mjs", "semantic.mjs", "public-learning.mjs"];
+const replayVersion = createHash("sha256");
+for (const file of REPLAY_FILES) replayVersion.update(readFileSync(join(ROOT, "engine", file)));
+const REPLAY_VERSION = replayVersion.digest("hex");
 
 export function dataPaths(root = process.env.DREAM_TEAM_HOME || join(homedir(), ".dream-team"), options = {}) {
   const data = join(root, "data");
@@ -161,9 +165,35 @@ function initialize(paths, store) {
   });
 }
 
-function currentLearning(catalog, paths, store) {
+function currentLearning(catalog, paths, store, { forceReplay = false } = {}) {
   const events = eventsFor(paths, store);
-  const state = events.length ? replay(catalog, events) : hydrate(catalog, store.get("overlay"));
+  // Events with missing timestamps or a legacy task requiring a fresh route may depend on the current clock.
+  const cacheable = store.adapter === "sqlite" && events.length > 0 && events.every((origin) => {
+    const event = feedbackEvent(origin);
+    if (!event || !["outcome", "miss", "insight"].includes(event.kind)) return true;
+    if (!event.at || (event.kind === "insight" && !event.id)) return false;
+    if ((event.kind === "outcome" || event.kind === "miss")
+      && (!event.lead || !event.members?.length || !event.taskTypes?.length)) return false;
+    return true;
+  });
+  let state;
+  if (cacheable) {
+    const fingerprint = createHash("sha256").update(REPLAY_VERSION).update(JSON.stringify(catalog))
+      .update(JSON.stringify(events)).digest("hex");
+    const cache = store.get("replay-cache");
+    if (!forceReplay && cache?.fingerprint === fingerprint) {
+      state = cache.state;
+    } else {
+      state = replay(catalog, events);
+      try {
+        store.put("replay-cache", { fingerprint, state });
+      } catch {
+        // Cache contention must not turn a successful read into a failure.
+      }
+    }
+  } else {
+    state = events.length ? replay(catalog, events) : hydrate(catalog, store.get("overlay"));
+  }
   const rules = new Map((store.get("rules")?.rules || []).map((rule) => [rule.id, rule]));
   for (const rule of state.acceptedRules) rules.set(rule.id, rule);
   state.acceptedRules = [...rules.values()];
@@ -194,9 +224,9 @@ export function readLearningEvents(paths = dataPaths()) {
   return learningOperation(paths, (store) => eventsFor(paths, store));
 }
 
-export function writeLearning(catalog, paths, operation) {
+export function writeLearning(catalog, paths, operation, options = {}) {
   return learningOperation(paths, (store) => store.transaction(() =>
-    operation(store, { ...currentLearning(catalog, paths, store), saveState: (state) => saveState(store, state) })));
+    operation(store, { ...currentLearning(catalog, paths, store, options), saveState: (state) => saveState(store, state) })));
 }
 
 export function persistFeedback(catalog, outcome, paths = dataPaths()) {
@@ -225,7 +255,7 @@ export function rebuildLearning(catalog, paths = dataPaths()) {
     store.rebuildArtifacts?.();
     saveState(store, state);
     return { state, events, path: store.adapter === "sqlite" ? paths.database : paths.state };
-  });
+  }, { forceReplay: true });
 }
 
 export function resolveRule(catalog, id, action, paths = dataPaths()) {

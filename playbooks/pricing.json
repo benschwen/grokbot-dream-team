@@ -2,21 +2,36 @@
   "id": "pricing",
   "title": "Set a price",
   "label": "Pricing",
-  "taskTypes": ["pricing"],
+  "taskTypes": [
+    "pricing"
+  ],
   "lead": "hormozi",
-  "stages": ["offer", "copy"],
-  "members": ["hormozi", "kennedy"],
-  "signals": ["pricing", "price", "discount", "raise the price", "too expensive"],
+  "stages": [
+    "offer",
+    "copy"
+  ],
+  "members": [
+    "hormozi",
+    "kennedy",
+    "michalowicz"
+  ],
+  "signals": [
+    "pricing",
+    "price",
+    "discount",
+    "raise the price",
+    "too expensive"
+  ],
   "steps": [
-    "Price the outcome and the likelihood you can show, not the hours or the cheap competitor.",
-    "If likelihood is not evidenced, do not raise the price. Fix the proof or narrow the promise.",
-    "Write the gross profit and the allowable cost to acquire one customer before any discount.",
-    "A discount on a vague offer teaches the market that the price was theater. Change scope out loud if you must sell smaller."
+    "Describe the customer outcome, alternatives, scope and evidence available.",
+    "Calculate price, direct cost and contribution using actual or explicitly estimated inputs.",
+    "Choose a price hypothesis based on value, market alternatives, costs and capacity. Label uncertain assumptions.",
+    "Test the price and preserve transparent scope and a promise that delivery can keep."
   ],
   "produces": [
-    "The price and the outcome it is priced against",
-    "The proof that supports it, or UNKNOWN",
-    "Gross profit and allowable acquisition cost",
-    "What a smaller scope includes, if a downsell is honest"
+    "Price hypothesis and audience",
+    "Customer value and supporting evidence",
+    "Direct costs and contribution",
+    "Price test and decision rule"
   ]
 }

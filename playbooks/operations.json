@@ -1,0 +1,38 @@
+{
+  "id": "operations",
+  "title": "Improve delivery throughput",
+  "label": "Operations constraint",
+  "lead": "goldratt",
+  "stages": [
+    "strategy",
+    "offer"
+  ],
+  "members": [
+    "goldratt",
+    "michalowicz",
+    "hormozi"
+  ],
+  "signals": [
+    "bottleneck",
+    "theory of constraints",
+    "delivery capacity",
+    "fulfillment capacity",
+    "operational constraint",
+    "throughput"
+  ],
+  "steps": [
+    "Map demand, delivery steps, waiting work, capacity and quality.",
+    "Identify the likely constraint using observed data and alternative explanations.",
+    "Recover capacity and align other work with the constraint, then consider additional capacity.",
+    "Measure throughput, customer outcomes, direct costs and cash. Reassess as constraints move."
+  ],
+  "produces": [
+    "Flow and constraint evidence",
+    "Capacity and quality guardrails",
+    "Improvement experiment and cost",
+    "Owner and review date"
+  ],
+  "taskTypes": [
+    "operations"
+  ]
+}

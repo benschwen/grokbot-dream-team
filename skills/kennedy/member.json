@@ -4,7 +4,10 @@
   "role": "Direct response",
   "pipelineOrder": 30,
   "stage": "copy",
-  "handoffTo": ["brunson", "garyvee"],
+  "handoffTo": [
+    "brunson",
+    "garyvee"
+  ],
   "revenueJob": "Turn the offer into one measurable message for one market, with a deadline, a response device, and math that kills losers.",
   "handoff": "Brunson to put the control inside a funnel, GaryVee to get it seen in native formats.",
   "priorStrength": 4,
@@ -15,16 +18,46 @@
     "skills/kennedy/RESEARCH.md"
   ],
   "triggers": [
-    { "term": "direct response", "w": 6 },
-    { "term": "sales letter", "w": 6 },
-    { "term": "direct mail", "w": 5 },
-    { "term": "magnetic marketing", "w": 5 },
-    { "term": "headline", "w": 4 },
-    { "term": "deadline", "w": 3 },
-    { "term": "swipe", "w": 3 },
-    { "term": "response device", "w": 4 },
-    { "term": "usps", "w": 3 },
-    { "term": "campaign", "w": 2 }
+    {
+      "term": "direct response",
+      "w": 6
+    },
+    {
+      "term": "sales letter",
+      "w": 6
+    },
+    {
+      "term": "direct mail",
+      "w": 5
+    },
+    {
+      "term": "magnetic marketing",
+      "w": 5
+    },
+    {
+      "term": "headline",
+      "w": 4
+    },
+    {
+      "term": "deadline",
+      "w": 3
+    },
+    {
+      "term": "swipe",
+      "w": 3
+    },
+    {
+      "term": "response device",
+      "w": 4
+    },
+    {
+      "term": "usps",
+      "w": 3
+    },
+    {
+      "term": "campaign",
+      "w": 2
+    }
   ],
   "negative": [],
   "priors": {
@@ -43,10 +76,11 @@
     "pricing": "Set allowable cost from gross profit before you touch the price in public. Math kills the loser.",
     "followup": "Each touch is a new angle on the same offer and the same next step. Count cost per response.",
     "funnel": "The page is a sales letter on a screen. It still needs a control, a true deadline, and math.",
-    "growth": "No spend until market, message, offer, a true deadline, and a tracked response exist."
+    "growth": "No spend until market, message, offer, a true deadline, and a tracked response exist.",
+    "local-discovery": "Count qualified actions and collected revenue, with real customer feedback."
   },
   "moves": [
-    "Market, message, media, math — in that order. Who, the reason they respond, where they already look, what the numbers say.",
+    "Market, message, media, math \u2014 in that order. Who, the reason they respond, where they already look, what the numbers say.",
     "Every asset asks for one action you can count. Brand ads that only hope to be remembered are not this skill.",
     "Headline, specific promise, proof you have, offer, reason-why, true deadline, one response device.",
     "Set allowable acquisition cost from gross profit before you spend. Track cost per response and cost per sale.",

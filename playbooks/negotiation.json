@@ -1,0 +1,41 @@
+{
+  "id": "negotiation",
+  "title": "Negotiate workable commercial terms",
+  "label": "Negotiation",
+  "lead": "voss",
+  "stages": [
+    "strategy",
+    "sales"
+  ],
+  "members": [
+    "voss",
+    "dunford",
+    "hormozi",
+    "belfort"
+  ],
+  "signals": [
+    "negotiation",
+    "negotiate",
+    "negotiating",
+    "vendor negotiation",
+    "deal terms",
+    "payment terms",
+    "contract terms"
+  ],
+  "steps": [
+    "Identify the desired outcome, counterpart, approval authority and alternatives.",
+    "List known and missing terms covering scope, payment timing, risk and responsibilities.",
+    "Listen to the counterpart's concerns, summarize them and ask open questions.",
+    "Compare options and their cash and delivery implications. Document proposals and next steps.",
+    "Mark terms as proposed until accepted and use qualified professional review when needed."
+  ],
+  "produces": [
+    "Objectives, alternatives and boundaries",
+    "Counterpart concerns and unknowns",
+    "Options and economic implications",
+    "Proposed terms and next steps"
+  ],
+  "taskTypes": [
+    "negotiation"
+  ]
+}

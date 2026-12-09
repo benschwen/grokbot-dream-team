@@ -1,0 +1,39 @@
+{
+  "id": "activation",
+  "title": "Improve activation and repeat revenue",
+  "label": "Activation and retention",
+  "lead": "chen",
+  "stages": [
+    "strategy",
+    "offer"
+  ],
+  "members": [
+    "chen",
+    "torres",
+    "hormozi"
+  ],
+  "signals": [
+    "user activation",
+    "customer activation",
+    "cohort retention",
+    "retention curve",
+    "growth loop",
+    "churn by cohort",
+    "product retention"
+  ],
+  "steps": [
+    "Define the cohort, activation behavior, period and denominator.",
+    "Compare similar cohorts and identify a measurable drop in activation or repeat use.",
+    "Gather customer context and distinguish observed patterns from causal claims.",
+    "Choose an experiment, comparison and business outcome to track."
+  ],
+  "produces": [
+    "Cohort and denominator",
+    "Activation or retention bottleneck",
+    "Competing explanations",
+    "Experiment and measurement window"
+  ],
+  "taskTypes": [
+    "activation"
+  ]
+}
