@@ -191,6 +191,7 @@ export function buildPrompt(catalog, decision, task, sections, lessons) {
   lines.push("- Do not invent proof, testimonials, scarcity, or income claims.");
   lines.push("- Honor opt-outs. Stop means stop.");
   lines.push("- For regulated products, verify claims, product status and channel eligibility with current authoritative sources.");
+  lines.push("- Separate cash collected from signed work, pipeline and engagement. An intermediate metric is not revenue.");
   lines.push("- Earlier pipeline steps own the promise. Later steps only deliver it.");
   lines.push("- Label unknowns UNKNOWN. End with the action that happens today and the number you will watch.");
   if (decision.warnings?.length) {

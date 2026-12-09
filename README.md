@@ -35,7 +35,7 @@ node cli.mjs measure <id> --actual views=230
 node cli.mjs rules list
 ```
 
-Save the artifact ID alongside the published item. A result at or above target is a win. A result below half the target is a loss by default. A result between those bounds can be measured again. You can also record a result directly with `feedback` or its alias `outcome`. See the [learning protocol](protocol/LEARNING.md).
+Save the artifact ID alongside the published item. A result at or above target is a win. A result below half the target is a loss by default. A result between those bounds can be measured again. A win means the selected metric reached its target; a win on views or leads does not establish revenue. Record collected cash separately. You can also record a result directly with `feedback` or its alias `outcome`. See the [learning protocol](protocol/LEARNING.md).
 
 A scan collects recent public feed entries and keeps first-seen and source freshness in private storage. Search terms filter collected titles. Open the linked sources, verify claims and check customer demand before acting. The scanner does not guarantee early detection. [Research notes](research/2026-12-09-revenue-desk.md)
 
