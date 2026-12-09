@@ -44,6 +44,22 @@ const artifactsSchema = `
   END;
 `;
 
+function enableWal(db) {
+  // Simultaneous first opens can race on the journal-mode change, which may
+  // return SQLITE_BUSY immediately even with busy_timeout configured.
+  const deadline = Date.now() + 5000;
+  const sleeper = new Int32Array(new SharedArrayBuffer(4));
+  for (;;) {
+    try {
+      db.exec("PRAGMA journal_mode = WAL;");
+      return;
+    } catch (error) {
+      if ((error.errcode & 0xff) !== 5 || Date.now() >= deadline) throw error;
+      Atomics.wait(sleeper, 0, 0, 20);
+    }
+  }
+}
+
 export function sqliteStore(paths, DatabaseSync) {
   mkdirSync(paths.data, { recursive: true, mode: 0o700 });
   const db = new DatabaseSync(paths.database);
@@ -52,7 +68,7 @@ export function sqliteStore(paths, DatabaseSync) {
     db.exec("PRAGMA busy_timeout = 5000;");
     const version = db.prepare("PRAGMA user_version").get().user_version;
     if (version < 2) {
-      if (version === 0) db.exec("PRAGMA journal_mode = WAL;");
+      if (version === 0) enableWal(db);
       db.exec("BEGIN IMMEDIATE;");
       if (version === 0) db.exec(schema);
       db.exec(artifactsSchema);

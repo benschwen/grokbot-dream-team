@@ -14,7 +14,7 @@ import { withStore } from "./storage.mjs";
 export { appendEvent, loadRules, readEvents, readJson, saveRules } from "./storage-files.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
-const REPLAY_FILES = ["store.mjs", "learn.mjs", "router.mjs", "stats.mjs", "match.mjs", "playbooks.mjs", "ethics.mjs", "semantic.mjs"];
+const REPLAY_FILES = ["store.mjs", "learn.mjs", "router.mjs", "stats.mjs", "match.mjs", "playbooks.mjs", "ethics.mjs", "semantic.mjs", "public-learning.mjs"];
 const replayVersion = createHash("sha256");
 for (const file of REPLAY_FILES) replayVersion.update(readFileSync(join(ROOT, "engine", file)));
 const REPLAY_VERSION = replayVersion.digest("hex");
@@ -171,8 +171,8 @@ function currentLearning(catalog, paths, store, { forceReplay = false } = {}) {
   const cacheable = store.adapter === "sqlite" && events.length > 0 && events.every((origin) => {
     const event = feedbackEvent(origin);
     if (!event || !["outcome", "miss", "insight"].includes(event.kind)) return true;
-    if (!event.at) return false;
-    if ((event.kind === "outcome" || event.kind === "miss") && event.task
+    if (!event.at || (event.kind === "insight" && !event.id)) return false;
+    if ((event.kind === "outcome" || event.kind === "miss")
       && (!event.lead || !event.members?.length || !event.taskTypes?.length)) return false;
     return true;
   });

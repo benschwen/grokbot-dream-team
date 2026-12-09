@@ -41,6 +41,7 @@ These are dated platform announcements and guidance, not proof of a trend preced
 - Added `revenue.diagnose` for caller-supplied, same-period metrics. It leaves missing values unknown and flags incompatible funnel counts.
 - Added a replay cache for deterministic SQLite history, with invalidation and forced rebuild. Extended artifact tracking to support lower-is-better metrics and a future evaluation time.
 - On the research machine, `npm run benchmark:learning` replayed 10,000 synthetic outcomes in 1,214 ms on the first read and 40–44 ms on two cached reads. This measures one in-process workload, excludes startup and data generation, and does not predict every history or host.
+- Added bounded retry for a SQLite journal-mode race when two processes first open a new local database. Histories needing fresh routing bypass the replay cache to preserve correctness.
 
 ## Remaining work
 

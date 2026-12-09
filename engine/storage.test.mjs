@@ -5,7 +5,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import test from "node:test";
 import { catalog } from "../catalog.mjs";
-import { dataPaths, persistFeedback, persistInsight, rebuildLearning, resolveRule } from "./store.mjs";
+import { dataPaths, loadLearning, persistFeedback, persistInsight, rebuildLearning, resolveRule } from "./store.mjs";
 import { sqliteAvailable, withStore } from "./storage.mjs";
 
 function tempHome(t, adapter) {
@@ -91,10 +91,14 @@ test("SQLite replay cache updates after writes, public changes, and catalog chan
   editedCatalog.doctrine.push({ id: "new-doctrine", kind: "doctrine", teaches: ["kennedy"], text: "New doctrine." });
   assert.ok(rebuildLearning(editedCatalog, paths).state.lessons.some((lesson) => lesson.id === "new-doctrine"));
 
+  const oldFingerprint = withStore(paths, (store) => store.get("replay-cache").fingerprint);
   writeFileSync(paths.publicEvents, JSON.stringify({
     id: "public-test", kind: "outcome", public: true, win: true,
     at: "2026-01-01T00:00:00.000Z", taskTypes: ["cold-email"], members: ["kennedy"],
   }) + "\n");
+  assert.equal(loadLearning(catalog, paths).outcomes.length, 2);
+  assert.equal(withStore(paths, (store) => store.get("replay-cache").fingerprint), oldFingerprint,
+    "A redacted event needing fresh routing should bypass the deterministic cache");
   const rebuilt = rebuildLearning(catalog, paths);
   assert.equal(rebuilt.state.outcomes.length, 2);
   assert.ok(rebuilt.state.outcomes.some((outcome) => outcome.id === first.event.id));
