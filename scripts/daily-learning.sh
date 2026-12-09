@@ -7,12 +7,13 @@ if [ "$#" -ne 0 ]; then
 fi
 
 repo=$(git rev-parse --show-toplevel)
-if [ -n "${DREAM_TEAM_HOME:-}" ]; then
-  node --input-type=module - "$repo" "$DREAM_TEAM_HOME" <<'CHECK_PATH'
+node --input-type=module - "$repo" <<'CHECK_PATH'
 import { realpathSync } from "node:fs";
+import { homedir } from "node:os";
 import { basename, dirname, isAbsolute, join, relative, resolve, sep } from "node:path";
 
-const [, , repo, home] = process.argv;
+const [, , repo] = process.argv;
+const home = process.env.DREAM_TEAM_HOME || join(homedir(), ".dream-team");
 if (!isAbsolute(home)) {
   console.error("Use an absolute path for DREAM_TEAM_HOME during the daily pass.");
   process.exit(1);
@@ -38,7 +39,6 @@ if (!location || (!location.startsWith(`..${sep}`) && location !== ".." && !isAb
   process.exit(1);
 }
 CHECK_PATH
-fi
 
 branch="learning/$(date -u +%Y-%m-%d-%H%M%S)-$$"
 git -C "$repo" fetch origin main

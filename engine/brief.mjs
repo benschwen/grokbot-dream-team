@@ -43,7 +43,7 @@ const ARTIFACTS = {
       "VALUE LADDER",
       `Dream customer for: ${task}`,
       "Bait (free, solves one narrow problem completely) → frontend → core → premium → continuity.",
-      "New opportunity or an '-er' improvement? Improvements lose. Name the vehicle.",
+      "Identify the buyer's current alternative and explain the improvement with evidence.",
       "Big domino: the one belief that makes the other objections irrelevant. It must be true.",
       "Hook stops them. Story is the epiphany, not a résumé. Offer is the stack, revealed piece by piece, value totaled before price.",
       "One funnel, one next yes. Dream 100: earn the relationship before you buy the audience.",
@@ -54,10 +54,10 @@ const ARTIFACTS = {
       "UNDERPRICED ATTENTION",
       `Where does the buyer of this already spend time: ${task}`,
       "Cohorts with teeth. One bland ad for everyone is boardroom-centric.",
-      "Native to the platform. First three seconds earn the rest. Document a real moment; do not wait for a commercial.",
+      "Fit the platform. Test the first three seconds and measure retention. Document a real moment; do not wait for a commercial.",
       "Pillar recording → cut the working hooks into short native pieces.",
       "Jab, jab, jab, then ask. Give value. If they do not take the ask, give again. Do not punish the no.",
-      "Amplify only winners. Organic is the test. Paid is the volume knob on something that already holds attention.",
+      "Test organic and paid distribution where appropriate; track qualified demand, costs and collected revenue as well as attention.",
     ];
   },
   belfort(task) {
@@ -65,7 +65,7 @@ const ARTIFACTS = {
       "STRAIGHT LINE — truthful certainty only",
       `Conversation: ${task}`,
       "Open in control and gather facts: pain, how long, what they already tried, who decides, what done looks like.",
-      "Three tens. Sell the lowest one: the product will work for them, they trust you, they trust the company behind it.",
+      "Three tens: assess fit and the buyer's confidence in the product, you and the company. Support claims with real evidence.",
       "Loop, do not argue. 'Does the idea make sense?' If yes, the stall is certainty or logistics. Rebuild the weak ten with real proof and ask again.",
       "Tonality: certainty, then sincerity, then a reasonable person. Scarcity only if the limit is real.",
       "Future cost of staying the same versus the real cost of changing. No invented track record. No fake tonight-only.",
@@ -77,8 +77,8 @@ const ARTIFACTS = {
       `Target: ${task}`,
       "10X is a number of conversations, not a mood. Write the target, the close rate you have evidence for, and the conversations required this week.",
       "Find the leak: lead → first contact → conversation → offer → follow-up → collected cash.",
-      "Speed to lead is part of the offer. Same day is the standard.",
-      "Cadence that adds something each time: day 0, 1, 2, 4, 7, 14, 30, then monthly. Call, text, email.",
+      "Set a response target based on customer expectations, staffing and actual conversion data.",
+      "Use a useful, respectful follow-up cadence appropriate to the relationship, consent and channel rules.",
       "Stop on opt-out, stop, or 'do not contact.' That is the law and the brand.",
       "Scoreboard the team on collected revenue and attempts. The person closest to the buyer owns the next step.",
     ];
@@ -190,6 +190,7 @@ export function buildPrompt(catalog, decision, task, sections, lessons) {
   lines.push("Rules:");
   lines.push("- Do not invent proof, testimonials, scarcity, or income claims.");
   lines.push("- Honor opt-outs. Stop means stop.");
+  lines.push("- For regulated products, verify claims, product status and channel eligibility with current authoritative sources.");
   lines.push("- Earlier pipeline steps own the promise. Later steps only deliver it.");
   lines.push("- Label unknowns UNKNOWN. End with the action that happens today and the number you will watch.");
   if (decision.warnings?.length) {

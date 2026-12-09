@@ -49,6 +49,13 @@ function clamp(n) {
 function teacherFor(catalog, note, skills) {
   const text = String(note || "").toLowerCase();
   const rules = [
+    [/customer interview|customer discovery|unmet need|opportunity tree/, "torres"],
+    [/competitor|competitive alternative|differentiation|positioning/, "dunford"],
+    [/activation|churn|retention|cohort/, "chen"],
+    [/cash flow|cash collection|invoice|job margin|direct costs/, "michalowicz"],
+    [/bottleneck|constraint|throughput|delivery capacity/, "goldratt"],
+    [/team accountability|team conflict|leadership|decision rights/, "lencioni"],
+    [/negotiat|counteroffer|counter offer|contract terms/, "voss"],
     [/offer|price|guarantee|bonus|value/, "hormozi"],
     [/funnel|webinar|ladder|hook/, "brunson"],
     [/follow|dial|speed|activity|no one called|nobody replied|no replies/, "cardone"],
@@ -97,7 +104,7 @@ function suggestRule(catalog, { id, at, taskType, member, teacher, note, actual 
     teacher,
     delta: -0.8,
     at,
-    text: `On ${taskType}, do not lead with ${memberName} while this stays true: ${problem} Let ${teacherName} correct the promise or the proof before ${memberName} runs the same play.`,
+    text: `On ${taskType}, do not lead with ${memberName} while this stays true: ${problem} Let ${teacherName} review the evidence and next test before ${memberName} runs the same play.`,
   };
 }
 
@@ -169,7 +176,7 @@ export function applyFeedback(catalog, state, outcome) {
     at,
     text: win
       ? `${nameOf(catalog, teacher)} to ${labelList(catalog, pupils.length ? pupils : skills)}: this shape won${revenue ? ` ($${revenue})` : ""}. ${note || "Keep the same mix when the job looks like this."}`
-      : `${nameOf(catalog, teacher)} to ${labelList(catalog, pupils.length ? pupils : skills)}: this shape lost. ${note || "Change the promise, the proof, or the audience before running it again."}`,
+      : `${nameOf(catalog, teacher)} to ${labelList(catalog, pupils.length ? pupils : skills)}: this shape lost. ${note || "Investigate what changed and test a specific correction before repeating it."}`,
   };
   if (!outcome.public) next.lessons.push(lesson);
 

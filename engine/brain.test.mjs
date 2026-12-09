@@ -44,6 +44,26 @@ test("a short uses the short-form playbook and stays lean", () => {
   assert.match(brief.prompt, /skills\/garyvee\/SKILL.md/);
 });
 
+test("new specialists can review relevant feedback without assuming a copywriting problem", () => {
+  const cases = [
+    ["Customer interview revealed an unmet need", "torres"],
+    ["The competitive alternative was unclear", "dunford"],
+    ["The retention cohort dropped", "chen"],
+    ["The job margin missed direct costs", "michalowicz"],
+    ["A delivery bottleneck limited throughput", "goldratt"],
+    ["Team accountability was unclear", "lencioni"],
+    ["Negotiation stalled on contract terms", "voss"],
+  ];
+  for (const [note, teacher] of cases) {
+    const result = applyFeedback(catalog, hydrate(catalog, emptyOverlay()), {
+      id: `review-${teacher}`, at: "2026-12-09T00:00:00Z", task: "Improve business revenue", win: false,
+      note, skills: ["kennedy"],
+    });
+    assert.equal(result.event.teacher, teacher);
+    assert.match(result.suggestion.text, /review the evidence and next test/);
+  }
+});
+
 test("losses on the lead lower that member and hand the job to the rival", () => {
   let learning = hydrate(catalog, emptyOverlay());
   const task = "Write the offer and the webinar";

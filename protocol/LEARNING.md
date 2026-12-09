@@ -28,7 +28,7 @@ node cli.mjs rules dismiss <id>
 node cli.mjs rules auto --threshold 0.8
 ```
 
-Accepting a proposed prior edit updates its member card and records a generic changelog entry. Low-confidence edits can be reviewed individually. Automatic acceptance defaults to confidence `0.8`, which requires at least four consecutive outcomes. Start a fresh evidence streak after acceptance. All source changes travel through a PR.
+Accepting a proposed prior edit updates its member card and records a generic changelog entry. Lower-scored edits can be reviewed individually. Automatic acceptance defaults to the heuristic score `0.8`, which requires at least four consecutive outcomes. The score is streak / (streak + 1), not a calibrated probability or proof that the selected members caused the outcome. Review context and use comparable baselines or controlled tests where possible; small streaks are vulnerable to noise and selection bias. Start a fresh evidence streak after acceptance. All source changes travel through a PR.
 
 ## Replay and export
 

@@ -24,4 +24,11 @@ test("daily publication rejects private homes in the checkout, including symlink
     assert.equal(result.status, 1, `${home}: ${result.stderr}`);
     assert.match(result.stderr, /absolute path|private directory outside/);
   }
+  const defaultEnv = { ...process.env, HOME: repo };
+  delete defaultEnv.DREAM_TEAM_HOME;
+  const defaultHome = spawnSync("sh", ["scripts/daily-learning.sh"], {
+    cwd: repo, env: defaultEnv, encoding: "utf8", timeout: 5000,
+  });
+  assert.equal(defaultHome.status, 1, defaultHome.stderr);
+  assert.match(defaultHome.stderr, /private directory outside/);
 });
