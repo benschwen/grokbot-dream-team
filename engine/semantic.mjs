@@ -2,8 +2,8 @@ import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 
-const DIM = 512;
-const INDEX_VERSION = 1;
+const DIM = 2048;
+const INDEX_VERSION = 2;
 const STOP = new Set("a an and are at be by can for from how i is it my of on or our so that the they this to we when who with you".split(" "));
 const CONCEPTS = [
   [/\b(?:no one (?:answers|picks up)|nobody (?:answers|picks up)|never (?:answer|pick up)\w*|miss(?:ed|ing) (?:phone )?calls?|unanswered (?:phone )?calls?|(?:go|goes|going) to voicemail)\b/g, "call coverage missed ring"],

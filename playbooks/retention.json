@@ -2,22 +2,40 @@
   "id": "retention",
   "title": "Keep customers",
   "label": "Retention",
-  "taskTypes": ["retention"],
+  "taskTypes": [
+    "retention"
+  ],
   "lead": "hormozi",
-  "stages": ["offer", "strategy"],
-  "members": ["hormozi", "godin", "cardone"],
-  "signals": ["retention", "churn", "cancel", "continuity", "keep customers", "ltv"],
+  "stages": [
+    "offer",
+    "strategy"
+  ],
+  "members": [
+    "hormozi",
+    "godin",
+    "cardone",
+    "chen",
+    "torres"
+  ],
+  "signals": [
+    "retention",
+    "churn",
+    "cancel",
+    "continuity",
+    "keep customers",
+    "ltv"
+  ],
   "steps": [
-    "Name the problem that actually repeats. If nothing repeats, do not invent a retainer.",
-    "The promise you keep when it is inconvenient is the retention strategy. A points program is not.",
-    "A check-in has to be useful. Same person, a new point, a next step they asked for.",
-    "Stop the moment they cancel or opt out. Winning them back later is a reactivation, not pressure.",
-    "Do not quote someone else's lifetime value as yours."
+    "Define the customer cohort, starting population, observation window and whether retention means usage, repeat purchase or recurring revenue.",
+    "Compare comparable cohorts and identify the largest meaningful drop. State sample size and missing data.",
+    "Interview customers about a specific recent experience to understand unmet needs and competing explanations.",
+    "Choose a retention experiment with a comparison, expected outcome and measurement window.",
+    "Honor cancellations and opt-outs. Keep any reactivation contact permission-based."
   ],
   "produces": [
-    "The repeated problem",
-    "What they get for staying, in plain language",
-    "The check-in cadence",
-    "The cancel path that actually stops contact"
+    "Cohort, denominator and observation window",
+    "Observed drop and competing explanations",
+    "Experiment, business metric and guardrails",
+    "Next decision and owner"
   ]
 }

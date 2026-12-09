@@ -2,21 +2,43 @@
   "id": "positioning",
   "title": "Decide who it is for",
   "label": "Who it is for",
-  "taskTypes": ["positioning"],
+  "taskTypes": [
+    "positioning"
+  ],
   "lead": "godin",
-  "stages": ["strategy", "offer"],
-  "members": ["godin", "hormozi"],
-  "signals": ["positioning", "remarkable", "brand", "audience", "purple cow", "tribe", "who is this for", "differentiat", "word of mouth", "permission", "generic", "smallest viable"],
+  "stages": [
+    "strategy",
+    "offer"
+  ],
+  "members": [
+    "godin",
+    "hormozi",
+    "dunford"
+  ],
+  "signals": [
+    "positioning",
+    "remarkable",
+    "brand",
+    "audience",
+    "purple cow",
+    "tribe",
+    "who is this for",
+    "differentiat",
+    "word of mouth",
+    "permission",
+    "generic",
+    "smallest viable"
+  ],
   "steps": [
-    "Name the smallest group that would miss this if it disappeared. One sentence, in their words.",
-    "Write the remark a member would repeat to a peer. It has to move status, affiliation, or utility.",
-    "State the promise you will keep when it is expensive. If the current plan is average, stop and rewrite it before anyone writes ads or scripts.",
-    "Only then name the offer that promise becomes. Do not invent proof to make the sentence sound bigger."
+    "Name the customer segment and the situation that makes the offer relevant.",
+    "List the alternatives buyers actually consider, including their present workaround. Mark unverified assumptions.",
+    "Connect distinctive capabilities to buyer value and the evidence for each claim.",
+    "Describe the promise and a message the audience might share. Test the story with real customers."
   ],
   "produces": [
-    "The smallest audience, named",
-    "The sentence they would repeat",
-    "The promise, and the expensive way it is kept",
-    "A veto if the plan is still average"
+    "Best-fit audience and situation",
+    "Customer alternatives and evidence",
+    "Differentiated value and proof",
+    "A positioning story and next test"
   ]
 }

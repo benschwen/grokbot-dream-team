@@ -4,8 +4,11 @@
   "role": "Funnels",
   "pipelineOrder": 40,
   "stage": "funnel",
-  "handoffTo": ["garyvee", "belfort"],
-  "revenueJob": "Build the path of yeses: bait, frontend, core, backend, continuity — each rung earning the next.",
+  "handoffTo": [
+    "garyvee",
+    "belfort"
+  ],
+  "revenueJob": "Build the path of yeses: bait, frontend, core, backend, continuity \u2014 each rung earning the next.",
   "handoff": "GaryVee for attention into the hook, Belfort for the call at the top of the ladder.",
   "priorStrength": 4,
   "sources": [
@@ -15,16 +18,46 @@
     "skills/brunson/RESEARCH.md"
   ],
   "triggers": [
-    { "term": "value ladder", "w": 6 },
-    { "term": "funnel", "w": 5 },
-    { "term": "webinar", "w": 5 },
-    { "term": "hook story", "w": 5 },
-    { "term": "dream 100", "w": 5 },
-    { "term": "tripwire", "w": 4 },
-    { "term": "epiphany", "w": 3 },
-    { "term": "challenge", "w": 3 },
-    { "term": "clickfunnels", "w": 3 },
-    { "term": "lead squeeze", "w": 3 }
+    {
+      "term": "value ladder",
+      "w": 6
+    },
+    {
+      "term": "funnel",
+      "w": 5
+    },
+    {
+      "term": "webinar",
+      "w": 5
+    },
+    {
+      "term": "hook story",
+      "w": 5
+    },
+    {
+      "term": "dream 100",
+      "w": 5
+    },
+    {
+      "term": "tripwire",
+      "w": 4
+    },
+    {
+      "term": "epiphany",
+      "w": 3
+    },
+    {
+      "term": "challenge",
+      "w": 3
+    },
+    {
+      "term": "clickfunnels",
+      "w": 3
+    },
+    {
+      "term": "lead squeeze",
+      "w": 3
+    }
   ],
   "negative": [],
   "priors": {
@@ -37,9 +70,10 @@
   "principles": {
     "funnel": "Name the new opportunity and the one belief that makes the other objections quiet. Hook, story, offer. One next yes.",
     "offer": "An offer with no rung above and below is a single transaction. Name both before the hook.",
-    "short-form": "The hook stops them. The story is the epiphany, not a résumé. One ask.",
+    "short-form": "The hook stops them. The story is the epiphany, not a r\u00e9sum\u00e9. One ask.",
     "content": "Dream 100: serve your way into audiences that already gather your buyers before you pay to interrupt them.",
-    "direct": "The letter still needs a story that finds the vehicle. Credentials are not the story."
+    "direct": "The letter still needs a story that finds the vehicle. Credentials are not the story.",
+    "agentic-commerce": "Map discovery to the actual checkout and an honestly measured next step."
   },
   "moves": [
     "Name the dream customer and the new opportunity. If the pitch is only faster, better, or cheaper, it is an improvement and it will lose.",

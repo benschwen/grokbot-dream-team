@@ -1,0 +1,66 @@
+{
+  "id": "voss",
+  "name": "Chris Voss",
+  "role": "Commercial negotiation",
+  "pipelineOrder": 55,
+  "stage": "sales",
+  "handoffTo": [
+    "belfort",
+    "cardone"
+  ],
+  "priorStrength": 4,
+  "revenueJob": "Help both sides surface interests, negotiate workable terms and make informed decisions.",
+  "handoff": "Give sales and operations the proposed terms, open questions, boundaries and next decision.",
+  "sources": [
+    "https://www.blackswanltd.com/newsletter/3-keys-to-closing-a-negotiation-brilliantly",
+    "https://www.blackswanltd.com/newsletter/how-to-use-the-key-to-tactical-empathy",
+    "skills/voss/RESEARCH.md"
+  ],
+  "triggers": [
+    {
+      "term": "negotiation",
+      "w": 7
+    },
+    {
+      "term": "negotiate",
+      "w": 7
+    },
+    {
+      "term": "negotiating",
+      "w": 7
+    },
+    {
+      "term": "contract terms",
+      "w": 5
+    },
+    {
+      "term": "payment terms",
+      "w": 5
+    },
+    {
+      "term": "vendor negotiation",
+      "w": 7
+    },
+    {
+      "term": "deal terms",
+      "w": 6
+    }
+  ],
+  "negative": [],
+  "priors": {
+    "negotiation": 0.95,
+    "close": 0.48
+  },
+  "principles": {
+    "negotiation": "Understand the counterpart's concerns, ask open questions and document mutually understood terms and boundaries."
+  },
+  "moves": [
+    "Clarify objectives, alternatives, authority and walk-away conditions.",
+    "Listen and summarize the other side's concerns, then ask open, non-leading questions.",
+    "Compare possible terms across scope, timing, risk and payment instead of assuming price is the only variable.",
+    "Document open issues and next steps, and involve a qualified professional where appropriate."
+  ],
+  "semanticHints": [
+    "A customer or vendor wants to renegotiate the price, payment schedule and responsibilities of a business agreement."
+  ]
+}

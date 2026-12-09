@@ -8,6 +8,7 @@ register({
   input: object({
     kind: { ...string, enum: ["post", "video", "email", "dm", "idea"] },
     platform: string, task: string, expect: string, lossRatio: number, members: array(string),
+    direction: { ...string, enum: ["higher", "lower"] }, evaluateAt: string,
   }, ["kind", "platform", "task", "expect"]),
   output: { type: "object" }, handler: trackArtifact,
 });

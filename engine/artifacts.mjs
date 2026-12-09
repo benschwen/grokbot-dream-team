@@ -12,6 +12,17 @@ function metric(value) {
 export function trackArtifact(args, { catalog, paths, clock }) {
   const expected = metric(args.expect);
   if (expected.value <= 0) throw new Error("The expected metric must be above zero.");
+  const now = clock();
+  let evaluateAt = null;
+  if (args.evaluateAt !== undefined) {
+    if (!/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(?::\d{2}(?:\.\d{1,3})?)?(?:Z|[+-]\d{2}:\d{2})$/.test(args.evaluateAt)) {
+      throw new Error("evaluateAt must be an ISO timestamp with a timezone.");
+    }
+    const date = new Date(args.evaluateAt);
+    if (!Number.isFinite(date.getTime())) throw new Error("evaluateAt must be a valid timestamp.");
+    if (date <= now) throw new Error("evaluateAt must be in the future.");
+    evaluateAt = date.toISOString();
+  }
   const lossRatio = args.lossRatio ?? catalog.routing?.lossRatio ?? 0.5;
   if (!(lossRatio > 0 && lossRatio <= 1)) throw new Error("lossRatio must be above zero and at most one.");
   if (args.members?.some((id) => !catalog.skills.some((member) => member.id === id))) {
@@ -27,9 +38,10 @@ export function trackArtifact(args, { catalog, paths, clock }) {
       playbook: decision.playbook?.id ?? null, taskTypes, members,
       lead: members.includes(decision.primary) ? decision.primary : members[0],
       expectedMetric: expected.name, expectedValue: expected.value, lossRatio,
+      direction: args.direction || "higher", evaluateAt,
       actualValue: null, measuredAt: null, status: "pending",
     };
-    store.appendEvent({ id: artifact.id, kind: "artifact", at: clock().toISOString(), taskTypes, artifact });
+    store.appendEvent({ id: artifact.id, kind: "artifact", at: now.toISOString(), taskTypes, artifact });
     return { artifact };
   });
 }
@@ -46,15 +58,21 @@ export function measureArtifact(args, { catalog, paths, clock }) {
       return { artifact: previous, feedback: lastMeasurement.feedback ?? null, repeated: true };
     }
     if (previous.status !== "pending") throw new Error("The artifact already has a final result.");
-    const win = actual.value >= previous.expectedValue;
-    const loss = actual.value < previous.expectedValue * previous.lossRatio;
-    const at = clock().toISOString();
+    const now = clock();
+    if (previous.evaluateAt && now < new Date(previous.evaluateAt)) {
+      throw new Error(`Measurement is scheduled for ${previous.evaluateAt}.`);
+    }
+    const lowerIsBetter = previous.direction === "lower";
+    const win = lowerIsBetter ? actual.value <= previous.expectedValue : actual.value >= previous.expectedValue;
+    const loss = lowerIsBetter ? actual.value > previous.expectedValue / previous.lossRatio
+      : actual.value < previous.expectedValue * previous.lossRatio;
+    const at = now.toISOString();
     const artifact = { ...previous, actualValue: actual.value, measuredAt: at, status: win ? "win" : loss ? "loss" : "pending" };
     const result = win || loss ? applyFeedback(catalog, state, {
       id: `artifact-${artifact.id}`, at, task: artifact.task, taskTypes: artifact.taskTypes,
       skills: artifact.members, lead: artifact.lead, explicitLead: true, win, tracked: true,
       expected: `${artifact.expectedMetric}=${artifact.expectedValue}`, actual: args.actual,
-      note: args.note || (win ? "The measured result reached the target." : "The measured result fell below the loss threshold."),
+      note: args.note || (win ? "The measured result reached the target." : "The measured result missed the loss threshold."),
     }) : null;
     const feedback = result?.event ?? null;
     store.appendEvent({ id: randomUUID(), kind: "measurement", at, taskTypes: artifact.taskTypes, artifact, feedback });

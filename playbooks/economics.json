@@ -1,0 +1,39 @@
+{
+  "id": "economics",
+  "title": "Understand cash and job economics",
+  "label": "Cash and contribution",
+  "lead": "michalowicz",
+  "stages": [
+    "strategy",
+    "offer"
+  ],
+  "members": [
+    "michalowicz",
+    "hormozi",
+    "kennedy"
+  ],
+  "signals": [
+    "unit economics",
+    "cash flow",
+    "cash runway",
+    "contribution margin",
+    "gross margin",
+    "job profitability",
+    "profit first"
+  ],
+  "steps": [
+    "Separate collected cash, open invoices, contracted work and prospects by period.",
+    "Calculate direct costs and contribution per job using observed data; mark missing inputs.",
+    "Map when cash arrives and when costs and obligations are due.",
+    "Compare improvements to pricing, payment timing and capacity without presenting projections as cash."
+  ],
+  "produces": [
+    "Cash and receivables by period",
+    "Contribution by offer and assumptions",
+    "Cash timing and constraints",
+    "Next experiment and owner"
+  ],
+  "taskTypes": [
+    "economics"
+  ]
+}

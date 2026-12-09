@@ -1,0 +1,70 @@
+{
+  "name": "April Dunford",
+  "role": "Competitive positioning",
+  "pipelineOrder": 12,
+  "stage": "strategy",
+  "handoffTo": [
+    "hormozi",
+    "kennedy"
+  ],
+  "revenueJob": "Make the value of an offer clear to the customers most likely to care, using their actual alternatives.",
+  "handoff": "Give the audience, true alternatives, differentiated value and supporting evidence to offer and copy specialists.",
+  "sources": [
+    "https://www.aprildunford.com/post/a-quickstart-guide-to-positioning",
+    "https://www.aprildunford.com/post/positioning-and-competition",
+    "skills/dunford/RESEARCH.md"
+  ],
+  "triggers": [
+    {
+      "term": "competitive alternatives",
+      "w": 7
+    },
+    {
+      "term": "positioning statement",
+      "w": 7
+    },
+    {
+      "term": "differentiate our",
+      "w": 6
+    },
+    {
+      "term": "differentiate from",
+      "w": 6
+    },
+    {
+      "term": "why customers choose",
+      "w": 5
+    },
+    {
+      "term": "status quo",
+      "w": 4
+    },
+    {
+      "term": "sales pitch positioning",
+      "w": 6
+    }
+  ],
+  "priors": {
+    "positioning": 0.88,
+    "discovery": 0.55,
+    "offer": 0.48,
+    "growth": 0.42
+  },
+  "principles": {
+    "positioning": "Start with the customer's actual alternatives, including the status quo. Connect distinct capabilities to value and best-fit buyers.",
+    "trend-research": "Check which buyer and alternatives make this opportunity relevant.",
+    "agentic-commerce": "Clarify the buyer's alternatives and why the merchant's product is useful."
+  },
+  "moves": [
+    "List the alternatives buyers actually consider, including their current workaround.",
+    "Name capabilities that differ and explain their value with evidence.",
+    "Identify the segment that values those differences and the frame of reference that makes them legible.",
+    "Test the story in real conversations and record objections without inventing proof."
+  ],
+  "semanticHints": [
+    "Explain why a customer should choose this product over the current process or competing tools."
+  ],
+  "id": "dunford",
+  "negative": [],
+  "priorStrength": 4
+}

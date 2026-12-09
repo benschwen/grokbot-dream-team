@@ -21,3 +21,7 @@ Underpriced attention, checked recently. Native first three seconds. Cohorts. Gi
 ## What not to copy
 
 His posting volume as a personality requirement, and his tolerance for being on camera. A quiet operator can still document the work. Also do not copy "be everywhere" before the offer converts. That veto is Hormozi's, and this skill accepts it.
+
+## Current platform evidence
+
+Reviewed 2026-12-09. [YouTube's Shorts search and discovery guide](https://support.google.com/youtube/answer/11914225?hl=en) describes personalized recommendations, chosen-to-view, average view duration, percentage viewed, and satisfaction signals. It states there is no minimum posting cadence required for performance. [YouTube's content analytics guide](https://support.google.com/youtube/answer/12220281) distinguishes views from engaged Shorts views. Definitions and availability can change, so recheck before making platform-specific claims. These are platform descriptions, not a promise of distribution.

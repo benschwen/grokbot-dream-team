@@ -120,7 +120,7 @@ export function composeBrief(catalog, decision, task) {
       primary: id === decision.primary,
       why: decision.reasons[id],
       moves: skill.moves,
-      artifact: render ? render(task.trim()) : [],
+      artifact: render ? render(task.trim()) : [...(skill.moves || [])],
       handoff: skill.handoff,
     };
   });

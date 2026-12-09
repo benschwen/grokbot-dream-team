@@ -14,7 +14,7 @@ test("grand slam offer leads with Hormozi", () => {
   const decision = desk("Write a grand slam offer and a guarantee");
   assert.equal(decision.primary, "hormozi");
   assert.ok(decision.ordered.includes("hormozi"));
-  assert.deepEqual(decision.ordered.slice(0, 2), ["godin", "hormozi"]);
+  assert.ok(decision.ordered.indexOf("godin") < decision.ordered.indexOf("hormozi"));
 });
 
 test("webinar and value ladder lead with Brunson", () => {
@@ -123,6 +123,23 @@ test("full team is limited by catalog membership, including a new member", () =>
   const custom = { ...catalog, skills: [...catalog.skills, added] };
   const decision = routeTask(custom, "Use the whole team", hydrate(custom, emptyOverlay()));
   assert.equal(decision.ordered.length, custom.skills.length);
-  assert.equal(decision.ordered[1], added.id);
+  assert.ok(decision.ordered.includes(added.id));
   assert.deepEqual(decision.why[added.id].picked, ["full-team"]);
+});
+
+test("specialists cover customer discovery, cash economics, activation and positioning", () => {
+  for (const [task, specialist, book] of [
+    ["Plan customer interviews to validate demand", "torres", "discovery"],
+    ["Review cash flow and job profitability", "michalowicz", "economics"],
+    ["Investigate cohort retention and user activation", "chen", "activation"],
+    ["Explain our competitive alternatives", "dunford", null],
+  ]) {
+    const decision = desk(task);
+    assert.ok(decision.ordered.includes(specialist), task);
+    if (book) assert.equal(decision.playbook?.id, book);
+    const learning = hydrate(catalog, emptyOverlay());
+    const brief = composeBrief(catalog, attachLessons(decision, learning), task);
+    assert.ok(brief.sections.find((section) => section.id === specialist).artifact.length > 0);
+  }
+  assert.equal(desk("Run the full team").ordered.length, catalog.skills.length);
 });

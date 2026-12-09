@@ -8,6 +8,8 @@ import { find, list, validate } from "./registry.mjs";
 import "./functions/desk.mjs";
 import "./functions/semantic.mjs";
 import "./functions/artifacts.mjs";
+import "./functions/trends.mjs";
+import "./functions/revenue.mjs";
 
 const ROOT = fileURLToPath(new URL("../", import.meta.url));
 let repoCatalog = defaultCatalog;

@@ -70,3 +70,7 @@ Kennedy's line, carried by Brunson after he took on Magnetic Marketing, is that 
 ## Hand off
 
 Brunson sequences the controls. GaryVee gets the winning message into native formats without sanding off the offer. If either of them removes the response device to "let it breathe," you put it back.
+
+## Measurement update
+
+Use a specific audience, offer, channel, attribution method and observation window. Track response, qualified conversation, proposal, paid sale and cash collected separately. A tracking model assigns credit but does not by itself establish incrementality. Run a suitable comparison when the decision warrants it. Google Analytics distinguishes key events from Google Ads conversions and attribution. See [Google Analytics key events and conversions](https://support.google.com/analytics/answer/13965727?hl=en) and [attribution](https://support.google.com/analytics/answer/12958241?hl=en), reviewed 2026-12-09.

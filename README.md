@@ -21,6 +21,8 @@ Each route explains its keyword hits, semantic match, prior, outcome record, and
 ```bash
 node cli.mjs embed reindex
 node cli.mjs search semantic "Customers keep reaching voicemail"
+node cli.mjs trends scan
+node cli.mjs trends list --query "AI"
 node cli.mjs fn list
 node cli.mjs fn call route --json '{"task":"Write a follow-up email"}'
 ```
@@ -34,6 +36,16 @@ node cli.mjs rules list
 ```
 
 Save the artifact ID alongside the published item. A result at or above target is a win. A result below half the target is a loss by default. A result between those bounds can be measured again. You can also record a result directly with `feedback` or its alias `outcome`. See the [learning protocol](protocol/LEARNING.md).
+
+A scan collects recent public feed entries and keeps first-seen and source freshness in private storage. Search terms filter collected titles. Open the linked sources, verify claims and check customer demand before acting. The scanner does not guarantee early detection. [Research notes](research/2026-12-09-revenue-desk.md)
+
+To summarize supplied numbers, call the registry without adding estimates to cash:
+
+```bash
+node cli.mjs fn call revenue.diagnose --json '{"period":"this month","collected":5000,"invoiced":2000,"pipeline":10000,"cashTarget":10000,"directCashCosts":1500,"stages":[{"name":"inquiries","count":40},{"name":"sales","count":4}]}'
+```
+
+These figures are generic examples. Supply comparable cohort counts and the relevant period. The cash target and direct costs should represent cash received or paid in that same period. Cash after those costs is not profit. The command flags incompatible stage counts and preserves unknowns.
 
 ## Storage
 

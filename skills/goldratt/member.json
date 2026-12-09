@@ -1,0 +1,63 @@
+{
+  "id": "goldratt",
+  "name": "Eliyahu Goldratt",
+  "role": "Operations and constraints",
+  "pipelineOrder": 13,
+  "stage": "strategy",
+  "handoffTo": [
+    "michalowicz",
+    "hormozi"
+  ],
+  "priorStrength": 4,
+  "revenueJob": "Find the system constraint that limits fulfilled, profitable work and improve throughput.",
+  "handoff": "Give the cash and offer specialists the binding constraint, capacity, and measured consequence.",
+  "sources": [
+    "https://www.goldrattresearchlabs.com/introduction-to-toc/",
+    "skills/goldratt/RESEARCH.md"
+  ],
+  "triggers": [
+    {
+      "term": "bottleneck",
+      "w": 6
+    },
+    {
+      "term": "theory of constraints",
+      "w": 7
+    },
+    {
+      "term": "delivery capacity",
+      "w": 6
+    },
+    {
+      "term": "fulfillment capacity",
+      "w": 6
+    },
+    {
+      "term": "operational constraint",
+      "w": 7
+    },
+    {
+      "term": "throughput",
+      "w": 5
+    }
+  ],
+  "negative": [],
+  "priors": {
+    "operations": 0.95,
+    "growth": 0.45,
+    "economics": 0.5
+  },
+  "principles": {
+    "operations": "Identify the constraint, improve its use, align other work with it, add capacity if needed, and reassess.",
+    "revenue-diagnosis": "Trace the limiting step across demand, sales, delivery, retention and collections."
+  },
+  "moves": [
+    "Map demand, the steps to delivery, work waiting and actual capacity.",
+    "Identify the best-supported limiting step and test alternative explanations.",
+    "Reduce wasted constraint time and coordinate upstream work before considering more capacity.",
+    "Measure throughput, delivery quality and cash. Reassess when the constraint moves."
+  ],
+  "semanticHints": [
+    "Orders are coming in faster than the team can fulfill them and the backlog keeps growing."
+  ]
+}

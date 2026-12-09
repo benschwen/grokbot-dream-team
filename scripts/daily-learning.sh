@@ -7,21 +7,40 @@ if [ "$#" -ne 0 ]; then
 fi
 
 repo=$(git rev-parse --show-toplevel)
-case "${DREAM_TEAM_HOME:-}" in
-  "") ;;
-  /*)
-    if [ "$DREAM_TEAM_HOME" = "$repo" ]; then
-      printf '%s\n' "Point DREAM_TEAM_HOME at a private directory outside the checkout." >&2
-      exit 1
-    fi
-    ;;
-  *)
-    printf '%s\n' "Use an absolute path for DREAM_TEAM_HOME during the daily pass." >&2
-    exit 1
-    ;;
-esac
+if [ -n "${DREAM_TEAM_HOME:-}" ]; then
+  node --input-type=module - "$repo" "$DREAM_TEAM_HOME" <<'CHECK_PATH'
+import { realpathSync } from "node:fs";
+import { basename, dirname, isAbsolute, join, relative, resolve, sep } from "node:path";
 
-branch="learning/$(date -u +%Y-%m-%d)"
+const [, , repo, home] = process.argv;
+if (!isAbsolute(home)) {
+  console.error("Use an absolute path for DREAM_TEAM_HOME during the daily pass.");
+  process.exit(1);
+}
+// Resolve symlinks even when the final private directory has not yet been created.
+function canonical(path) {
+  let current = resolve(path);
+  const missing = [];
+  for (;;) {
+    try { return join(realpathSync(current), ...missing.reverse()); }
+    catch (error) {
+      if (error.code !== "ENOENT") throw error;
+      const parent = dirname(current);
+      if (parent === current) throw error;
+      missing.push(basename(current));
+      current = parent;
+    }
+  }
+}
+const location = relative(canonical(repo), canonical(home));
+if (!location || (!location.startsWith(`..${sep}`) && location !== ".." && !isAbsolute(location))) {
+  console.error("Point DREAM_TEAM_HOME at a private directory outside the checkout.");
+  process.exit(1);
+}
+CHECK_PATH
+fi
+
+branch="learning/$(date -u +%Y-%m-%d-%H%M%S)-$$"
 git -C "$repo" fetch origin main
 scratch=$(mktemp -d)
 worktree="$scratch/review"
@@ -40,6 +59,9 @@ cleanup() {
 trap cleanup EXIT
 cd "$worktree"
 
+if ! node cli.mjs trends scan; then
+  printf '%s\n' "Trend scan failed. Existing signals remain available." >&2
+fi
 node cli.mjs learn rebuild >/dev/null
 node cli.mjs rules auto
 node cli.mjs export --public > "$scratch/public.jsonl"
@@ -55,7 +77,7 @@ if [ -f CHANGELOG.md ]; then git add -- CHANGELOG.md; fi
 git diff --cached --check
 node cli.mjs member check
 npm test
-git commit -m "Update anonymized desk learning for ${branch#learning/}"
+git commit -m "Update anonymized desk learning"
 git -c 'credential.helper=!gh auth git-credential' push origin "HEAD:refs/heads/$branch"
 pr=$(gh pr create --base main --head "$branch" --title "Update anonymized desk learning" --body-file - <<'PR_BODY'
 Publishes anonymized outcome records and any high-confidence member prior changes. The local test suite and member catalog check passed.

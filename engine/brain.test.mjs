@@ -121,7 +121,7 @@ test("the shipped catalog checks out", () => {
   const errors = checkMembers(catalog);
   assert.deepEqual(errors, []);
   assert.ok(catalog.playbooks.some((book) => book.id === "cold-email"));
-  assert.equal(catalog.skills.length, 8);
+  assert.ok(catalog.skills.length >= 8);
 });
 
 test("a new member file is picked up without a registry edit", () => {

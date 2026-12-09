@@ -1,0 +1,41 @@
+{
+  "id": "revenue-diagnosis",
+  "title": "Find the next revenue constraint",
+  "label": "Revenue diagnosis",
+  "lead": "goldratt",
+  "stages": [
+    "strategy",
+    "offer"
+  ],
+  "members": [
+    "goldratt",
+    "michalowicz",
+    "chen",
+    "hormozi",
+    "torres"
+  ],
+  "signals": [
+    "revenue leak",
+    "revenue leaks",
+    "revenue bottleneck",
+    "revenue funnel diagnosis",
+    "revenue diagnosis",
+    "revenue constraint"
+  ],
+  "steps": [
+    "Define the business, time period and revenue goal. Distinguish cash collected, invoices, signed work and prospective pipeline.",
+    "If data is available, use revenue.diagnose to compare consistent funnel stages and mark missing values.",
+    "Examine demand, conversion, fulfillment, retention, collection and contribution. Identify the largest evidence-backed constraint, or name what data is missing.",
+    "Propose one small experiment with an owner, cost, expected result, measurement date and stop condition.",
+    "Reassess after the result, keeping revenue, margin and cash timing distinct."
+  ],
+  "produces": [
+    "Collected, contracted and prospective revenue",
+    "Comparable funnel and delivery metrics",
+    "Constraint, evidence and alternatives",
+    "Experiment, economics and next decision"
+  ],
+  "taskTypes": [
+    "revenue-diagnosis"
+  ]
+}

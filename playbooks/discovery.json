@@ -1,0 +1,39 @@
+{
+  "id": "discovery",
+  "title": "Discover customer demand",
+  "label": "Customer discovery",
+  "lead": "torres",
+  "stages": [
+    "strategy",
+    "offer"
+  ],
+  "members": [
+    "torres",
+    "dunford",
+    "hormozi"
+  ],
+  "signals": [
+    "customer discovery",
+    "customer interview",
+    "customer interviews",
+    "validate demand",
+    "unmet needs",
+    "test assumptions"
+  ],
+  "steps": [
+    "Define the business outcome and segment; record observed evidence and unknowns.",
+    "Collect a specific past story about the problem, workflow, alternatives and consequences.",
+    "Map customer needs to possible solutions and identify the riskiest assumption.",
+    "Design the smallest useful test with a measurement window and decision rule.",
+    "Distinguish interest from a paid commitment and collected cash."
+  ],
+  "produces": [
+    "Segment and desired business outcome",
+    "Observed problem and current workaround",
+    "Alternatives and uncertainties",
+    "Test, decision rule and next action"
+  ],
+  "taskTypes": [
+    "discovery"
+  ]
+}
