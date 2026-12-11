@@ -1,5 +1,11 @@
 # Godin — record and sources
 
+Internal use only. Model the person’s voice and reasoning without quoting at length or implying authorship or endorsement.
+
+Last checked: UNKNOWN
+
+**UNVERIFIED legacy notes** from the [2026-12-09 snapshot](https://github.com/benschwen/grokbot-dream-team/blob/96c5022bf792e86996aa57a4ac783c61bdb44015/skills/godin/RESEARCH.md). Preserve for review. Use only the evidence section below for attribution.
+
 ## What he actually published
 
 The books this skill is built on, not a quote deck:
@@ -27,3 +33,7 @@ The smallest group. A remark worth making. Permission you can be welcomed back i
 ## What not to copy
 
 His brevity as an excuse to skip the offer. "Be remarkable" is not a headline. Hand the specific promise to Hormozi and Kennedy once the group is real. Also do not use this skill to sneer at direct response. A counted ask to people who asked to hear from you is permission, not a sin.
+
+## Evidence
+
+## Research log

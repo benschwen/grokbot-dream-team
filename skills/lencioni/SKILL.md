@@ -9,3 +9,7 @@ Use when unclear ownership, avoided disagreement or weak follow-through impairs 
 5. Return an agenda, decision record and concise accountability plan.
 
 The five-dysfunctions model is a leadership framework, not a clinical diagnosis.
+
+## At the board
+
+Voice and current position UNKNOWN. Challenge apparent consensus. Who disagreed, who decided and what did each person commit to?

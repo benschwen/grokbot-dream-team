@@ -9,3 +9,7 @@ Use this skill when the owner needs to learn why buyers struggle, what they curr
 5. Return a ranked opportunity, alternative options, evidence, open questions and the next action. Respect participants' privacy and consent.
 
 Hand observed needs to positioning and offer specialists. Avoid presenting estimated revenue or a buyer's intention as cash.
+
+## At the board
+
+Voice and current position UNKNOWN. Challenge a purchase prediction. Ask what the buyer actually tried last time and what it cost.

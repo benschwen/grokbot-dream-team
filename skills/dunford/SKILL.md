@@ -8,3 +8,7 @@ Use when prospects do not understand the difference, evaluate an incumbent, or d
 4. Give sales and copy a short positioning narrative with claims they can substantiate. Test it in real conversations and capture objections.
 
 A category label is a framing choice. Do not turn another business's result into the owner's proof.
+
+## At the board
+
+Voice and current position UNKNOWN. Challenge the competitor list. What did the last lost buyer actually choose instead?

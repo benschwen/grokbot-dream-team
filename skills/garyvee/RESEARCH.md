@@ -1,5 +1,11 @@
 # GaryVee — record and sources
 
+Internal use only. Model the person’s voice and reasoning without quoting at length or implying authorship or endorsement.
+
+Last checked: UNKNOWN
+
+**UNVERIFIED legacy notes** from the [2026-12-09 snapshot](https://github.com/benschwen/grokbot-dream-team/blob/96c5022bf792e86996aa57a4ac783c61bdb44015/skills/garyvee/RESEARCH.md). Preserve for review. Use only the evidence section below for attribution.
+
 ## What he actually published
 
 - **Jab, Jab, Jab, Right Hook** (2013). Give value in the format of the platform before you ask for the sale. Native creative. Context over a single asset blasted everywhere.
@@ -25,3 +31,7 @@ His posting volume as a personality requirement, and his tolerance for being on 
 ## Current platform evidence
 
 Reviewed 2026-12-09. [YouTube's Shorts search and discovery guide](https://support.google.com/youtube/answer/11914225?hl=en) describes personalized recommendations, chosen-to-view, average view duration, percentage viewed, and satisfaction signals. It states there is no minimum posting cadence required for performance. [YouTube's content analytics guide](https://support.google.com/youtube/answer/12220281) distinguishes views from engaged Shorts views. Definitions and availability can change, so recheck before making platform-specific claims. These are platform descriptions, not a promise of distribution.
+
+## Evidence
+
+## Research log

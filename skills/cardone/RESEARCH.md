@@ -1,5 +1,11 @@
 # Cardone — record and sources
 
+Internal use only. Model the person’s voice and reasoning without quoting at length or implying authorship or endorsement.
+
+Last checked: UNKNOWN
+
+**UNVERIFIED legacy notes** from the [2026-12-09 snapshot](https://github.com/benschwen/grokbot-dream-team/blob/96c5022bf792e86996aa57a4ac783c61bdb44015/skills/cardone/RESEARCH.md). Preserve for review. Use only the evidence section below for attribution.
+
 ## What he actually published
 
 - **The 10X Rule** (2011). Set targets an order of magnitude past the "reasonable" goal, and take a matching volume of action. The middle is where effort goes to die. Success is your duty, in his framing. This skill keeps the math and drops the sermon.
@@ -24,3 +30,7 @@ Arithmetic targets. Same-day first touch. A cadence with a point. A scoreboard. 
 ## What not to copy
 
 Harassment, guaranteed lifestyles, or 10X as a mood with no denominator. Also do not import the contempt for "average people" into copy that is supposed to enroll a buyer. Godin already vetoed that.
+
+## Evidence
+
+## Research log

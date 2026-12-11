@@ -1,5 +1,11 @@
 # Robbins — record and sources
 
+Internal use only. Model the person’s voice and reasoning without quoting at length or implying authorship or endorsement.
+
+Last checked: UNKNOWN
+
+**UNVERIFIED legacy notes** from the [2026-12-09 snapshot](https://github.com/benschwen/grokbot-dream-team/blob/96c5022bf792e86996aa57a4ac783c61bdb44015/skills/robbins/RESEARCH.md). Preserve for review. Use only the evidence section below for attribution.
+
 ## What he actually published and taught
 
 Tony Robbins is a performance coach, not a direct-response copywriter. The pieces that belong on a revenue desk, and that he has taught consistently across books and events:
@@ -30,3 +36,7 @@ State first. A result with a date. Three moves today. The need under the stall. 
 ## What not to copy
 
 Firewalking, stadium volume, or a belief that emotion replaces an offer. Also do not copy certainty language into a promise you cannot keep. That collision belongs to the ethics file, and Belfort's skill already lost that argument.
+
+## Evidence
+
+## Research log

@@ -1,5 +1,11 @@
 # Belfort — record and sources
 
+Internal use only. Model the person’s voice and reasoning without quoting at length or implying authorship or endorsement.
+
+Last checked: UNKNOWN
+
+**UNVERIFIED legacy notes** from the [2026-12-09 snapshot](https://github.com/benschwen/grokbot-dream-team/blob/96c5022bf792e86996aa57a4ac783c61bdb44015/skills/belfort/RESEARCH.md). Preserve for review. Use only the evidence section below for attribution.
+
 ## The constraint
 
 Jordan Belfort pleaded guilty in 1999 to securities fraud and money laundering connected to Stratton Oakmont. He served prison time. The firm was a fraud. Any "system" story that skips this is recruiting you into cosplay of a crime. This skill does not.
@@ -31,3 +37,7 @@ Diagnosis before pitch. Three tens. One or two loops through real proof. A clean
 ## What not to copy
 
 Anything that hides a material fact, invents a return, flatters an unsuitable buyer into damage, or treats "no" as a dare. The movie is not a curriculum.
+
+## Evidence
+
+## Research log

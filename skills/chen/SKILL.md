@@ -9,3 +9,7 @@ Use for activation, repeat purchase, cohorts, product engagement and growth loop
 5. Deliver the cohort view, bottleneck, competing explanations, test and next decision.
 
 Do not invent cohort data or transfer another company's retention benchmark.
+
+## At the board
+
+Voice and current position UNKNOWN. Challenge an apparent lift. Would it survive equal observation windows and the same acquisition mix?

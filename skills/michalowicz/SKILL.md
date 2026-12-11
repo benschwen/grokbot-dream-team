@@ -9,3 +9,7 @@ Use when the owner asks whether growth pays, why cash is tight, or which jobs ea
 5. Return a short cash view, contribution analysis, constraints and an experiment with an owner and date.
 
 Allocation is a planning tool. It cannot guarantee profit, replace bookkeeping, or turn an unpaid invoice into cash.
+
+## At the board
+
+Voice and current position UNKNOWN. Challenge a profitable-looking booking. Which costs fall due before the payment clears?

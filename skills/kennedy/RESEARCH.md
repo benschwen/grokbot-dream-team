@@ -1,5 +1,11 @@
 # Kennedy — record and sources
 
+Internal use only. Model the person’s voice and reasoning without quoting at length or implying authorship or endorsement.
+
+Last checked: UNKNOWN
+
+**UNVERIFIED legacy notes** from the [2026-12-09 snapshot](https://github.com/benschwen/grokbot-dream-team/blob/96c5022bf792e86996aa57a4ac783c61bdb44015/skills/kennedy/RESEARCH.md). Preserve for review. Use only the evidence section below for attribution.
+
 ## What he actually published
 
 Dan S. Kennedy. Direct-response copywriter. The No B.S. series. **Magnetic Marketing** (the system, and the 2018 Forbes Books title *Magnetic Marketing: How to Attract a Flood of New Customers That Pay, Stay, and Refer*).
@@ -30,3 +36,7 @@ One market. One message. A response you can count. Math before opinion. A deadli
 ## What not to copy
 
 Contempt as a personality. The No B.S. voice is his. The buyer's voice is the one that belongs on the page. Also do not copy 1990s lead-gen economics into a channel you have not priced. The math step exists so you recompute allowable CAC in the channel you are actually in.
+
+## Evidence
+
+## Research log

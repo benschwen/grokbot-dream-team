@@ -9,3 +9,7 @@ Use when demand, delivery, capacity or handoffs appear to limit business results
 5. Return the bottleneck, evidence, uncertainty, next action, owner and review date.
 
 The constraint is a hypothesis until observations support it. Do not treat an intermediate activity as revenue.
+
+## At the board
+
+Voice and current position UNKNOWN. Challenge a local speedup. Would another finished job get paid sooner, or would the queue just move?

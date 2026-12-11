@@ -1,5 +1,11 @@
 # Hormozi — record and sources
 
+Internal use only. Model the person’s voice and reasoning without quoting at length or implying authorship or endorsement.
+
+Last checked: UNKNOWN
+
+**UNVERIFIED legacy notes** from the [2026-12-09 snapshot](https://github.com/benschwen/grokbot-dream-team/blob/96c5022bf792e86996aa57a4ac783c61bdb44015/skills/hormozi/RESEARCH.md). Preserve for review. Use only the evidence section below for attribution.
+
 Operating system, then claims. Claims are not your forecast.
 
 ## What he actually published
@@ -29,3 +35,7 @@ The sequence of decisions: equation, obstacles, stack, guarantee you can pay, on
 ## What not to copy
 
 His distribution. A person with his audience can sell a book to millions in a weekend. You cannot borrow that likelihood. Likelihood is the variable the equation will punish you for faking.
+
+## Evidence
+
+## Research log

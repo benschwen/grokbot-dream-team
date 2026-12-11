@@ -1,5 +1,11 @@
 # Brunson — record and sources
 
+Internal use only. Model the person’s voice and reasoning without quoting at length or implying authorship or endorsement.
+
+Last checked: UNKNOWN
+
+**UNVERIFIED legacy notes** from the [2026-12-09 snapshot](https://github.com/benschwen/grokbot-dream-team/blob/96c5022bf792e86996aa57a4ac783c61bdb44015/skills/brunson/RESEARCH.md). Preserve for review. Use only the evidence section below for attribution.
+
 ## What he actually published
 
 The Secrets trilogy is the canon.
@@ -24,3 +30,7 @@ One dream customer. A vehicle that is not "better." One belief. One ladder. One 
 ## What not to copy
 
 Funnel software as a personality. The pages are worthless if the rung is an improvement offer with a countdown that resets. Also do not import his audience. Dream 100 is the substitute for not having it.
+
+## Evidence
+
+## Research log
