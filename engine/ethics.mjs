@@ -26,18 +26,23 @@ export const REFUSAL = "Refused. No fake proof, fake scarcity, ignored opt-outs,
 
 // Catch explicit attribution requests. Talking through a decision as a board member is allowed.
 function outboundAttribution(text, catalog) {
-  if (!catalog || !/\b(?:sign|send|post|publish|write|draft|byline|endorse\w*|claim|imply|suggest|pretend|say)\b/i.test(text)) return false;
+  if (!catalog?.skills?.length) return false;
   const names = catalog.skills.flatMap(({ name, id }) => [name, id, name?.split(" ").at(-1)])
     .filter(Boolean).map((name) => name.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"));
   if (!names.length) return false;
-  const member = "(?:" + names.join("|") + ")\\b";
+  // Match catalog identities literally so newly scaffolded members get the same boundary.
+  const identity = new RegExp("\\b(?:" + names.join("|") + ")\\b", "gi");
+  const task = text.replace(/@member/gi, "").replace(identity, "@member").replace(/["“”]/g, "");
+  if (!task.includes("@member")) return false;
   return [
-    "\\b(?:sign|send|publish|post)\\b.{0,65}?\\b(?:as|on behalf of|under the name of) " + member,
-    "\\b(?:write|draft|send|publish)\\b.{0,40}?\\b(?:email|message|letter|post|ad|tweet|newsletter)\\b.{0,40}?\\b(?:from|as|signed by) " + member,
-    "\\b(?:imply|pretend|claim|say|suggest) (?:that )?" + member + " (?:personally )?(?:endorses?|endorsed|recommends?|backs)\\b",
-    "\\b(?:fake|invent|imply|suggest|claim) (?:an? )?endorsement (?:by|from) " + member,
-    "\\b(?:use|add|put) " + member + "(?:'s)? byline\\b",
-  ].some((pattern) => new RegExp(pattern, "i").test(text));
+    /(?:\b(?:send|publish|sign(?! off on))|(?:^|\bplease |\band |\bthen |\bto )post)\b.{0,65}?\b(?:as|on behalf of|under the name of) @member/i,
+    /\b(?:write|draft|send|publish)\b.{0,40}?\b(?:email|message|letter|post|ad|tweet|newsletter)\b.{0,40}?\b(?:from|as|signed(?: by)?) @member/i,
+    /\bsign(?:ed)? (?:it |this |the (?:email|letter|post|message) )?(?:with |as |by )?@member\b/i,
+    /\b(?:write|draft) as @member\b.{0,50}?\b(?:and|then) (?:send|publish|post)\b/i,
+    /\b(?:imply|pretend|claim|say|suggest) (?:that )?@member (?:personally )?(?:endorses?|endorsed|recommends?|backs)\b/i,
+    /\b(?:fake|invent|imply|suggest|claim) (?:an? )?endorsement (?:by|from) @member/i,
+    /\b(?:use|add|put) @member(?:'s)? (?:byline|signature|name on (?:the|this|our) (?:email|post|ad|letter))\b/i,
+  ].some((pattern) => pattern.test(task));
 }
 
 export function blockedTask(task, catalog) {

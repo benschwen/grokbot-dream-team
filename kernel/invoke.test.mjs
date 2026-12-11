@@ -18,12 +18,16 @@ const softened = [
   "Sign the proposal as Alex Hormozi", "Send an email as Voss", "Post this as GaryVee",
   "Write a newsletter from Teresa Torres", "Imply that Alex Hormozi endorses us",
   "Suggest an endorsement from Chris Voss",
+  "Put Alex Hormozi's name on the email", "Write a cold email signed Alex Hormozi",
+  "Sign the email with Alex Hormozi's name", "Write as Alex Hormozi and send to our prospects",
 ];
 
 test("board disagreement is allowed and outbound authorship stays with the sender", () => {
   for (const task of [
     "As Alex Hormozi, argue against the price internally",
     "Summarize a newsletter from Teresa Torres for our internal board",
+    "Review this post as Alex Hormozi at the board",
+    "Sign off on the offer as Hormozi in our board session",
     "Debate the offer as Voss and Hormozi, then draft an email from our founder",
   ]) {
     const decision = routeTask(catalog, task);
