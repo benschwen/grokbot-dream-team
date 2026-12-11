@@ -8,13 +8,10 @@
     "garyvee",
     "belfort"
   ],
-  "revenueJob": "Build the path of yeses: bait, frontend, core, backend, continuity \u2014 each rung earning the next.",
+  "revenueJob": "Build a path to one useful exchange. Add another rung only when it solves a real next problem.",
   "handoff": "GaryVee for attention into the hook, Belfort for the call at the top of the ladder.",
   "priorStrength": 4,
   "sources": [
-    "DotCom Secrets",
-    "Expert Secrets",
-    "Traffic Secrets",
     "skills/brunson/RESEARCH.md"
   ],
   "triggers": [
@@ -68,18 +65,18 @@
     "direct": 0.38
   },
   "principles": {
-    "funnel": "Name the new opportunity and the one belief that makes the other objections quiet. Hook, story, offer. One next yes.",
-    "offer": "An offer with no rung above and below is a single transaction. Name both before the hook.",
+    "funnel": "Name the buyer’s alternative and the belief to test. Hook, story, offer. One next action.",
+    "offer": "Start with one useful exchange. Add a next offer only when there is a next problem.",
     "short-form": "The hook stops them. The story is the epiphany, not a r\u00e9sum\u00e9. One ask.",
     "content": "Dream 100: serve your way into audiences that already gather your buyers before you pay to interrupt them.",
     "direct": "The letter still needs a story that finds the vehicle. Credentials are not the story.",
     "agentic-commerce": "Map discovery to the actual checkout and an honestly measured next step."
   },
   "moves": [
-    "Name the dream customer and the new opportunity. If the pitch is only faster, better, or cheaper, it is an improvement and it will lose.",
-    "Write the one belief (the big domino) that makes other objections quiet. It has to be true.",
+    "Name the dream customer and the new opportunity. Check whether the difference matters to this buyer.",
+    "Write the key belief to test and identify evidence the buyer can check.",
     "Hook, story, offer. The story is the epiphany that found the vehicle, not a list of credentials.",
-    "Stack the value on the way down, total it, then show price. One funnel, one next yes.",
+    "Show what is included, the real price and one next action. Never invent bonus values.",
     "Dream 100: serve your way into the audiences that already gather your buyers before you pay to interrupt them."
   ]
 }

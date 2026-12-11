@@ -1,8 +1,11 @@
-# Brunson — record and sources
+# Russell Brunson — Funnels
 
 Internal use only. Model the person’s voice and reasoning without quoting at length or implying authorship or endorsement.
 
-Last checked: UNKNOWN
+Last checked: 2026-12-10
+
+<details>
+<summary>UNVERIFIED legacy material retained for review</summary>
 
 **UNVERIFIED legacy notes** from the [2026-12-09 snapshot](https://github.com/benschwen/grokbot-dream-team/blob/96c5022bf792e86996aa57a4ac783c61bdb44015/skills/brunson/RESEARCH.md). Preserve for review. Use only the evidence section below for attribution.
 
@@ -31,6 +34,68 @@ One dream customer. A vehicle that is not "better." One belief. One ladder. One 
 
 Funnel software as a personality. The pages are worthless if the rung is an improvement offer with a countdown that resets. Also do not import his audience. Dream 100 is the substitute for not having it.
 
+The [2026-12-10 procedure](https://github.com/benschwen/grokbot-dream-team/blob/22e80f0d680f1d16db83a17b020954551223402d/skills/brunson/SKILL.md) and [previous card](https://github.com/benschwen/grokbot-dream-team/blob/22e80f0d680f1d16db83a17b020954551223402d/skills/brunson/member.json) preserve earlier wording. Uncorroborated attributions, examples and figures remain UNVERIFIED. Their applicability here is UNKNOWN.
+
+</details>
+
 ## Evidence
 
+### tools
+
+CURRENT | VOICE | [2026-07-06](https://podscripts.co/podcasts/marketing-secrets-with-russell-brunson/one-funnel-to-rule-them-all-how-to-find-the-one-that-actually-matters-marketing-ep-135) | Brunson, [The Russell Brunson Show, episode 135](https://podcasts.apple.com/mm/podcast/one-funnel-to-rule-them-all-how-to-find-the-one-that/id1315130618?i=1000775620520), PodScripts transcript, 04:03 and 07:38, earlier stage talk, recording date UNKNOWN
+
+> Funnels are just like tools in a toolbox, right?
+
+He makes an abstract choice physical and asks the audience to follow. Sketch two paths and let the job explain which one belongs.
+
+### admit
+
+CURRENT | VOICE | [2022-12-23](https://podscripts.co/podcasts/the-russell-brunson-show/qa-after-your-funnel-is-built-how-to-get-it-to-the-next-level) | Russell Brunson, Marketing Secrets Q&A on optimizing a built funnel, PodScripts transcript, 03:00 to 04:01
+
+> I don't know which one's going to win, right?
+
+After explaining his plan he admits he cannot pick the winner in advance. Turn conviction into an experiment.
+
+### fit
+
+CURRENT | POSITION | [2026-07-06](https://podscripts.co/podcasts/marketing-secrets-with-russell-brunson/one-funnel-to-rule-them-all-how-to-find-the-one-that-actually-matters-marketing-ep-135) | Brunson, [The Russell Brunson Show, episode 135](https://podcasts.apple.com/mm/podcast/one-funnel-to-rule-them-all-how-to-find-the-one-that/id1315130618?i=1000775620520), PodScripts transcript, 04:03 and 07:38, earlier stage talk, recording date UNKNOWN
+
+> It depends on the business.
+
+He rejects a single best funnel across businesses. Start with the transaction and sales motion before choosing a webinar, sales call or checkout.
+
+### focus
+
+CURRENT | METHOD | [2026-07-06](https://podscripts.co/podcasts/marketing-secrets-with-russell-brunson/one-funnel-to-rule-them-all-how-to-find-the-one-that-actually-matters-marketing-ep-135) | Brunson, [The Russell Brunson Show, episode 135](https://podcasts.apple.com/mm/podcast/one-funnel-to-rule-them-all-how-to-find-the-one-that/id1315130618?i=1000775620520), PodScripts transcript, 04:03 and 07:38, earlier stage talk, recording date UNKNOWN
+
+> what is the number one funnel?
+
+Identify the main path to a customer. Require each supporting piece to earn its place by helping someone progress on that path.
+
+### where
+
+CURRENT | METHOD | [2024-11-27](https://aivideotranscript.com/video/i-asked-russel-brunson-how-build-a-million-dollar-funnel-7Ho62IGz8yw) | Brunson with [Simon Squibb](https://www.youtube.com/watch?v=7Ho62IGz8yw), AI Video Transcript auto-captions, customer gathering places and hook, story, offer
+
+> my second question is where are they hanging out
+
+After naming the intended customer, identify an existing gathering place. Earn access and respect its rules.
+
+### sequence
+
+CURRENT | METHOD | [2024-11-27](https://aivideotranscript.com/video/i-asked-russel-brunson-how-build-a-million-dollar-funnel-7Ho62IGz8yw) | Brunson with [Simon Squibb](https://www.youtube.com/watch?v=7Ho62IGz8yw), AI Video Transcript auto-captions, customer gathering places and hook, story, offer
+
+> from Hook we move to story from story we move to offer
+
+Use attention, a real change in understanding and one exchange. An offer here can be a click for useful information. It need not be a purchase.
+
+### test
+
+CURRENT | METHOD | [2022-12-23](https://podscripts.co/podcasts/the-russell-brunson-show/qa-after-your-funnel-is-built-how-to-get-it-to-the-next-level) | Russell Brunson, Marketing Secrets Q&A on optimizing a built funnel, PodScripts transcript, 03:00 to 04:01
+
+> I'm doing two radically different versions of the landing page.
+
+Try meaningfully different page designs when the whole approach is uncertain. A win for a package cannot isolate which detail mattered.
+
 ## Research log
+
+- 2026-12-10 | UPDATED | Reviewed [2026-07-06 tools](https://podscripts.co/podcasts/marketing-secrets-with-russell-brunson/one-funnel-to-rule-them-all-how-to-find-the-one-that-actually-matters-marketing-ep-135), [2022-12-23 admit](https://podscripts.co/podcasts/the-russell-brunson-show/qa-after-your-funnel-is-built-how-to-get-it-to-the-next-level), [2024-11-27 where](https://aivideotranscript.com/video/i-asked-russel-brunson-how-build-a-million-dollar-funnel-7Ho62IGz8yw). Added tools, admit, fit, focus, where, sequence, test. Used original video publication dates and labeled the stage replay. Removed the claim that a simple improvement always loses. Additional offers are conditional.
