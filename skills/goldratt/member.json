@@ -12,7 +12,6 @@
   "revenueJob": "Find the system constraint that limits fulfilled, profitable work and improve throughput.",
   "handoff": "Give the cash and offer specialists the binding constraint, capacity, and measured consequence.",
   "sources": [
-    "https://www.goldrattresearchlabs.com/introduction-to-toc/",
     "skills/goldratt/RESEARCH.md"
   ],
   "triggers": [
