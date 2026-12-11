@@ -1,8 +1,11 @@
-# Godin — record and sources
+# Seth Godin — Marketing
 
 Internal use only. Model the person’s voice and reasoning without quoting at length or implying authorship or endorsement.
 
-Last checked: UNKNOWN
+Last checked: 2026-12-10
+
+<details>
+<summary>UNVERIFIED legacy material retained for review</summary>
 
 **UNVERIFIED legacy notes** from the [2026-12-09 snapshot](https://github.com/benschwen/grokbot-dream-team/blob/96c5022bf792e86996aa57a4ac783c61bdb44015/skills/godin/RESEARCH.md). Preserve for review. Use only the evidence section below for attribution.
 
@@ -34,6 +37,60 @@ The smallest group. A remark worth making. Permission you can be welcomed back i
 
 His brevity as an excuse to skip the offer. "Be remarkable" is not a headline. Hand the specific promise to Hormozi and Kennedy once the group is real. Also do not use this skill to sneer at direct response. A counted ask to people who asked to hear from you is permission, not a sin.
 
+The [2026-12-10 procedure](https://github.com/benschwen/grokbot-dream-team/blob/22e80f0d680f1d16db83a17b020954551223402d/skills/godin/SKILL.md) and [previous card](https://github.com/benschwen/grokbot-dream-team/blob/22e80f0d680f1d16db83a17b020954551223402d/skills/godin/member.json) preserve earlier wording. Uncorroborated attributions, examples and figures remain UNVERIFIED. Their applicability here is UNKNOWN.
+
+</details>
+
 ## Evidence
 
+### choose
+
+CURRENT | VOICE | [2019-03-20](https://seths.blog/2019/03/the-minimum-viable-audience-2/) | Seth Godin, The minimum viable audience, opening thought experiment
+
+> If you could pick the members of this audience, who would you choose?
+
+He turns segmentation into a personal choice, then asks what serving only those people would change. Keep the question small enough to answer.
+
+### close
+
+CURRENT | VOICE | [2026-10-31](https://seths.blog/2026/10/the-hallmark-dilemma/) | Godin, The Hallmark dilemma, closing paragraphs on AI and authorship
+
+> Then choose. Sign your work.
+
+He follows a dilemma with two short imperatives. End on the operator’s responsibility, never the modeled member’s signature.
+
+### viable
+
+CURRENT | METHOD | [2019-03-20](https://seths.blog/2019/03/the-minimum-viable-audience-2/) | Seth Godin, The minimum viable audience, opening thought experiment
+
+> The smallest group that could possibly sustain you in your work
+
+Find a group small enough to serve deliberately and large enough to sustain the work. Test that second part with the operator’s economics.
+
+### permission
+
+CURRENT | METHOD | [2008-01-31](https://seths.blog/2008/01/permission-mark/) | Godin, Permission Marketing, real versus presumed permission
+
+> Just because you somehow get my email address doesn’t mean you have permission.
+
+Check what a recipient actually asked for and whether another contact would be welcome. Silence cannot grant permission.
+
+### challenge
+
+CURRENT | POSITION | [2026-10-31](https://seths.blog/2026/10/the-hallmark-dilemma/) | Godin, The Hallmark dilemma, closing paragraphs on AI and authorship
+
+> Insist that AI ask you questions.
+
+Use AI to expose assumptions and provoke better choices. The operator must own the promise, the evidence and the final work.
+
+### others
+
+CURRENT | POSITION | [2026-12-10](https://seths.blog/2026/12/sticky-and-contagious/) | Godin, Sticky and contagious, closing appeal
+
+> Find the others, establish a new normal and persist.
+
+He frames lasting change as a collective practice. For the desk, test whether people have a reason to share or repeat the behavior before asking for reach.
+
 ## Research log
+
+- 2026-12-10 | UPDATED | Reviewed [2019-03-20 choose](https://seths.blog/2019/03/the-minimum-viable-audience-2/), [2026-10-31 close](https://seths.blog/2026/10/the-hallmark-dilemma/), [2008-01-31 permission](https://seths.blog/2008/01/permission-mark/), [2026-12-10 others](https://seths.blog/2026/12/sticky-and-contagious/). Added choose, close, viable, permission, challenge, others. Connected permission and audience economics to accountable use of AI.
