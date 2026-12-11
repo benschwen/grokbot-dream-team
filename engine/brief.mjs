@@ -1,6 +1,69 @@
 // @ts-nocheck
 
 const ARTIFACTS = {
+  torres(task) {
+    return [
+      "DISCOVERY INTERVIEW",
+      `Decision the interview should inform: ${task}`,
+      "Ask for the last time it happened. Trace the trigger, workaround, cost and outcome in order.",
+      "Separate what you heard from the need you inferred. What else could explain the same behavior?",
+      "Map one opportunity to competing solutions. Pick the assumption that could kill both and a test that could disprove it.",
+    ];
+  },
+  dunford(task) {
+    return [
+      "POSITIONING COMPARISON",
+      `Buyer decision: ${task}`,
+      "What would the buyer actually do without us? Include doing nothing if that wins deals.",
+      "For each alternative, connect one distinct capability to a buyer consequence and its proof.",
+      "Name who cares most, the category that makes the difference obvious and the objection that would change that choice.",
+    ];
+  },
+  chen(task) {
+    return [
+      "COHORT COMPARISON",
+      `Behavior to investigate: ${task}`,
+      "Define entry, first value, return event and elapsed window. Count eligible people and returners separately.",
+      "Compare equally mature cohorts. Where do they diverge? Check channel mix before crediting a feature.",
+      "Test one change against a comparison group. Set a guardrail and check paid retention separately from activity.",
+    ];
+  },
+  goldratt(task) {
+    return [
+      "CONSTRAINT TEST",
+      `System goal: ${task}`,
+      "Map demand through payment. Compare queues, usable capacity and completed work in the same period.",
+      "Protect the suspected constraint from idle time and rework. Which upstream activity should slow down?",
+      "Check total throughput and quality before adding capacity. If the queue moves, locate the constraint again.",
+    ];
+  },
+  michalowicz(task) {
+    return [
+      "CASH AND JOB MARGIN",
+      `Period and decision: ${task}`,
+      "Reconcile cash received, unpaid invoices, unbilled contracts and prospects without double counting.",
+      "By job, subtract attributable costs from earned revenue. Flag missing labor, fees and refunds as UNKNOWN.",
+      "Compare cash on hand with dated obligations. Which collection, scope or pricing change would close the first gap?",
+    ];
+  },
+  voss(task) {
+    return [
+      "NEGOTIATION TERM SHEET",
+      `Decision and authority: ${task}`,
+      "Summarize the other side’s constraint tentatively. Ask what you missed and leave room for a no.",
+      "Compare a scope trade with a timing trade. What would make either workable? Keep the walk-away option visible.",
+      "Separate proposals from accepted terms. List unresolved risks, approvals, owners and the next decision date.",
+    ];
+  },
+  lencioni(task) {
+    return [
+      "TEAM DECISION RECORD",
+      `Shared outcome: ${task}`,
+      "Name the observed behavior blocking it. Invite the strongest dissent before the decision owner commits.",
+      "Record the choice, the rejected alternative and what each person agreed to do by when.",
+      "Set a review date and a shared measure. Who raises a missed commitment, and where can a blocker be raised early?",
+    ];
+  },
   godin(task) {
     return [
       "SMALLEST VIABLE AUDIENCE",
@@ -108,11 +171,10 @@ export function composeBrief(catalog, decision, task) {
     };
   }
   const byId = Object.fromEntries(catalog.skills.map((skill) => [skill.id, skill]));
-  const relevantLessons = (decision && catalog && []) || [];
   const lessons = pickLessons(catalog, decision, task);
   const sections = decision.ordered.map((id) => {
     const skill = byId[id];
-    const render = ARTIFACTS[id];
+    const render = Object.hasOwn(ARTIFACTS, id) && ARTIFACTS[id];
     return {
       id,
       name: skill.name,
@@ -121,6 +183,7 @@ export function composeBrief(catalog, decision, task) {
       why: decision.reasons[id],
       moves: skill.moves,
       artifact: render ? render(task.trim()) : [...(skill.moves || [])],
+      hasWorksheet: Boolean(render),
       handoff: skill.handoff,
     };
   });

@@ -94,6 +94,11 @@ function printBrief(packed) {
     console.log(section.why);
     console.log("Next moves:");
     for (const move of section.moves) console.log(`  - ${move}`);
+    if (section.hasWorksheet) {
+      const [title, ...steps] = section.artifact;
+      console.log(title);
+      for (const step of steps) console.log(`  - ${step}`);
+    }
   }
   if (packed.brief.lessons.length) {
     console.log("");

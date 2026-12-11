@@ -10,6 +10,19 @@ function desk(task, overlay = emptyOverlay()) {
   return routeTask(catalog, task, learning);
 }
 
+test("cold-start routes keep their playbook, lead and full working order", () => {
+  for (const [task, book, lead, order] of [
+    ["Nobody answers when leads call", "followup", "cardone", ["kennedy", "belfort", "cardone"]],
+    ["Write a short-form video script for a roofing company", "short-form", "garyvee", ["garyvee", "godin", "brunson"]],
+    ["They say we're too expensive", "pricing", "hormozi", ["michalowicz", "hormozi", "kennedy"]],
+  ]) {
+    const result = desk(task);
+    assert.equal(result.playbook.id, book);
+    assert.equal(result.primary, lead);
+    assert.deepEqual(result.ordered, order);
+  }
+});
+
 test("grand slam offer leads with Hormozi", () => {
   const decision = desk("Write a grand slam offer and a guarantee");
   assert.equal(decision.primary, "hormozi");
@@ -143,7 +156,10 @@ test("new specialists cover the expanded revenue lifecycle", () => {
     if (book) assert.equal(decision.playbook?.id, book);
     const learning = hydrate(catalog, emptyOverlay());
     const brief = composeBrief(catalog, attachLessons(decision, learning), task);
-    assert.ok(brief.sections.find((section) => section.id === specialist).artifact.length > 0);
+    const section = brief.sections.find((section) => section.id === specialist);
+    assert.notDeepEqual(section.artifact, section.moves);
+    assert.ok(section.artifact.some((line) => line.includes(task)));
+    assert.ok(!brief.prompt.includes(section.artifact[0]));
   }
   assert.equal(desk("Run the full team").ordered.length, catalog.skills.length);
 });

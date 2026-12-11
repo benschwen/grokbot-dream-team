@@ -183,6 +183,10 @@ test("cli prompt, feedback, and report round trip without touching the repo log"
   assert.match(prompt.stdout, /kennedy/);
   assert.match(prompt.stdout, /Do not invent proof/);
   assert.doesNotMatch(prompt.stdout, /STRAIGHT LINE/);
+  const brief = run(["brief", "They say we're too expensive"]);
+  assert.equal(brief.status, 0, brief.stderr);
+  assert.match(brief.stdout, /CASH AND JOB MARGIN/);
+  assert.doesNotMatch(brief.stdout, /COHORT COMPARISON/);
   const feedback = run([
     "feedback",
     "--loss",
