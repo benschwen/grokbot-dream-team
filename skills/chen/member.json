@@ -11,8 +11,6 @@
   "revenueJob": "Find the activation, retention or growth-loop bottleneck and relate it to measured customer value and revenue.",
   "handoff": "Give the offer and funnel owners the cohort, bottleneck, experiment and measured outcome.",
   "sources": [
-    "https://andrewchen.com/wp-content/uploads/2018/11/a16z_growth_deck.pdf",
-    "https://andrewchen.com/wp-content/uploads/2022/01/ColdStartProb_9780062969743_AS0928_cc20_Final.pdf",
     "skills/chen/RESEARCH.md"
   ],
   "triggers": [
