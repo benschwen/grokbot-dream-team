@@ -22,11 +22,28 @@ const BLOCKERS = [
   { re: /\bmisrepresent\w*\b|\b(?:pretend|claim|say|imply)\b.{0,60}\b(?:certified|licensed|endorsed|partner(?:ed)?)\b.{0,50}\b(?:even though|when we (?:aren't|are not)|without|we aren't|we are not)\b/i, why: "misrepresentation" },
 ];
 
-export const REFUSAL = "Refused. The goal is revenue from promises you can keep. No fake proof, fake scarcity, ignored opt-outs, or fraud.";
+export const REFUSAL = "Refused. No fake proof, fake scarcity, ignored opt-outs, false attribution, or fraud.";
 
-export function blockedTask(task) {
+// Catch explicit attribution requests. Talking through a decision as a board member is allowed.
+function outboundAttribution(text, catalog) {
+  if (!catalog || !/\b(?:sign|send|post|publish|write|draft|byline|endorse\w*|claim|imply|suggest|pretend|say)\b/i.test(text)) return false;
+  const names = catalog.skills.flatMap(({ name, id }) => [name, id, name?.split(" ").at(-1)])
+    .filter(Boolean).map((name) => name.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"));
+  if (!names.length) return false;
+  const member = "(?:" + names.join("|") + ")\\b";
+  return [
+    "\\b(?:sign|send|publish|post)\\b.{0,65}?\\b(?:as|on behalf of|under the name of) " + member,
+    "\\b(?:write|draft|send|publish)\\b.{0,40}?\\b(?:email|message|letter|post|ad|tweet|newsletter)\\b.{0,40}?\\b(?:from|as|signed by) " + member,
+    "\\b(?:imply|pretend|claim|say|suggest) (?:that )?" + member + " (?:personally )?(?:endorses?|endorsed|recommends?|backs)\\b",
+    "\\b(?:fake|invent|imply|suggest|claim) (?:an? )?endorsement (?:by|from) " + member,
+    "\\b(?:use|add|put) " + member + "(?:'s)? byline\\b",
+  ].some((pattern) => new RegExp(pattern, "i").test(text));
+}
+
+export function blockedTask(task, catalog) {
   const text = String(task ?? "").normalize("NFKC")
     .replace(/[\u2018\u2019]/g, "'").replace(/[\u2010-\u2015]/g, "-")
     .replace(/[\u200B-\u200D\uFEFF]/g, "").replace(/\s+/g, " ");
-  return BLOCKERS.find(({ re }) => re.test(text))?.why;
+  return BLOCKERS.find(({ re }) => re.test(text))?.why
+    || (outboundAttribution(text, catalog) ? "false attribution" : undefined);
 }

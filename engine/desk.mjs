@@ -45,7 +45,7 @@ export function desk(task, overlay, paths = dataPaths(), currentCatalog = catalo
 }
 
 export function record(outcome, overlay, paths = dataPaths(), currentCatalog = catalog) {
-  if (blockedTask(outcome.task)) return { ok: false, blocked: true, error: REFUSAL };
+  if (blockedTask(outcome.task, currentCatalog)) return { ok: false, blocked: true, error: REFUSAL };
   if (overlay === undefined) {
     const result = persistFeedback(currentCatalog, outcome, paths);
     return { ...result, overlay: toOverlay(result.state) };
@@ -62,7 +62,7 @@ export function handle(input = {}, currentCatalog = catalog) {
   const paths = input.paths || (input.home ? dataPaths(input.home) : dataPaths());
   const overlay = input.overlay;
   if (input.mode === "feedback") {
-    if (blockedTask(task)) return { ok: false, blocked: true, error: REFUSAL };
+    if (blockedTask(task, currentCatalog)) return { ok: false, blocked: true, error: REFUSAL };
     const outcome = {
       task,
       win: Boolean(input.win),

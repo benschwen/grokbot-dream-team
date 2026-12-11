@@ -26,14 +26,15 @@ export function invoke(name, args = {}, ctx = {}) {
   let result;
   try {
     const error = validate(entry.input, args);
+    const catalog = ctx.catalog ?? (ctx.root ? loadCatalog(root) : repoCatalog);
+    const ethics = (task) => blockedTask(task, catalog);
     if (error) {
       result = { ok: false, code: "INVALID_INPUT", message: error };
-    } else if (Object.hasOwn(entry.input.properties, "task") && blockedTask(args.task)) {
+    } else if (Object.hasOwn(entry.input.properties, "task") && ethics(args.task)) {
       result = { ok: false, code: "REFUSED", message: REFUSAL };
     } else {
-      const catalog = ctx.catalog ?? (ctx.root ? loadCatalog(root) : repoCatalog);
       const data = entry.handler(args, {
-        ...ctx, catalog, paths, root, clock, ethics: blockedTask,
+        ...ctx, catalog, paths, root, clock, ethics,
         reloadCatalog(next) {
           if (!ctx.catalog && !ctx.root) repoCatalog = next;
         },

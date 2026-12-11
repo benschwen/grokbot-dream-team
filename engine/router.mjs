@@ -236,7 +236,7 @@ function emptyDecision(extra) {
 export function routeTask(catalog, task, learning) {
   const text = String(task || "").toLowerCase().trim();
   if (!text) return emptyDecision();
-  const blocked = blockedTask(text);
+  const blocked = blockedTask(text, catalog);
   if (blocked) {
     return emptyDecision({
       blocked: true,

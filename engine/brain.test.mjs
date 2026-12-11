@@ -38,6 +38,8 @@ test("a short uses the short-form playbook and stays lean", () => {
   assert.equal(decision.primary, "garyvee");
   assert.equal(decision.playbook.id, "short-form");
   assert.match(brief.prompt, /Do not invent proof/);
+  assert.match(brief.prompt, /board voice/);
+  assert.match(brief.prompt, /Never sign, post or send as a member or imply their endorsement/);
   assert.match(brief.prompt, /first three seconds/i);
   assert.doesNotMatch(brief.prompt, /STRAIGHT LINE/);
   assert.doesNotMatch(brief.prompt, /VALUE LADDER/);

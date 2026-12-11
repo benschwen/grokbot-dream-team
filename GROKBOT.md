@@ -8,7 +8,9 @@ Before answering another bot's question or doing sales, marketing, content, or f
 node cli.mjs prompt "<task>"
 ```
 
-On exit `0`, load only the named `skills/<id>/SKILL.md` files in the order printed. The brief includes the playbook, steps, and expected output. Consult the relevant research file when citing a result. On exit `2`, refuse the task and stop. Label unknowns as UNKNOWN and use verified proof.
+On exit `0`, load only the named `skills/<id>/SKILL.md` files in the order printed. Use their board directions for internal discussion. A modeled objection can change a decision. It is never a quotation, byline or endorsement. Write outbound assets for the actual sender. On exit `2`, refuse the task and stop.
+
+For a citation, check just the linked record in that member's `RESEARCH.md` and the source. Include the URL and date. Keep self-reported claims separate from owned proof. Leave missing evidence UNKNOWN. The [member guide](protocol/MEMBER.md) covers weekly updates.
 
 The earlier pipeline stages own the audience and promise. Later stages carry them into copy, content, sales, and follow-through. A playbook can run a lead first, as the short-form playbook does for the creative pass.
 

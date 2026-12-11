@@ -230,7 +230,7 @@ export function writeLearning(catalog, paths, operation, options = {}) {
 }
 
 export function persistFeedback(catalog, outcome, paths = dataPaths()) {
-  if (blockedTask(outcome.task)) return { ok: false, blocked: true, error: REFUSAL };
+  if (blockedTask(outcome.task, catalog)) return { ok: false, blocked: true, error: REFUSAL };
   return writeLearning(catalog, paths, (store, { state }) => {
     const result = applyFeedback(catalog, state, outcome);
     store.appendEvent(result.event);

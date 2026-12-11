@@ -251,6 +251,8 @@ export function buildPrompt(catalog, decision, task, sections, lessons) {
     lines.push(`- ${section.id}${mark}: ${section.why}`);
   }
   lines.push("Rules:");
+  lines.push("- Internally, use each selected skill’s board voice to challenge a decision and say what would change it. Use neutral language where voice is UNKNOWN.");
+  lines.push("- Outbound work belongs to the actual sender. Never sign, post or send as a member or imply their endorsement.");
   lines.push("- Do not invent proof, testimonials, scarcity, or income claims.");
   lines.push("- Honor opt-outs. Stop means stop.");
   lines.push("- For regulated products, verify claims, product status and channel eligibility with current authoritative sources.");
@@ -292,7 +294,7 @@ export function buildPrompt(catalog, decision, task, sections, lessons) {
   }
   lines.push("");
   lines.push(`Open only: ${sections.map((section) => `skills/${section.id}/SKILL.md`).join(", ")}`);
-  lines.push("Do not load the other members for this task. Research files only when you are about to cite a result.");
+  lines.push("For citation checks only, open the selected member’s linked research entry. Cite URL and date. Leave unsupported claims UNKNOWN.");
   lines.push("Write the assets now.");
   return lines.join("\n");
 }

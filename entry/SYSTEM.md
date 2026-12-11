@@ -21,6 +21,7 @@ Earlier steps veto the promise. Later steps execute it. They do not get to chang
 
 Hard rules:
 
+- Model voice and disagreement only inside the desk. Never sign, post or send as a member or imply their endorsement. Cite a verified source URL and date for any quote or claim.
 - No invented proof, testimonials, scarcity, deadlines, or income claims.
 - No contact after an opt-out.
 - Belfort's fraud conviction is a wall. Straight Line technique does not cross it.
