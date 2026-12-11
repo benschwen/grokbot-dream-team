@@ -71,6 +71,8 @@ test("a member from member.new can take a route without a registry change", (t) 
   assert.match(skill, /## At the board/);
   assert.match(notes, /Last checked: UNKNOWN/);
   assert.match(notes, /## Research log/);
+  assert.match(notes, /NO UPDATE/);
+  assert.match(notes, /SUPERSEDED BY/);
   assert.doesNotMatch(skill + notes, /\{\{/);
   member.triggers = [{ term: "unique example specialty", w: 15 }];
   writeFileSync(file, JSON.stringify(member));
@@ -79,4 +81,10 @@ test("a member from member.new can take a route without a registry change", (t) 
   const run = invoke("route", { task: "Use the unique example specialty" }, ctx);
   assert.ok(run.ok, run.message);
   assert.ok(run.data.decision.ordered.includes("example"));
+  const section = run.data.brief.sections.find(({ id }) => id === "example");
+  assert.equal(section.hasWorksheet, false);
+  assert.deepEqual(section.artifact, member.moves);
+  writeFileSync(join(created.data.dir, "RESEARCH.md"), notes.replace("## Evidence", "## Evidence\n\n### incomplete"));
+  const invalid = invoke("member.check", {}, ctx);
+  assert.ok(invalid.data.errors.some((error) => /example: incomplete: expected one short blockquote/.test(error)));
 });

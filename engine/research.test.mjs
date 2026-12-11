@@ -44,7 +44,9 @@ test("only current non-claim evidence can inform a skill, with forward supersess
   const revision = record.replace("initial", "revised");
   const next = ledger.replace(record, replaced + "\n\n" + revision);
   assert.deepEqual(checkResearch(skill.replace("initial", "revised"), next), []);
-  for (const invalid of [next, ledger.replace("POSITION", "CLAIM"), ledger.replace("CURRENT", "UNVERIFIED")]) {
+  const claim = ledger.replace(record, record.replace("POSITION", "CLAIM"));
+  const doubtful = ledger.replace(record, record.replace("CURRENT", "UNVERIFIED"));
+  for (const invalid of [next, claim, doubtful]) {
     assert.match(checkResearch(skill, invalid).join(" "), /unusable skill reference/);
   }
   for (const broken of [ledger.replace(record, replaced), next.replace(revision, revision.replace("CURRENT", "SUPERSEDED BY initial"))]) {
