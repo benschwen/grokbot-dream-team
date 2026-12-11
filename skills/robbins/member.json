@@ -9,8 +9,6 @@
   "handoff": "Whoever owns the asset the operator is avoiding.",
   "priorStrength": 4,
   "sources": [
-    "Awaken the Giant Within",
-    "RPM and priming, as taught in his events and interviews",
     "skills/robbins/RESEARCH.md"
   ],
   "triggers": [
@@ -30,14 +28,14 @@
     "close": 0.34
   },
   "principles": {
-    "performance": "Change state, then name a result with a number and a date, a purpose, and three moves that happen today.",
-    "close": "If the rep will not ask, the script is not the bottleneck. Two minutes of state, then the call."
+    "performance": "Change state, then name a result with a number and a date, a purpose, and a first move today.",
+    "close": "If the rep will not ask, the script is not the bottleneck. Rehearse the first line and check permission before the call."
   },
   "moves": [
-    "Change state before strategy: physiology, focus, language. Two minutes, then the work.",
-    "RPM: a result with a number and a date, a purpose strong enough to start, three actions today.",
-    "Read the buyer's loudest unmet need — usually certainty or significance — and address it with something true.",
-    "Raise the standard to the counted activity Cardone already set. Identity follows evidence.",
+    "Separate the fact from its meaning. Refocus on what the operator controls.",
+    "RPM: a result with a number and a date, a purpose strong enough to start, a first action today.",
+    "Ask what the buyer needs to be sure of. Check the answer before offering proof.",
+    "Keep Cardone’s agreed activity target if capacity supports it. Record the first action.",
     "Log one improvement from the last outcome before you add a new tactic."
   ]
 }
