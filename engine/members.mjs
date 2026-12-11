@@ -19,7 +19,7 @@ export function scaffoldMember(root, { id, name, role }) {
   for (const file of ["member.json", "SKILL.md", "RESEARCH.md"]) {
     const raw = readFileSync(join(templateDir, file), "utf8");
     if (file === "member.json") {
-      const member = JSON.parse(raw);
+      const member = JSON.parse(raw.replaceAll("{{id}}", id));
       files.set(file, JSON.stringify({ ...member, id, name: safeName, role: safeRole }, null, 2) + "\n");
     } else {
       files.set(file, raw.replace(/{{(id|name|role)}}/g, (_, field) => ({ id, name: safeName, role: safeRole })[field]));

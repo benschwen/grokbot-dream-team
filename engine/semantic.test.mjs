@@ -5,8 +5,24 @@ import { join } from "node:path";
 import test from "node:test";
 import { catalog, invoke } from "../index.mjs";
 import { detectIntents, routeTask } from "./router.mjs";
+import { semanticIndex } from "./semantic.mjs";
 import { dataPaths } from "./store.mjs";
 import { sqliteAvailable, withStore } from "./storage.mjs";
+
+test("board cues and research never enter the routing corpus", (t) => {
+  const root = mkdtempSync(join(tmpdir(), "desk-corpus-"));
+  t.after(() => rmSync(root, { recursive: true, force: true }));
+  const member = { id: "test", file: "SKILL.md", research: "RESEARCH.md" };
+  const index = () => semanticIndex({ root, skills: [member] });
+  const file = join(root, member.file);
+  writeFileSync(file, "# Role\n## Procedure\nCompare alternatives.\n## Output\nDecision.");
+  const before = index();
+  writeFileSync(file, "# Role\n## Procedure\nCompare alternatives.\n## At the board\nInternal cue.\n### Detail\nHistory.\n## Output\nDecision.");
+  writeFileSync(join(root, member.research), "Evidence goes here.");
+  assert.equal(index().signature, before.signature);
+  writeFileSync(file, "# Role\n## Procedure\nChanged procedure.");
+  assert.notEqual(index().signature, before.signature);
+});
 
 test("unanswered phone paraphrases reach follow-up and sales without a keyword match", () => {
   for (const task of ["nobody answers when leads call", "my phones ring and nobody answers"]) {
@@ -49,6 +65,13 @@ test("a member from member.new can take a route without a registry change", (t) 
   assert.ok(created.ok, created.message);
   const file = join(created.data.dir, "member.json");
   const member = JSON.parse(readFileSync(file, "utf8"));
+  assert.deepEqual(member.sources, ["skills/example/RESEARCH.md"]);
+  const skill = readFileSync(join(created.data.dir, "SKILL.md"), "utf8");
+  const notes = readFileSync(join(created.data.dir, "RESEARCH.md"), "utf8");
+  assert.match(skill, /## At the board/);
+  assert.match(notes, /Last checked: UNKNOWN/);
+  assert.match(notes, /## Research log/);
+  assert.doesNotMatch(skill + notes, /\{\{/);
   member.triggers = [{ term: "unique example specialty", w: 15 }];
   writeFileSync(file, JSON.stringify(member));
   const checked = invoke("member.check", {}, ctx);

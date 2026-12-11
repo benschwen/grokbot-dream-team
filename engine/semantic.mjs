@@ -59,10 +59,14 @@ function vector(counts, idf, documents) {
 
 export const localEmbeddings = { name: "local", terms, vector };
 
-function skillFile(catalog, member) {
+export function skillForRetrieval(catalog, member) {
   if (!catalog.root || !member.file) return "";
   try {
-    return readFileSync(join(catalog.root, member.file), "utf8");
+    // Voice and position updates must not change routing vocabulary or corpus weights.
+    return readFileSync(join(catalog.root, member.file), "utf8")
+      .split(/\n(?=#{1,2}\s)/)
+      .filter((section) => !/^## At the board\s*$/m.test(section))
+      .join("\n");
   } catch (error) {
     if (error.code !== "ENOENT") throw error;
     return "";
@@ -85,7 +89,7 @@ function chunksFor(catalog) {
   for (const member of catalog.skills) {
     add("member", member.id, [
       member.revenueJob, ...(member.semanticHints || []), ...Object.values(member.principles || {}),
-      ...(member.moves || []), ...skillFile(catalog, member).split(/\n(?=#{1,4}\s)/),
+      ...(member.moves || []), ...skillForRetrieval(catalog, member).split(/\n(?=#{1,4}\s)/),
     ].filter(Boolean));
   }
   for (const book of catalog.playbooks || []) {

@@ -1,6 +1,6 @@
 import { randomUUID } from "node:crypto";
-import { chmodSync, mkdirSync, readFileSync } from "node:fs";
-import { join } from "node:path";
+import { chmodSync, mkdirSync } from "node:fs";
+import { skillForRetrieval } from "./semantic.mjs";
 
 const schema = `
   CREATE TABLE IF NOT EXISTS settings (key TEXT PRIMARY KEY, json TEXT NOT NULL);
@@ -155,14 +155,7 @@ export function sqliteStore(paths, DatabaseSync) {
       const fts = db.prepare("INSERT INTO fts_members VALUES (?, ?)");
       for (const member of catalog.skills) {
         addMember.run(member.id, member.name, member.role, member.pipelineOrder ?? null, member.priorStrength, JSON.stringify(member));
-        let body = "";
-        if (catalog.root) {
-          try {
-            body = readFileSync(join(catalog.root, member.file), "utf8");
-          } catch (error) {
-            if (error.code !== "ENOENT") throw error;
-          }
-        }
+        const body = skillForRetrieval(catalog, member);
         fts.run(member.id, [body, ...Object.values(member.principles), ...member.moves].join("\n"));
       }
       for (const book of catalog.playbooks) addBook.run(book.id, book.lead, JSON.stringify(book));

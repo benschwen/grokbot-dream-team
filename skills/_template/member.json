@@ -9,7 +9,6 @@
   "handoff": "Who receives the work when this member is done, and what must not be changed.",
   "priorStrength": 4,
   "sources": [
-    "The book, talk, or essay the principles come from",
     "skills/{{id}}/RESEARCH.md"
   ],
   "triggers": [
