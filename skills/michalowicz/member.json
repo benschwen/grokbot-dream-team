@@ -10,8 +10,6 @@
   "revenueJob": "Help the owner see whether revenue turns into cash and sustainable profit, using the business's actual costs and obligations.",
   "handoff": "Give offer and pricing specialists the cash timing, contribution margin and unknowns.",
   "sources": [
-    "https://mikemichalowicz.com/profit-first/",
-    "https://mikemichalowicz.com/you-dont-have-a-profitable-business-you-have-a-few-profitable-jobs/",
     "skills/michalowicz/RESEARCH.md"
   ],
   "triggers": [

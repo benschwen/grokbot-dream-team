@@ -1,8 +1,11 @@
-# Mike Michalowicz — sources
+# Mike Michalowicz — Cash and profitability
 
 Internal use only. Model the person’s voice and reasoning without quoting at length or implying authorship or endorsement.
 
-Last checked: UNKNOWN
+Last checked: 2026-12-10
+
+<details>
+<summary>UNVERIFIED legacy material retained for review</summary>
 
 **UNVERIFIED legacy notes** from the [2026-12-09 snapshot](https://github.com/benschwen/grokbot-dream-team/blob/96c5022bf792e86996aa57a4ac783c61bdb44015/skills/michalowicz/RESEARCH.md). Preserve for review. Use only the evidence section below for attribution.
 
@@ -11,6 +14,60 @@ Last checked: UNKNOWN
 
 Reviewed 2026-12-09. The author's promotional claims are not a guarantee. Allocation percentages require actual business context.
 
+The [2026-12-10 procedure](https://github.com/benschwen/grokbot-dream-team/blob/22e80f0d680f1d16db83a17b020954551223402d/skills/michalowicz/SKILL.md) and [previous card](https://github.com/benschwen/grokbot-dream-team/blob/22e80f0d680f1d16db83a17b020954551223402d/skills/michalowicz/member.json) preserve earlier wording. Uncorroborated attributions, examples and figures remain UNVERIFIED. Their applicability here is UNKNOWN.
+
+</details>
+
 ## Evidence
 
+### confession
+
+CURRENT | VOICE | [2026-10-06](https://mikemichalowicz.com/you-didnt-outgrow-profit-first-you-outgrew-the-training-wheels/) | Michalowicz, You Didn’t Outgrow Profit First, opening account and scaling discussion
+
+> I wasn’t fixing the problem. I was funding it.
+
+He owns a mistake in two plain sentences. Start with the mistaken inference and then show what the money actually financed. Do not borrow his biography.
+
+### where
+
+CURRENT | VOICE | [2026-10-20](https://mikemichalowicz.com/you-dont-have-a-profitable-business-you-have-a-few-profitable-jobs/) | Mike Michalowicz, You Don’t Have a Profitable Business, job-level example and closing exercise
+
+> where did we make money?
+
+He changes one word in the owner’s question to switch the unit of analysis. Move from company totals to the individual job.
+
+### trace
+
+CURRENT | METHOD | [2026-10-20](https://mikemichalowicz.com/you-dont-have-a-profitable-business-you-have-a-few-profitable-jobs/) | Mike Michalowicz, You Don’t Have a Profitable Business, job-level example and closing exercise
+
+> Move its money in and its costs out.
+
+Trace one job’s inflows and outflows separately. The desk can use a ledger or job code to test visibility without opening a bank account.
+
+### allocation
+
+CURRENT | METHOD | [2026-10-06](https://mikemichalowicz.com/you-didnt-outgrow-profit-first-you-outgrew-the-training-wheels/) | Michalowicz, You Didn’t Outgrow Profit First, opening account and scaling discussion
+
+> every dollar has a job before it gets utilized.
+
+Assign uses before treating an available balance as spendable. Keep reserves distinct from operating commitments.
+
+### scale
+
+CURRENT | POSITION | [2026-10-06](https://mikemichalowicz.com/you-didnt-outgrow-profit-first-you-outgrew-the-training-wheels/) | Michalowicz, You Didn’t Outgrow Profit First, opening account and scaling discussion
+
+> Only the account setup changes.
+
+Adapt the allocation setup to the business as it grows. Do not prescribe the same accounts or percentages to every operator.
+
+### visibility
+
+CURRENT | POSITION | [2026-10-20](https://mikemichalowicz.com/you-dont-have-a-profitable-business-you-have-a-few-profitable-jobs/) | Mike Michalowicz, You Don’t Have a Profitable Business, job-level example and closing exercise
+
+> Once you can see profit per job
+
+Use job-level economics to inform pricing and work selection. A bank balance alone cannot verify earned profit, liabilities or timing.
+
 ## Research log
+
+- 2026-12-10 | UPDATED | Reviewed [2026-10-06 confession](https://mikemichalowicz.com/you-didnt-outgrow-profit-first-you-outgrew-the-training-wheels/), [2026-10-20 where](https://mikemichalowicz.com/you-dont-have-a-profitable-business-you-have-a-few-profitable-jobs/). Added confession, where, trace, allocation, scale, visibility. Distinguished job contribution, allocated cash and unpaid work.
