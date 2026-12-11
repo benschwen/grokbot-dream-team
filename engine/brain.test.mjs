@@ -219,3 +219,17 @@ test("cli prompt, feedback, and report round trip without touching the repo log"
   assert.equal(blocked.status, 2);
   assert.match(blocked.stdout, /Refused/);
 });
+
+test("sales prompts and worksheets agree on when to stop", () => {
+  for (const [task, lead] of [
+    ["Nobody answers when leads call", "cardone"],
+    ["They said they need to think about it on the sales call", "belfort"],
+  ]) {
+    const brief = composeBrief(catalog, desk(task), task);
+    const worksheet = brief.sections.find((section) => section.id === lead).artifact.join("\n");
+    for (const text of [brief.prompt, worksheet]) {
+      assert.match(text, /refusal|a no ends/i);
+      assert.doesNotMatch(text, /day 0, 1, 2|next ten conversations|sell only the lowest/i);
+    }
+  }
+});

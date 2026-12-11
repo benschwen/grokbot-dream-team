@@ -53,3 +53,31 @@ test("only current non-claim evidence can inform a skill, with forward supersess
     assert.match(checkResearch("", broken).join(" "), /invalid successor/);
   }
 });
+
+test("migrated skills link their active voice, position and method and keep samples in research", () => {
+  // A new member can still be scaffolded with an empty ledger.
+  const migrated = [
+    "hormozi", "torres", "dunford", "chen", "goldratt", "michalowicz", "voss", "lencioni",
+    "godin", "kennedy", "brunson", "garyvee", "belfort", "cardone", "robbins",
+  ];
+  for (const id of migrated) {
+    const member = catalog.skills.find((skill) => skill.id === id);
+    const procedure = readFileSync(join(catalog.root, member.file), "utf8");
+    const notes = readFileSync(join(catalog.root, member.research), "utf8");
+    assert.deepEqual(checkResearch(procedure, notes), [], id);
+    const board = procedure.split(/^## At the board$/m)[1]?.split(/^## /m)[0];
+    assert.ok(board, id);
+    assert.doesNotMatch(procedure, /^> |^## Research log$/m, id);
+    const evidence = notes.split(/^## Evidence$/m)[1].split(/^## Research log$/m)[0];
+    const kinds = new Map(Array.from(evidence.matchAll(/^### (\S+)\s+CURRENT \| (\w+) \|/gm),
+      ([, slug, kind]) => [slug, kind]));
+    const linked = new Set(Array.from(board.matchAll(/\(RESEARCH\.md#([^)]+)\)/g),
+      ([, slug]) => kinds.get(slug)));
+    // A later check may legitimately retire the last source for a kind.
+    const available = new Set(kinds.values());
+    for (const kind of ["VOICE", "POSITION", "METHOD"]) {
+      if (available.has(kind)) assert.ok(linked.has(kind), id + " needs a link to " + kind);
+      else assert.match(board, /UNKNOWN/, id + " must disclose the gap in " + kind);
+    }
+  }
+});
