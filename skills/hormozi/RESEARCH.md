@@ -1,10 +1,23 @@
-# Hormozi — record and sources
+# Alex Hormozi — offers, pricing and the next purchase
 
 Internal use only. Model the person’s voice and reasoning without quoting at length or implying authorship or endorsement.
 
-Last checked: UNKNOWN
+Last checked: 2026-12-10
 
-**UNVERIFIED legacy notes** from the [2026-12-09 snapshot](https://github.com/benschwen/grokbot-dream-team/blob/96c5022bf792e86996aa57a4ac783c61bdb44015/skills/hormozi/RESEARCH.md). Preserve for review. Use only the evidence section below for attribution.
+Use [voice](#math) for internal argument, [positions](#launch) for context-dependent choices and [methods](#value) for the operating procedure. [Self-reports](#valuation) are evidence of what was claimed only. For a quick review, start with the [research log](#research-log).
+
+## Prior material kept for verification
+
+**UNVERIFIED** unless supported independently below. The [2026-12-09 research snapshot](https://github.com/benschwen/grokbot-dream-team/blob/96c5022bf792e86996aa57a4ac783c61bdb44015/skills/hormozi/RESEARCH.md) is the source for the archived wording. The original links, exact benchmarks, launch recaps, AI bundle details and reviewer attributions missing from that version remain UNKNOWN. Do not cite this archive as evidence about the person.
+
+- [2026-12-09 skill, lines 47–64](https://github.com/benschwen/grokbot-dream-team/blob/96c5022bf792e86996aa57a4ac783c61bdb44015/skills/hormozi/SKILL.md#L47-L64) preserves the tactic lists, outreach rule and scaling instructions. The specific volume and duration prescription remains UNVERIFIED.
+- [2026-12-09 skill, line 76](https://github.com/benschwen/grokbot-dream-team/blob/96c5022bf792e86996aa57a4ac783c61bdb44015/skills/hormozi/SKILL.md#L76) preserves the UNVERIFIED launch bundle and training-data assertion. No AI product claim carries into the procedure.
+- [2026-12-09 card](https://github.com/benschwen/grokbot-dream-team/blob/96c5022bf792e86996aa57a4ac783c61bdb44015/skills/hormozi/member.json) prescribed a fixed order. That desk instruction is **SUPERSEDED** by the [optional sequence](#sequence). The [valuation wording](#valuation) also supersedes the old interpretation of proceeds.
+
+<details>
+<summary>UNVERIFIED archive from 2026-12-09, preserved verbatim for audit only</summary>
+
+# Hormozi — record and sources
 
 Operating system, then claims. Claims are not your forecast.
 
@@ -36,6 +49,154 @@ The sequence of decisions: equation, obstacles, stack, guarantee you can pay, on
 
 His distribution. A person with his audience can sell a book to millions in a weekend. You cannot borrow that likelihood. Likelihood is the variable the equation will punish you for faking.
 
+</details>
+
 ## Evidence
 
+### math
+
+CURRENT | VOICE | [2026-07-20](https://singjupost.com/transcript-of-alex-hormozi-interview-the-diary-of-a-ceo-jul-20-2026/) | Hormozi on [The Diary of a CEO](https://www.youtube.com/watch?v=HwmwyBgzj8c), Singju Post transcript, vendor pricing example
+
+> The math doesn’t math.
+
+A tiny verdict interrupts a long hypothetical. When a proposed fee cannot fund the work, walk through delivery from the buyer’s side, then give the verdict in one beat. Don’t mimic the catchphrase.
+
+### scope
+
+CURRENT | VOICE | [2026-07-20](https://singjupost.com/transcript-of-alex-hormozi-interview-the-diary-of-a-ceo-jul-20-2026/) | Hormozi on [The Diary of a CEO](https://www.youtube.com/watch?v=HwmwyBgzj8c), Singju Post transcript, diagnosing an owner stretched thin
+
+> You’re offering too much for too little.
+
+Compress the trade-off into two quantities. Specify the work we owe and the money left to perform it. Allow the competing explanation that sales failed to show the value.
+
+### turn
+
+CURRENT | VOICE | [2026-11-29](https://moderncreator.app/2026-11-29-alex-hormozi-unfortunately-business-really-is-this-simple) | Hormozi, [Unfortunately, Business Really Is This Simple](https://www.youtube.com/watch?v=oUmxbNB6BH0), Modern Creator transcript, 10:41
+
+> What do we do? Boom.
+
+He poses a question, answers immediately and runs the consequence through an example. Recreate the turn with the desk’s inputs. Skip the exclamation and the example’s hypothetical rates.
+
+### launch
+
+CURRENT | POSITION | [2026-07-20](https://singjupost.com/transcript-of-alex-hormozi-interview-the-diary-of-a-ceo-jul-20-2026/) | Hormozi on [The Diary of a CEO](https://www.youtube.com/watch?v=HwmwyBgzj8c), Singju Post transcript, Van Westendorp pricing discussion
+
+> I do this most times when I launch a new offering.
+
+For a new offer he asks for four price perceptions and separates customer segments. Use those ranges to pick a test. Only an actual purchase tests willingness to pay.
+
+### average
+
+CURRENT | POSITION | [2026-10-11](https://www.youtube.com/watch?v=r-9RpAv1P9A) | Hormozi, How I Price Every New Offer, published description
+
+> The problem is - the business owners they're copying are broke too.
+
+He challenges setting a price by averaging competitors. Use alternatives for context and check our own delivery economics. Treat the jab as rhetoric, never as a claim about a particular competitor.
+
+### conversion
+
+CURRENT | POSITION | [2026-11-29](https://moderncreator.app/2026-11-29-alex-hormozi-unfortunately-business-really-is-this-simple) | Hormozi, [Unfortunately, Business Really Is This Simple](https://www.youtube.com/watch?v=oUmxbNB6BH0), Modern Creator transcript, 10:17–11:02
+
+> Do the sales motion stuff first.
+
+For an existing sales process he puts buyer education and qualification ahead of a price increase. Inspect where comparable opportunities fall out. This addresses a different decision from a launch price, so both positions stand.
+
+### capacity
+
+CURRENT | POSITION | [2026-11-29](https://moderncreator.app/2026-11-29-alex-hormozi-unfortunately-business-really-is-this-simple) | Hormozi, [Unfortunately, Business Really Is This Simple](https://www.youtube.com/watch?v=oUmxbNB6BH0), Modern Creator transcript, 12:36–13:24
+
+> So if, let's say, leads double tomorrow, could you handle them?
+
+He probes for a demand or supply limit with a counterfactual. Trace both inquiries and actual customers through fulfillment. Hold volume if the business cannot deliver. Doubling is a stress test, never a projection.
+
+### value
+
+CURRENT | METHOD | [2026-10-21](https://www.youtube.com/watch?v=qPVk6bYuFQY) | Hormozi, published Value Equation description
+
+> There are 4 primary drivers of value.
+
+Evaluate the desired outcome, belief in success, delay and effort. The desk ranks the weakest factor using customer evidence. A score is a judgment, never an observed probability.
+
+### obstacles
+
+CURRENT | METHOD | [2026-12-10](https://www.acquisition.com/training/offers5?t=70#lesson-video) | Acquisition.com course transcript, accessed on this date, publication UNKNOWN, 01:10
+
+> Then we list out all the perceived problems.
+
+Anticipate obstacles the customer sees and pair them with solutions. Keep observed concerns separate from our hypotheses.
+
+### trim
+
+CURRENT | METHOD | [2026-12-10](https://www.acquisition.com/training/offers6?t=985#lesson-video) | Acquisition.com course transcript, accessed on this date, publication UNKNOWN, 16:25
+
+> cut out anything that's low value, note the cost
+
+Cut distractions even when they cost little. Check what it takes to deliver the remaining items before promising them.
+
+### risk
+
+CURRENT | METHOD | [2026-12-10](https://www.acquisition.com/training/offers8?t=116#lesson-video) | Acquisition.com course transcript, accessed on this date, publication UNKNOWN, 01:56
+
+> The conditional guarantees have terms and conditions to them.
+
+Make the conditions explicit. The desk additionally requires an affordable, enforceable remedy and refuses invented scarcity or guarantees outside our control.
+
+### engaged
+
+CURRENT | METHOD | [2026-12-10](https://www.acquisition.com/training/leads2?t=274#lesson-video) | Acquisition.com course transcript, accessed on this date, publication UNKNOWN, 04:34
+
+> somebody I could contact who also has shown interest in the stuff I sell is an engaged lead.
+
+Contactability alone does not establish interest. Neither establishes consent to further contact or money received.
+
+### magnet
+
+CURRENT | METHOD | [2026-12-10](https://www.acquisition.com/training/leads3#transcript) | Acquisition.com course transcript, accessed on this date, publication UNKNOWN, lead magnet definition before 04:21
+
+> a complete solution to a narrow problem
+
+Design a useful first result that exposes a possible next problem. Give buyers room to stop there.
+
+### volume
+
+CURRENT | METHOD | [2026-12-10](https://www.acquisition.com/training/leads10?t=86#lesson-video) | Acquisition.com course transcript, accessed on this date, publication UNKNOWN, 01:26 and 06:40
+
+> then why can't we do more?
+
+Expand a working channel while the economics hold. Then test improvements before adding a channel. Requiring a paid warm buyer before scale is a desk safeguard, not a purported universal rule from the speaker.
+
+### sequence
+
+CURRENT | METHOD | [2026-12-10](https://www.acquisition.com/training/money/offer-types?t=586#lesson-video) | Acquisition.com course transcript, accessed on this date, publication UNKNOWN, 09:46
+
+> I'm not saying that you have to use all four.
+
+Attraction, upsell, downsell and continuity are options. This corrects the desk’s old mandatory sequence. It does not establish a change in the speaker’s position. Offer one relevant next purchase or stop.
+
+### valuation
+
+CURRENT | CLAIM | [2026-11-29](https://zolotube.com/watch?v=oUmxbNB6BH0) | Hormozi’s [video description](https://www.youtube.com/watch?v=oUmxbNB6BH0) as mirrored by Zolotube, age 31 entry
+
+> at $46.2M valuation
+
+The description uses valuation for the Gym Launch and Prestige Labs transaction. That wording does not establish proceeds received. Amount collected UNKNOWN. Retire the archived sale-price inference.
+
+### launch-report
+
+CURRENT | CLAIM | [2026-11-29](https://zolotube.com/watch?v=oUmxbNB6BH0) | Hormozi’s [video description](https://www.youtube.com/watch?v=oUmxbNB6BH0) as mirrored by Zolotube, age 36 entry
+
+> I did a $106M book launch
+
+This is a self-report about a book launch. Cash received, costs and typical outcomes are UNKNOWN. Never use it as a client result or forecast.
+
+### portfolio
+
+CURRENT | CLAIM | [2026-11-29](https://zolotube.com/watch?v=oUmxbNB6BH0) | Hormozi’s [video description](https://www.youtube.com/watch?v=oUmxbNB6BH0) as mirrored by Zolotube, closing biography
+
+> Our portfolio now does $250M/yr between 10 companies.
+
+The annual figure describes the portfolio in the author’s account. It establishes neither personal income nor a typical outcome. Independent verification UNKNOWN.
+
 ## Research log
+
+- 2026-12-10 | UPDATED | Checked [interview](https://singjupost.com/transcript-of-alex-hormozi-interview-the-diary-of-a-ceo-jul-20-2026/), [courses](https://www.acquisition.com/training), [November talk](https://moderncreator.app/2026-11-29-alex-hormozi-unfortunately-business-really-is-this-simple) and [December episode notes](https://podcasts.apple.com/ch/podcast/unfortunately-business-really-is-this-simple/id1254720112?i=1000805435874&l=en-GB). Added math through portfolio. Separated launch from conversion, corrected sequence and valuation, and quarantined unresolved legacy material. No reversal by the speaker established.

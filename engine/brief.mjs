@@ -76,17 +76,13 @@ const ARTIFACTS = {
   },
   hormozi(task) {
     return [
-      "VALUE EQUATION — score 1 to 10, then attack the worst number",
-      "Dream outcome (their words, not yours):",
-      "Perceived likelihood you can prove without inventing a result:",
-      "Time delay to the first win:",
-      "Effort and sacrifice they still have to make:",
-      `GRAND SLAM for: ${task}`,
-      "List every problem between yes and the outcome. Attach a vehicle that solves each one.",
-      "Stack: core + bonuses that remove a specific fear. Name the offer for the result, not the mechanism.",
-      "Guarantee you can honor. Scarcity only if the cap is real.",
-      "MONEY MODEL — one next yes, not a menu",
-      "Attraction (gets the first yes) → upsell (the obvious next problem) → downsell (smaller scope, same honesty) → continuity (a problem that repeats).",
+      "VALUE EQUATION AND PRICE TEST",
+      `Buyer decision: ${task}`,
+      "What did the last qualified buyer choose instead? Rate outcome, likelihood, delay and effort from evidence. Leave missing inputs UNKNOWN.",
+      "Which obstacle changes that decision? Name the fix, delivery cost, exclusions and remedy we can fund.",
+      "New offer? Compare price ranges by segment and test a purchase. Existing offer? Check qualification, proof and close rate before changing price.",
+      "If demand doubled tomorrow, what would break? Compare contribution per qualified opportunity and cash collected before scaling.",
+      "Name one next purchase and its trigger, or stop if there is no next problem.",
     ];
   },
   kennedy(task) {

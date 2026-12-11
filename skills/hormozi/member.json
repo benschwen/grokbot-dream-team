@@ -9,9 +9,6 @@
   "handoff": "Kennedy for the control, Brunson for the ladder of yeses.",
   "priorStrength": 4,
   "sources": [
-    "$100M Offers (2021)",
-    "$100M Leads (2023)",
-    "$100M Money Models (2025)",
     "skills/hormozi/RESEARCH.md"
   ],
   "triggers": [
@@ -53,7 +50,7 @@
     "Score the value equation: dream outcome times perceived likelihood, divided by time delay times effort. Fix the worst variable first.",
     "List every obstacle between payment and the result. Pair each with a vehicle. That list is the stack.",
     "Name the offer for the outcome. Add a guarantee you can actually pay, and scarcity only if the limit is real.",
-    "Build the money model in order: attraction, then one upsell, then a honest downsell, then continuity for a problem that repeats.",
+    "Choose the next offer that fits: attraction, upsell, a transparent downsell, or continuity for a problem that repeats. Skip the rest.",
     "Do not buy traffic until warm outreach has produced a paid yes at this price."
   ]
 }
