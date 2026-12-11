@@ -8,7 +8,7 @@ node cli.mjs prompt "Book more estimates from inbound leads"
 
 Exit `0` returns a brief. Load the named `skills/<id>/SKILL.md` files in the printed order. Exit `2` is an ethics refusal. Stop on that request. Exit `1` means the command failed.
 
-Use `route --explain` when you need the routing evidence. `brief` returns the decision and member moves. Existing callers can continue using `prompt`, `route`, `brief`, `feedback`, `outcome`, `insight`, `rules`, `member new`, `member check`, and `learn rebuild`.
+Use `route --explain` for routing evidence. The `brief` CLI prints the decision and one worksheet per selected member, falling back to moves for a new member. The library retains both `section.moves` and `section.artifact` in `brief.sections`. The agent prompt omits worksheets. Existing callers can continue using `prompt`, `route`, `brief`, `feedback`, `outcome`, `insight`, `rules`, `member new`, `member check`, and `learn rebuild`.
 
 ## From Node or another shell
 

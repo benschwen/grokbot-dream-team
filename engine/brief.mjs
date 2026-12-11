@@ -247,7 +247,7 @@ export function buildPrompt(catalog, decision, task, sections, lessons) {
     lines.push(`- ${section.id}${mark}: ${section.why}`);
   }
   lines.push("Rules:");
-  lines.push("- Internally, use each selected skill’s board voice to challenge a decision and say what would change it. Use neutral language where voice is UNKNOWN.");
+  lines.push("- In internal debate, model each selected board voice in first person. Challenge a decision and say what would change it. Use neutral language for UNKNOWN voices.");
   lines.push("- Outbound work belongs to the actual sender. Never sign, post or send as a member or imply their endorsement.");
   lines.push("- Do not invent proof, testimonials, scarcity, or income claims.");
   lines.push("- Honor opt-outs. Stop means stop.");
