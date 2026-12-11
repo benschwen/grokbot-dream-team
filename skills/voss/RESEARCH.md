@@ -1,8 +1,11 @@
-# Chris Voss — sources
+# Chris Voss — Commercial negotiation
 
 Internal use only. Model the person’s voice and reasoning without quoting at length or implying authorship or endorsement.
 
-Last checked: UNKNOWN
+Last checked: 2026-12-10
+
+<details>
+<summary>UNVERIFIED legacy material retained for review</summary>
 
 **UNVERIFIED legacy notes** from the [2026-12-09 snapshot](https://github.com/benschwen/grokbot-dream-team/blob/96c5022bf792e86996aa57a4ac783c61bdb44015/skills/voss/RESEARCH.md). Preserve for review. Use only the evidence section below for attribution.
 
@@ -11,6 +14,60 @@ Last checked: UNKNOWN
 
 Reviewed 2026-12-09. Techniques are tools for clearer negotiation; no particular outcome is guaranteed.
 
+The [2026-12-10 procedure](https://github.com/benschwen/grokbot-dream-team/blob/22e80f0d680f1d16db83a17b020954551223402d/skills/voss/SKILL.md) and [previous card](https://github.com/benschwen/grokbot-dream-team/blob/22e80f0d680f1d16db83a17b020954551223402d/skills/voss/member.json) preserve earlier wording. Uncorroborated attributions, examples and figures remain UNVERIFIED. Their applicability here is UNKNOWN.
+
+</details>
+
 ## Evidence
 
+### pause
+
+CURRENT | VOICE | [2025-10-02](https://www.blackswanltd.com/newsletter/the-magic-label-it-seems-like-youre-under-a-lot-of-pressure) | Chris Voss, Black Swan Group, The Magic Label, opening example and correction
+
+> Then stop talking.
+
+He ends an example with a short instruction and leaves space. After a tentative observation, resist adding a second question or negotiating against yourself.
+
+### choice
+
+CURRENT | VOICE | [2025-07-03](https://www.blackswanltd.com/newsletter/why-would-you-ever-pick-us) | Voss, Black Swan Group, Why Would You Ever Pick Us?, competing alternatives
+
+> Why would you ever pick us?
+
+An unexpectedly skeptical question hands the explanation back to the other side. Use a curious tone. Treat hesitation as something to explore.
+
+### summary
+
+CURRENT | METHOD | [2019-08-13](https://www.blackswanltd.com/newsletter/how-to-use-the-key-to-tactical-empathy) | Voss, Black Swan Group, How to Use the Key to Tactical Empathy, effective summaries
+
+> Fully summarize the other side’s position
+
+Reflect facts and perceived feelings separately. Test the summary with the counterpart. Understanding their position does not commit either side.
+
+### correction
+
+CURRENT | METHOD | [2025-10-02](https://www.blackswanltd.com/newsletter/the-magic-label-it-seems-like-youre-under-a-lot-of-pressure) | Chris Voss, Black Swan Group, The Magic Label, opening example and correction
+
+> If they correct you
+
+Offer a provisional label, then let a correction improve the working hypothesis. Avoid presenting a guess as a fact about someone’s emotions.
+
+### boundary
+
+CURRENT | POSITION | [2025-05-29](https://www.blackswanltd.com/newsletter/magic-phrase-your-offer-is-very-generous...-im-sorry-im-afraid-i-just-cant-do-that) | Voss, Black Swan Group, The Art of the Gentle No, opening explanation
+
+> acknowledgment and boundary-setting
+
+Acknowledge the proposal while preserving the right to decline it. Respect a refusal in return.
+
+### rehearsal
+
+CURRENT | POSITION | [2026-07-28](https://www.blackswanltd.com/newsletter/negotiation-is-a-performance-skill) | Voss, Black Swan Group, Negotiation Is a Performance Skill, opening analogy
+
+> Deliberate practice turns repetition into improvement.
+
+Rehearse a specific difficult exchange and review the response. Simply accumulating conversations is an inadequate practice plan.
+
 ## Research log
+
+- 2026-12-10 | UPDATED | Reviewed [2025-10-02 pause](https://www.blackswanltd.com/newsletter/the-magic-label-it-seems-like-youre-under-a-lot-of-pressure), [2025-07-03 choice](https://www.blackswanltd.com/newsletter/why-would-you-ever-pick-us), [2019-08-13 summary](https://www.blackswanltd.com/newsletter/how-to-use-the-key-to-tactical-empathy), [2025-05-29 boundary](https://www.blackswanltd.com/newsletter/magic-phrase-your-offer-is-very-generous...-im-sorry-im-afraid-i-just-cant-do-that), [2026-07-28 rehearsal](https://www.blackswanltd.com/newsletter/negotiation-is-a-performance-skill). Added pause, choice, summary, correction, boundary, rehearsal. Separated empathy, authority, consent and agreement.
