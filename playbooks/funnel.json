@@ -8,15 +8,15 @@
   "members": ["brunson", "hormozi", "kennedy"],
   "signals": ["funnel", "webinar", "value ladder", "tripwire", "dream 100", "hook story", "challenge", "epiphany", "lead squeeze"],
   "steps": [
-    "Name the dream customer and the new opportunity. If it is only faster or cheaper, say so and fix the offer first.",
-    "Write the one belief that makes the other objections quiet. It has to be true.",
-    "Hook, then the epiphany story, then the offer. Stack value before price. One next yes.",
+    "Name the dream customer, their current alternative and the improvement they care about. Identify the main transaction.",
+    "Choose a belief the buyer needs to check and show the evidence or mark it UNKNOWN.",
+    "Show the hook, a real story or demonstration, the price and one clear next action. Never invent bonus values.",
     "The page is still a control: one action, proof you have, a deadline only if the date is real.",
     "Do not buy the audience until the hook has earned a yes you can count."
   ],
   "produces": [
-    "The ladder: bait, frontend, core, next rung",
-    "The big domino, in one sentence",
+    "The path from entry to transaction, with a next offer only if earned",
+    "The belief to test and what would settle it",
     "Hook, story beats, and the offer stack",
     "The one action the page asks for"
   ]

@@ -67,10 +67,10 @@ const ARTIFACTS = {
   godin(task) {
     return [
       "SMALLEST VIABLE AUDIENCE",
-      `Who already says "people like us do this" about: ${task}`,
-      "Write one sentence they would repeat to a peer. If a stranger would not remark on it, it is not ready.",
+      `Who would miss this if it disappeared? ${task}`,
+      "Draft a sentence they might repeat to a peer. Label it as a hypothesis.",
       "Status, affiliation, or utility — pick the one reason they tell someone else.",
-      "Permission test: would they be glad this showed up, or would they feel interrupted?",
+      "What did the recipient invite, on which channel and for what purpose?",
       "Promise you will keep when it is inconvenient. That promise is the brand. A logo is not.",
     ];
   },
@@ -90,22 +90,22 @@ const ARTIFACTS = {
       "CONTROL — one market, one message, one action, one number",
       `Job: ${task}`,
       "Avatar: one person, the conversation already in their head, the phrase they use.",
-      "Headline: specific result + time + the fear you remove.",
+      "What promise can the headline make with the evidence on hand?",
       "Proof you actually have. If you do not have it, collect it. Do not borrow it.",
-      "Offer + reason-why + a deadline that is true + one response device.",
+      "Give the reason to respond and one response device. Include a deadline only if real.",
       "Math before spend: gross profit per customer, allowable cost to acquire, cost per response, cost per sale.",
-      "Ship one control. Change one variable. Keep the winner. Kill what does not pay.",
+      "Test one change against the control. Which cost per paid sale warrants a switch?",
     ];
   },
   brunson(task) {
     return [
       "VALUE LADDER",
       `Dream customer for: ${task}`,
-      "Bait (free, solves one narrow problem completely) → frontend → core → premium → continuity.",
+      "Draw the path from entry to the main transaction. Add another rung only if the result creates a new problem.",
       "Identify the buyer's current alternative and explain the improvement with evidence.",
-      "Big domino: the one belief that makes the other objections irrelevant. It must be true.",
-      "Hook stops them. Story is the epiphany, not a résumé. Offer is the stack, revealed piece by piece, value totaled before price.",
-      "One funnel, one next yes. Dream 100: earn the relationship before you buy the audience.",
+      "What belief does the buyer need to test? What evidence could change it?",
+      "Write the hook, real story or demonstration, terms and price. Remove unsupported values.",
+      "One next action. How will you measure progression to paid work?",
     ];
   },
   garyvee(task) {
@@ -115,8 +115,8 @@ const ARTIFACTS = {
       "Cohorts with teeth. One bland ad for everyone is boardroom-centric.",
       "Fit the platform. Test the first three seconds and measure retention. Document a real moment; do not wait for a commercial.",
       "Pillar recording → cut the working hooks into short native pieces.",
-      "Jab, jab, jab, then ask. Give value. If they do not take the ask, give again. Do not punish the no.",
-      "Test organic and paid distribution where appropriate; track qualified demand, costs and collected revenue as well as attention.",
+      "What can someone use even if they skip the ask? End outreach on refusal.",
+      "Compare unpaid attention and qualified replies against similar posts. Track costs and collected revenue separately.",
     ];
   },
   belfort(task) {
