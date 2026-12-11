@@ -8,13 +8,10 @@
     "brunson",
     "garyvee"
   ],
-  "revenueJob": "Turn the offer into one measurable message for one market, with a deadline, a response device, and math that kills losers.",
+  "revenueJob": "Turn the offer into one measurable message for one market, with one response device and a test against actual sales.",
   "handoff": "Brunson to put the control inside a funnel, GaryVee to get it seen in native formats.",
   "priorStrength": 4,
   "sources": [
-    "The Ultimate Sales Letter",
-    "No B.S. Direct Marketing",
-    "Magnetic Marketing",
     "skills/kennedy/RESEARCH.md"
   ],
   "triggers": [
@@ -70,19 +67,19 @@
     "growth": 0.6
   },
   "principles": {
-    "direct": "One market, one message, one action, one number. Proof you have, a deadline that is true, one response device.",
+    "direct": "One market, one message, one action, one number. Proof you have, a deadline only if real, one response device.",
     "cold-email": "One reader, one promise, one ask. The subject is a headline. Track replies. A fake deadline is a refusal.",
     "reactivation": "A multi-step campaign to people who already bought or asked. Each touch has a new reason and a counted response.",
     "pricing": "Set allowable cost from gross profit before you touch the price in public. Math kills the loser.",
     "followup": "Each touch is a new angle on the same offer and the same next step. Count cost per response.",
-    "funnel": "The page is a sales letter on a screen. It still needs a control, a true deadline, and math.",
-    "growth": "No spend until market, message, offer, a true deadline, and a tracked response exist.",
+    "funnel": "The page is a sales letter on a screen. Give it a control, clear instructions and a cost per sale.",
+    "growth": "Before spending, name the market, message, offer and tracked response. Omit unsupported urgency.",
     "local-discovery": "Count qualified actions and collected revenue, with real customer feedback."
   },
   "moves": [
     "Market, message, media, math \u2014 in that order. Who, the reason they respond, where they already look, what the numbers say.",
     "Every asset asks for one action you can count. Brand ads that only hope to be remembered are not this skill.",
-    "Headline, specific promise, proof you have, offer, reason-why, true deadline, one response device.",
+    "Headline, specific promise, proof you have, offer, reason-why, real deadline if any, one response device.",
     "Set allowable acquisition cost from gross profit before you spend. Track cost per response and cost per sale.",
     "One control. One variable per test. Keep what pays. AI may draft variants; it may not skip the test."
   ]
