@@ -18,7 +18,7 @@ node cli.mjs report
 
 Each route explains its keyword hits, semantic match, prior, outcome record, and reason for selecting a member. Scores and exploration settings live in [protocol/doctrine.json](protocol/doctrine.json). The local semantic index uses member cards, skill procedures and playbook steps. It excludes the internal board section and research history.
 
-For internal debate, use the selected skills’ voice and decision guidance. Keep outbound work in the actual sender's name. See the [Hormozi pilot and migration checklist](MIGRATION.md) for evidence, weekly research and the before-and-after route comparison.
+For internal debate, use the selected skills’ voice and decision guidance. Keep outbound work in the actual sender's name. See the [15-member rollout and research checklist](MIGRATION.md) for evidence, weekly research and the before-and-after route comparison.
 
 ```bash
 node cli.mjs embed reindex

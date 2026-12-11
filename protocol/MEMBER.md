@@ -13,7 +13,7 @@ node cli.mjs member check
 node cli.mjs route "Write a headline for a magazine ad"
 ```
 
-`member check` validates cards, forward handoffs, playbooks and research structure before rebuilding the semantic index. A new member starts with no evidence and no claimed research run. Use the [pilot and migration checklist](../MIGRATION.md) for existing members.
+`member check` validates cards, forward handoffs, playbooks and research structure before rebuilding the semantic index. A new member starts with no evidence and no claimed research run. Use the [rollout and research checklist](../MIGRATION.md) for existing members.
 
 ## skills/<id>/member.json
 

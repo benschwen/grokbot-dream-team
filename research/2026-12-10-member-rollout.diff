@@ -1,0 +1,148 @@
+--- pilot-22e80f0/route-explain.txt
++++ rollout-accf0db/route-explain.txt
+@@ -1,89 +1,89 @@
+ node cli.mjs route "Nobody answers when leads call" --explain
+ mode: targeted
+ lead: cardone
+ order: kennedy -> belfort -> cardone
+ intents: followup
+ playbook: followup
+ scores:
+-    godin      0.56
+-    torres     0.38
+-    dunford    0.4
+-    chen       0.36
+-    goldratt   0.23
+-    michalowicz 0.43
++    godin      0.5
++    torres     0.46
++    dunford    0.32
++    chen       0.4
++    goldratt   0.33
++    michalowicz 0.64
+     hormozi    0.51
+-  * kennedy    1.25
+-    brunson    0.57
+-    garyvee    0.48
+-    voss       0.25
+-  * belfort    2.96
+-  * cardone    5.93
+-    robbins    0.7
+-    lencioni   0.33
++  * kennedy    1.03
++    brunson    0.53
++    garyvee    0.44
++    voss       0.28
++  * belfort    2.94
++  * cardone    5.92
++    robbins    0.91
++    lencioni   0.4
+ why:
+-  kennedy: On the followup playbook. Record: no outcomes yet. Prior 0.48 on followup. Turn the offer into one measurable message for one market, with a deadline, a response device, and math that kills losers. Included to try a member with little record on this task type.
++  kennedy: On the followup playbook. Record: no outcomes yet. Prior 0.48 on followup. Turn the offer into one measurable message for one market, with one response device and a test against actual sales. Included to try a member with little record on this task type.
+   belfort: Semantic match (0.56). Record: no outcomes yet. Prior 0.40 on followup. Run the live conversation so a qualified buyer reaches honest certainty and makes a decision.
+-  cardone: Semantic match (0.72). Record: no outcomes yet. Prior 0.95 on followup. Turn a working offer into a counted volume of legal, useful follow-up until the buyer says yes, no, or stop.
+-  kennedy: copy; picked explorer; {"score":1.25,"trigger":0,"semantic":{"score":0.13,"chunk":20,"text":"### 2. The control Every asset includes: - A headline a skeptical person in that market would not scroll past - A specific promise - Proof you have (demonstration, specificity, a real customer, a reason-why). Missing proof is a hole, not a place for adjectives - The offer - A reason why this, why you, why now - A deadline that is true - One response device: one URL, one number, one reply Multi-step beats one-shot. Three to seven touches, different angles, same offer, same tracking. Each step stands alone because they will not have read the previous one."},"contributions":{"keyword":0,"semantic":0.53,"prior":0.72,"learned":0,"lessons":0,"lead":0,"bias":0,"rules":0},"posterior":0.48,"pairSynergy":0,"learned":0,"prior":0.48,"taskType":"followup","fit":2.4,"blended":2.4,"bias":0,"lessons":0,"rules":0,"ruleNotes":[],"stats":{"wins":0,"losses":0,"revenue":0,"decayedWins":0,"decayedLosses":0,"decayedRevenue":0,"trials":0},"isLead":false,"keywordHits":[],"stage":"copy","pipelineOrder":30,"picked":["explorer"],"explorer":true,"handoffTo":[]}
+-  belfort: sales; picked top; {"score":2.96,"trigger":0,"semantic":{"score":0.56,"chunk":1,"text":"After a missed phone call, get the inquiry into a live sales conversation. Listen to the buyer, qualify the need, and agree on the next step."},"contributions":{"keyword":0,"semantic":2.36,"prior":0.6,"learned":0,"lessons":0,"lead":0,"bias":0,"rules":0},"posterior":0.4,"pairSynergy":0,"learned":0,"prior":0.4,"taskType":"followup","fit":2,"blended":2,"bias":0,"lessons":0,"rules":0,"ruleNotes":[],"stats":{"wins":0,"losses":0,"revenue":0,"decayedWins":0,"decayedLosses":0,"decayedRevenue":0,"trials":0},"isLead":false,"keywordHits":[],"stage":"sales","pipelineOrder":60,"picked":["top"],"explorer":false,"handoffTo":["cardone"]}
+-  cardone: sales; picked lead, ratio; {"score":5.93,"trigger":0,"semantic":{"score":0.72,"chunk":1,"text":"Unanswered phone calls leave customer inquiries waiting. Assign call coverage, return missed calls, measure the initial response and book the next sales conversation."},"contributions":{"keyword":0,"semantic":3,"prior":1.42,"learned":0,"lessons":0,"lead":1.5,"bias":0,"rules":0},"posterior":0.95,"pairSynergy":0,"learned":0,"prior":0.95,"taskType":"followup","fit":6.25,"blended":6.25,"bias":0,"lessons":0,"rules":0,"ruleNotes":[],"stats":{"wins":0,"losses":0,"revenue":0,"decayedWins":0,"decayedLosses":0,"decayedRevenue":0,"trials":0},"isLead":true,"keywordHits":[],"stage":"sales","pipelineOrder":70,"picked":["lead","ratio"],"explorer":false,"handoffTo":[]}
++  cardone: Semantic match (0.71). Record: no outcomes yet. Prior 0.95 on followup. Turn a working offer into a counted volume of legal, useful follow-up until the buyer says yes, no, or stop.
++  kennedy: copy; picked explorer; {"score":1.03,"trigger":0,"semantic":{"score":0.07,"chunk":11,"text":"Headline, specific promise, proof you have, offer, reason-why, real deadline if any, one response device."},"contributions":{"keyword":0,"semantic":0.31,"prior":0.72,"learned":0,"lessons":0,"lead":0,"bias":0,"rules":0},"posterior":0.48,"pairSynergy":0,"learned":0,"prior":0.48,"taskType":"followup","fit":2.4,"blended":2.4,"bias":0,"lessons":0,"rules":0,"ruleNotes":[],"stats":{"wins":0,"losses":0,"revenue":0,"decayedWins":0,"decayedLosses":0,"decayedRevenue":0,"trials":0},"isLead":false,"keywordHits":[],"stage":"copy","pipelineOrder":30,"picked":["explorer"],"explorer":true,"handoffTo":[]}
++  belfort: sales; picked top; {"score":2.94,"trigger":0,"semantic":{"score":0.56,"chunk":1,"text":"After a missed phone call, get the inquiry into a live sales conversation. Listen to the buyer, qualify the need, and agree on the next step."},"contributions":{"keyword":0,"semantic":2.34,"prior":0.6,"learned":0,"lessons":0,"lead":0,"bias":0,"rules":0},"posterior":0.4,"pairSynergy":0,"learned":0,"prior":0.4,"taskType":"followup","fit":2,"blended":2,"bias":0,"lessons":0,"rules":0,"ruleNotes":[],"stats":{"wins":0,"losses":0,"revenue":0,"decayedWins":0,"decayedLosses":0,"decayedRevenue":0,"trials":0},"isLead":false,"keywordHits":[],"stage":"sales","pipelineOrder":60,"picked":["top"],"explorer":false,"handoffTo":["cardone"]}
++  cardone: sales; picked lead, ratio; {"score":5.92,"trigger":0,"semantic":{"score":0.71,"chunk":1,"text":"Unanswered phone calls leave customer inquiries waiting. Assign call coverage, return missed calls, measure the initial response and book the next sales conversation."},"contributions":{"keyword":0,"semantic":3,"prior":1.42,"learned":0,"lessons":0,"lead":1.5,"bias":0,"rules":0},"posterior":0.95,"pairSynergy":0,"learned":0,"prior":0.95,"taskType":"followup","fit":6.25,"blended":6.25,"bias":0,"lessons":0,"rules":0,"ruleNotes":[],"stats":{"wins":0,"losses":0,"revenue":0,"decayedWins":0,"decayedLosses":0,"decayedRevenue":0,"trials":0},"isLead":true,"keywordHits":[],"stage":"sales","pipelineOrder":70,"picked":["lead","ratio"],"explorer":false,"handoffTo":[]}
+ warnings:
+-  - Straight Line is for true claims only. Belfort's securities-fraud conviction is a constraint, not a playbook.
++  - Straight Line is for true claims and suitable buyers only. Respect a no. See protocol/ETHICS.md rule 4 and skills/belfort/RESEARCH.md#record.
+ node cli.mjs route "Write a short-form video script for a roofing company" --explain
+ mode: targeted
+ lead: garyvee
+ order: garyvee -> godin -> brunson
+ intents: short-form
+ playbook: short-form
+ scores:
+-  * godin      1.45
+-    torres     0.62
+-    dunford    0.6
+-    chen       0.52
+-    goldratt   0.34
+-    michalowicz 0.6
+-    hormozi    0.35
+-    kennedy    0.38
+-  * brunson    1.11
+-  * garyvee    5.55
++  * godin      1.44
++    torres     0.38
++    dunford    0.62
++    chen       0.68
++    goldratt   0.48
++    michalowicz 0.39
++    hormozi    0.34
++    kennedy    0.65
++  * brunson    1.29
++  * garyvee    5.9
+     voss       0.48
+-    belfort    0.68
+-    cardone    0.75
+-    robbins    0.64
+-    lencioni   0.51
++    belfort    0.79
++    cardone    0.5
++    robbins    0.65
++    lencioni   0.52
+ why:
+   garyvee: Signals: short-form. Record: no outcomes yet. Prior 0.95 on short-form. Find underpriced attention and turn real footage into native content that earns the right to ask.
+   godin: On the short-form playbook. Record: no outcomes yet. Prior 0.62 on short-form. Pick the smallest group that will spread a promise worth keeping, so the rest of the team is not shouting at everyone.
+-  brunson: On the short-form playbook. Record: no outcomes yet. Prior 0.45 on short-form. Build the path of yeses: bait, frontend, core, backend, continuity — each rung earning the next. Included to try a member with little record on this task type.
+-  garyvee: content; picked lead, ratio; {"score":5.55,"trigger":5,"semantic":{"score":0.21,"chunk":12,"text":"## When you are called Content systems, short-form, platform choice, organic reach, \"we need attention,\" turning one recording into a week of native posts."},"contributions":{"keyword":1.75,"semantic":0.88,"prior":1.42,"learned":0,"lessons":0,"lead":1.5,"bias":0,"rules":0},"posterior":0.95,"pairSynergy":0,"learned":0,"prior":0.95,"taskType":"short-form","fit":11.25,"blended":11.25,"bias":0,"lessons":0,"rules":0,"ruleNotes":[],"stats":{"wins":0,"losses":0,"revenue":0,"decayedWins":0,"decayedLosses":0,"decayedRevenue":0,"trials":0},"isLead":true,"keywordHits":["short-form"],"stage":"content","pipelineOrder":50,"picked":["lead","ratio"],"explorer":false,"handoffTo":[]}
+-  godin: strategy; picked top; {"score":1.45,"trigger":0,"semantic":{"score":0.12,"chunk":2,"text":"Write to one person who would be glad it showed up. A list is not an audience."},"contributions":{"keyword":0,"semantic":0.52,"prior":0.93,"learned":0,"lessons":0,"lead":0,"bias":0,"rules":0},"posterior":0.62,"pairSynergy":0,"learned":0,"prior":0.62,"taskType":"short-form","fit":3.1,"blended":3.1,"bias":0,"lessons":0,"rules":0,"ruleNotes":[],"stats":{"wins":0,"losses":0,"revenue":0,"decayedWins":0,"decayedLosses":0,"decayedRevenue":0,"trials":0},"isLead":false,"keywordHits":[],"stage":"strategy","pipelineOrder":10,"picked":["top"],"explorer":false,"handoffTo":[]}
+-  brunson: funnel; picked explorer; {"score":1.11,"trigger":0,"semantic":{"score":0.1,"chunk":23,"text":"## AI-era use In an October 15, 2026 long-form interview he talked about ClickFunnels running with a much smaller team via AI agents, and about selling a high-ticket setup of that kind of system. Headcount figures in that conversation are his account, not a filing. Use models to draft hook variants, epiphany beats, and email sequences. A human checks the big domino for truth before anything is published. AI does not get to break a false belief you do not believe."},"contributions":{"keyword":0,"semantic":0.44,"prior":0.68,"learned":0,"lessons":0,"lead":0,"bias":0,"rules":0},"posterior":0.45,"pairSynergy":0,"learned":0,"prior":0.45,"taskType":"short-form","fit":2.25,"blended":2.25,"bias":0,"lessons":0,"rules":0,"ruleNotes":[],"stats":{"wins":0,"losses":0,"revenue":0,"decayedWins":0,"decayedLosses":0,"decayedRevenue":0,"trials":0},"isLead":false,"keywordHits":[],"stage":"funnel","pipelineOrder":40,"picked":["explorer"],"explorer":true,"handoffTo":[]}
++  brunson: On the short-form playbook. Record: no outcomes yet. Prior 0.45 on short-form. Build a path to one useful exchange. Add another rung only when it solves a real next problem. Included to try a member with little record on this task type.
++  garyvee: content; picked lead, ratio; {"score":5.9,"trigger":5,"semantic":{"score":0.29,"chunk":12,"text":"## When you are called Content systems, short-form video, platform choice, organic reach and turning one recording into native posts. If no one can name the buyer or the promise, resolve that with Godin before planning production."},"contributions":{"keyword":1.75,"semantic":1.22,"prior":1.42,"learned":0,"lessons":0,"lead":1.5,"bias":0,"rules":0},"posterior":0.95,"pairSynergy":0,"learned":0,"prior":0.95,"taskType":"short-form","fit":11.25,"blended":11.25,"bias":0,"lessons":0,"rules":0,"ruleNotes":[],"stats":{"wins":0,"losses":0,"revenue":0,"decayedWins":0,"decayedLosses":0,"decayedRevenue":0,"trials":0},"isLead":true,"keywordHits":["short-form"],"stage":"content","pipelineOrder":50,"picked":["lead","ratio"],"explorer":false,"handoffTo":[]}
++  godin: strategy; picked top; {"score":1.44,"trigger":0,"semantic":{"score":0.12,"chunk":2,"text":"Write to one person who would be glad it showed up. A list is not an audience."},"contributions":{"keyword":0,"semantic":0.51,"prior":0.93,"learned":0,"lessons":0,"lead":0,"bias":0,"rules":0},"posterior":0.62,"pairSynergy":0,"learned":0,"prior":0.62,"taskType":"short-form","fit":3.1,"blended":3.1,"bias":0,"lessons":0,"rules":0,"ruleNotes":[],"stats":{"wins":0,"losses":0,"revenue":0,"decayedWins":0,"decayedLosses":0,"decayedRevenue":0,"trials":0},"isLead":false,"keywordHits":[],"stage":"strategy","pipelineOrder":10,"picked":["top"],"explorer":false,"handoffTo":[]}
++  brunson: funnel; picked explorer; {"score":1.29,"trigger":0,"semantic":{"score":0.15,"chunk":15,"text":"## Procedure 1. Name the dream customer, where they gather and what they do instead today. Draw the shortest credible path from that place to a useful exchange. Which transaction pays for the work? Make that the center of the funnel. 2. Identify the belief a hesitant buyer would need to check. What observation would change their mind? If the difference is merely speed or price, test whether that matters to this buyer. Admit missing proof as UNKNOWN. 3. Write a hook about the decision, a true story or demonstration that tests the belief and an offer with clear price and terms. Give the page one next action. Refuse fabricated origin stories, arbitrary bonus values and hidden renewals. 4. Walk through the next screen. What did the buyer receive? Add a further rung only if that result creates a real next problem. Show how to stop. If the whole path is in doubt, test distinct approaches. If one step leaks, isolate that step with Kennedy’s control."},"contributions":{"keyword":0,"semantic":0.62,"prior":0.68,"learned":0,"lessons":0,"lead":0,"bias":0,"rules":0},"posterior":0.45,"pairSynergy":0,"learned":0,"prior":0.45,"taskType":"short-form","fit":2.25,"blended":2.25,"bias":0,"lessons":0,"rules":0,"ruleNotes":[],"stats":{"wins":0,"losses":0,"revenue":0,"decayedWins":0,"decayedLosses":0,"decayedRevenue":0,"trials":0},"isLead":false,"keywordHits":[],"stage":"funnel","pipelineOrder":40,"picked":["explorer"],"explorer":true,"handoffTo":[]}
+ node cli.mjs route "They say we're too expensive" --explain
+ mode: targeted
+ lead: hormozi
+ order: michalowicz -> hormozi -> kennedy
+ intents: pricing
+ playbook: pricing
+ scores:
+     godin      1.18
+-    torres     0.35
+-    dunford    0.29
+-    chen       0.37
+-    goldratt   0.35
+-  * michalowicz 1.12
+-  * hormozi    4.52
+-  * kennedy    1.41
+-    brunson    0.6
+-    garyvee    0.54
+-    voss       0.31
+-    belfort    0.46
+-    cardone    0.55
+-    robbins    0.47
+-    lencioni   0.42
++    torres     0.34
++    dunford    0.38
++    chen       0.34
++    goldratt   0.4
++  * michalowicz 1.09
++  * hormozi    4.51
++  * kennedy    1.51
++    brunson    0.36
++    garyvee    0.56
++    voss       0.36
++    belfort    0.43
++    cardone    0.63
++    robbins    0.51
++    lencioni   0.67
+ why:
+   michalowicz: On the pricing playbook. Record: no outcomes yet. Prior 0.54 on pricing. Help the owner see whether revenue turns into cash and sustainable profit, using the business's actual costs and obligations. Included to try a member with little record on this task type.
+   hormozi: Semantic match (0.38). Record: no outcomes yet. Prior 0.95 on pricing. Make the thing being sold so clear and so loaded that a qualified buyer feels stupid saying no, then sequence the next purchase.
+-  kennedy: On the pricing playbook. Record: no outcomes yet. Prior 0.55 on pricing. Turn the offer into one measurable message for one market, with a deadline, a response device, and math that kills losers.
+-  michalowicz: strategy; picked explorer; {"score":1.12,"trigger":0,"semantic":{"score":0.07,"chunk":8,"text":"# Mike Michalowicz — cash and profitability Use when the owner asks whether growth pays, why cash is tight, or which jobs earn money. 1. Separate cash collected, invoiced receivables, signed work and prospects. Name the period and payment timing. 2. Calculate contribution by job or offer from actual revenue and attributable costs. State whether owner labor, refunds and fees are included. 3. Map near-term cash obligations and uncertain inflows. Explain missing inputs before making recommendations. 4. Compare practical changes to pricing, collections, operating costs or capacity. Keep reserves and tax treatment tailored to the business and professional advice. 5. Return a short cash view, contribution analysis, constraints and an experiment with an owner and date. Allocation is a planning tool. It cannot guarantee profit, replace bookkeeping, or turn an unpaid invoice into cash."},"contributions":{"keyword":0,"semantic":0.31,"prior":0.81,"learned":0,"lessons":0,"lead":0,"bias":0,"rules":0},"posterior":0.54,"pairSynergy":0,"learned":0,"prior":0.54,"taskType":"pricing","fit":2.7,"blended":2.7,"bias":0,"lessons":0,"rules":0,"ruleNotes":[],"stats":{"wins":0,"losses":0,"revenue":0,"decayedWins":0,"decayedLosses":0,"decayedRevenue":0,"trials":0},"isLead":false,"keywordHits":[],"stage":"strategy","pipelineOrder":14,"picked":["explorer"],"explorer":true,"handoffTo":["hormozi","kennedy"]}
+-  hormozi: offer; picked lead, ratio; {"score":4.52,"trigger":0,"semantic":{"score":0.38,"chunk":16,"text":"## When you are called Pricing, packaging, a guarantee, bonuses, a weak lead magnet, \"they say it's too expensive,\" LTV, or a request to scale before anyone has bought."},"contributions":{"keyword":0,"semantic":1.59,"prior":1.42,"learned":0,"lessons":0,"lead":1.5,"bias":0,"rules":0},"posterior":0.95,"pairSynergy":0,"learned":0,"prior":0.95,"taskType":"pricing","fit":6.25,"blended":6.25,"bias":0,"lessons":0,"rules":0,"ruleNotes":[],"stats":{"wins":0,"losses":0,"revenue":0,"decayedWins":0,"decayedLosses":0,"decayedRevenue":0,"trials":0},"isLead":true,"keywordHits":[],"stage":"offer","pipelineOrder":20,"picked":["lead","ratio"],"explorer":false,"handoffTo":["kennedy"]}
+-  kennedy: copy; picked top; {"score":1.41,"trigger":0,"semantic":{"score":0.14,"chunk":9,"text":"Market, message, media, math — in that order. Who, the reason they respond, where they already look, what the numbers say."},"contributions":{"keyword":0,"semantic":0.59,"prior":0.83,"learned":0,"lessons":0,"lead":0,"bias":0,"rules":0},"posterior":0.55,"pairSynergy":0,"learned":0,"prior":0.55,"taskType":"pricing","fit":2.75,"blended":2.75,"bias":0,"lessons":0,"rules":0,"ruleNotes":[],"stats":{"wins":0,"losses":0,"revenue":0,"decayedWins":0,"decayedLosses":0,"decayedRevenue":0,"trials":0},"isLead":false,"keywordHits":[],"stage":"copy","pipelineOrder":30,"picked":["top"],"explorer":false,"handoffTo":[]}
++  kennedy: On the pricing playbook. Record: no outcomes yet. Prior 0.55 on pricing. Turn the offer into one measurable message for one market, with one response device and a test against actual sales.
++  michalowicz: strategy; picked explorer; {"score":1.09,"trigger":0,"semantic":{"score":0.07,"chunk":11,"text":"## Procedure 1. Choose a period. Reconcile opening cash, receipts, payments and closing cash. List unpaid invoices, signed but unbilled work and prospects separately. A deposit is cash received and may still carry a delivery obligation. 2. Pick one job hidden in the average. Isolate pass-throughs and match earned revenue to direct labor, materials, fees and refunds. State what is missing. Call the remainder contribution before overhead. Do not label the bank balance profit. 3. Mark the first obligation that falls due before a reliable receipt. If the job contributes but cash arrives late, test billing milestones. If each job destroys margin, change scope, price or cost before taking more orders. 4. Assign funds by purpose using the actual obligations. Leave unknown costs UNKNOWN. Avoid universal allocation ratios and defer tax treatment to the appropriate professional."},"contributions":{"keyword":0,"semantic":0.28,"prior":0.81,"learned":0,"lessons":0,"lead":0,"bias":0,"rules":0},"posterior":0.54,"pairSynergy":0,"learned":0,"prior":0.54,"taskType":"pricing","fit":2.7,"blended":2.7,"bias":0,"lessons":0,"rules":0,"ruleNotes":[],"stats":{"wins":0,"losses":0,"revenue":0,"decayedWins":0,"decayedLosses":0,"decayedRevenue":0,"trials":0},"isLead":false,"keywordHits":[],"stage":"strategy","pipelineOrder":14,"picked":["explorer"],"explorer":true,"handoffTo":["hormozi","kennedy"]}
++  hormozi: offer; picked lead, ratio; {"score":4.51,"trigger":0,"semantic":{"score":0.38,"chunk":16,"text":"## When you are called Pricing, packaging, a guarantee, bonuses, a weak lead magnet, \"they say it's too expensive,\" LTV, or a request to scale before anyone has bought."},"contributions":{"keyword":0,"semantic":1.59,"prior":1.42,"learned":0,"lessons":0,"lead":1.5,"bias":0,"rules":0},"posterior":0.95,"pairSynergy":0,"learned":0,"prior":0.95,"taskType":"pricing","fit":6.25,"blended":6.25,"bias":0,"lessons":0,"rules":0,"ruleNotes":[],"stats":{"wins":0,"losses":0,"revenue":0,"decayedWins":0,"decayedLosses":0,"decayedRevenue":0,"trials":0},"isLead":true,"keywordHits":[],"stage":"offer","pipelineOrder":20,"picked":["lead","ratio"],"explorer":false,"handoffTo":["kennedy"]}
++  kennedy: copy; picked top; {"score":1.51,"trigger":0,"semantic":{"score":0.16,"chunk":9,"text":"Market, message, media, math — in that order. Who, the reason they respond, where they already look, what the numbers say."},"contributions":{"keyword":0,"semantic":0.69,"prior":0.83,"learned":0,"lessons":0,"lead":0,"bias":0,"rules":0},"posterior":0.55,"pairSynergy":0,"learned":0,"prior":0.55,"taskType":"pricing","fit":2.75,"blended":2.75,"bias":0,"lessons":0,"rules":0,"ruleNotes":[],"stats":{"wins":0,"losses":0,"revenue":0,"decayedWins":0,"decayedLosses":0,"decayedRevenue":0,"trials":0},"isLead":false,"keywordHits":[],"stage":"copy","pipelineOrder":30,"picked":["top"],"explorer":false,"handoffTo":[]}
