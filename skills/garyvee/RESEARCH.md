@@ -1,8 +1,11 @@
-# GaryVee — record and sources
+# Gary Vaynerchuk — Content
 
 Internal use only. Model the person’s voice and reasoning without quoting at length or implying authorship or endorsement.
 
-Last checked: UNKNOWN
+Last checked: 2026-12-10
+
+<details>
+<summary>UNVERIFIED legacy material retained for review</summary>
 
 **UNVERIFIED legacy notes** from the [2026-12-09 snapshot](https://github.com/benschwen/grokbot-dream-team/blob/96c5022bf792e86996aa57a4ac783c61bdb44015/skills/garyvee/RESEARCH.md). Preserve for review. Use only the evidence section below for attribution.
 
@@ -32,6 +35,60 @@ His posting volume as a personality requirement, and his tolerance for being on 
 
 Reviewed 2026-12-09. [YouTube's Shorts search and discovery guide](https://support.google.com/youtube/answer/11914225?hl=en) describes personalized recommendations, chosen-to-view, average view duration, percentage viewed, and satisfaction signals. It states there is no minimum posting cadence required for performance. [YouTube's content analytics guide](https://support.google.com/youtube/answer/12220281) distinguishes views from engaged Shorts views. Definitions and availability can change, so recheck before making platform-specific claims. These are platform descriptions, not a promise of distribution.
 
+The [2026-12-10 procedure](https://github.com/benschwen/grokbot-dream-team/blob/22e80f0d680f1d16db83a17b020954551223402d/skills/garyvee/SKILL.md) and [previous card](https://github.com/benschwen/grokbot-dream-team/blob/22e80f0d680f1d16db83a17b020954551223402d/skills/garyvee/member.json) preserve earlier wording. Uncorroborated attributions, examples and figures remain UNVERIFIED. Their applicability here is UNKNOWN.
+
+</details>
+
 ## Evidence
 
+### reversal
+
+CURRENT | VOICE | [2026-01-12](https://pod.wave.co/podcast/the-garyvee-audio-experience/how-to-measure-creative-success-in-2026) | Gary Vaynerchuk, [How to Measure Creative Success in 2026](https://podcasts.apple.com/vc/podcast/how-to-measure-creative-success-in-2026/id928159684?i=1000744818545), Wave transcript, opening and comparison with normal posts
+
+> I've spent 15 years building my world. It's collapsing.
+
+He puts his own prior investment on the line before challenging a familiar metric. Use the operator’s real trade-off. Never borrow his biography.
+
+### show
+
+CURRENT | VOICE | [2026-09-11](https://podcastrex.com/shows/the-garyvee-audio-experience/the-most-underrated-social-media-platform-you-need-to-start-posting-on/transcript) | Vaynerchuk, The Most Underrated Social Media Platform, Podcast Rex transcript, host introduction before 01:21
+
+> If you go to your Snapchat right now
+
+He takes listeners straight to the screen. Demonstrate the relevant surface before explaining how it might earn attention.
+
+### discovery
+
+CURRENT | POSITION | [2026-04-30](https://podcasts.easyscribe.ai/garyvee/the-internet-changed-and-most-people-missed-it) | Vaynerchuk, The Internet Changed… And Most People Missed It, EasyScribe transcript, 00:13 and 10:02
+
+> you do not need followers to get views.
+
+Test whether a specific interest can earn discovery beyond the existing audience. Reach alone cannot establish demand.
+
+### spotlight
+
+CURRENT | POSITION | [2026-09-11](https://podcastrex.com/shows/the-garyvee-audio-experience/the-most-underrated-social-media-platform-you-need-to-start-posting-on/transcript) | Vaynerchuk, The Most Underrated Social Media Platform, Podcast Rex transcript, host introduction before 01:21
+
+> an underpriced attention place, which is Snapchat Spotlight.
+
+Treat this as a dated channel hypothesis. Check audience fit, production effort and qualified responses today before moving budget.
+
+### unpaid
+
+CURRENT | METHOD | [2026-04-30](https://podcasts.easyscribe.ai/garyvee/the-internet-changed-and-most-people-missed-it) | Vaynerchuk, The Internet Changed… And Most People Missed It, EasyScribe transcript, 00:13 and 10:02
+
+> Creative that is posted and does not have media support tied to it upfront.
+
+Separate the initial unpaid release from a promoted run. Paid reach cannot serve as that piece’s organic baseline.
+
+### compare
+
+CURRENT | METHOD | [2026-01-12](https://pod.wave.co/podcast/the-garyvee-audio-experience/how-to-measure-creative-success-in-2026) | Gary Vaynerchuk, [How to Measure Creative Success in 2026](https://podcasts.apple.com/vc/podcast/how-to-measure-creative-success-in-2026/id928159684?i=1000744818545), Wave transcript, opening and comparison with normal posts
+
+> if it does better than your normal posts.
+
+Benchmark against comparable posts on the same account. The desk also checks who responded before proposing spend.
+
 ## Research log
+
+- 2026-12-10 | UPDATED | Reviewed [2026-01-12 reversal](https://pod.wave.co/podcast/the-garyvee-audio-experience/how-to-measure-creative-success-in-2026), [2026-09-11 show](https://podcastrex.com/shows/the-garyvee-audio-experience/the-most-underrated-social-media-platform-you-need-to-start-posting-on/transcript), [2026-04-30 discovery](https://podcasts.easyscribe.ai/garyvee/the-internet-changed-and-most-people-missed-it). Added reversal, show, discovery, spotlight, unpaid, compare. Distinguished current interest-based discovery from a dated channel bet. Replaced the fixed opening rule with a test.
