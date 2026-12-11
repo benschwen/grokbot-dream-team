@@ -13,7 +13,7 @@ node cli.mjs member check
 node cli.mjs route "Write a headline for a magazine ad"
 ```
 
-`member check` validates the member cards and playbooks, checks forward handoffs, and rebuilds the semantic index.
+`member check` validates cards, forward handoffs, playbooks and research structure before rebuilding the semantic index. A new member starts with no evidence and no claimed research run. Use the [pilot and migration checklist](../MIGRATION.md) for existing members.
 
 ## skills/<id>/member.json
 
@@ -29,7 +29,7 @@ This is the routing card.
 | `semanticHints` | Optional sentences describing the problem this member solves in terms a caller might use. |
 | `revenueJob` | One sentence: the money job, and what they will not pretend to do. |
 | `handoff` | Who receives the work, and what they must not soften. |
-| `sources` | The works the principles come from, plus `skills/<id>/RESEARCH.md`. |
+| `sources` | The path `skills/<id>/RESEARCH.md`. Keep source details and quoted language in the ledger. |
 | `triggers` | Phrases that mean this member, with a weight. `{ "term": "headline", "w": 5 }`. Multi-word phrases are safer than short words. |
 | `negative` | Phrases that mean "not this member." |
 | `priors` | Task type → 0 to 1. This is the cold-start vote. `0.9` means "this is their lane." `0.4` means "only if the record or the words agree." Use the playbook id (`cold-email`, `offer`, `short-form`, …). `node cli.mjs playbooks` lists them. |
@@ -43,17 +43,47 @@ The router can add a declared specialist with little evidence to a route as an e
 
 ## skills/<id>/SKILL.md
 
-The long procedure. Agents open this only when the route names the member. Keep it to: when they are called, when they stay quiet, the steps, the output, the handoff, and the refusal. The template is the shape.
+This is the procedure the agent opens only after selection. Write for action. Identify the decision, when to defer, the diagnostic question, competing moves, the evidence that reverses the choice, the refusal, output, measure and handoff. Keep biography, quotes, history and research logs out. Use the [template](../skills/_template/SKILL.md).
+
+Use one `## At the board` section for internal voice and current positions. Fit it in about 100 words. Distill cadence and reasoning into instructions. Show what the member would challenge and what would change the answer. Link each cue to a record with `[label](RESEARCH.md#slug)`. Use UNKNOWN for an unsupported voice or stance. Do not invent a signature phrase. Ordinary skill sections inform search. This section and its subheadings are excluded from retrieval, so weekly updates here do not change routing.
+
+Model members freely in internal debate. Separate the simulated discussion from anything meant for a customer. Use the actual sender's identity. Never sign, post or send as a member, attribute a draft to them or imply endorsement. [Ethics rule 6](ETHICS.md) governs every member.
 
 ## skills/<id>/RESEARCH.md
 
-Three piles, not one:
+Keep the [template's](../skills/_template/RESEARCH.md) one-line modeling notice, `Last checked: UNKNOWN`, `## Evidence` and final `## Research log`. The ledger is for review or a targeted citation check. Never feed the whole file to a route. Place old unsourced material above Evidence, marked UNVERIFIED with its dated provenance. It is a research lead only.
 
-1. The operating system they actually published.
-2. Results they claimed, labeled as claims. Those numbers are not the user's.
-3. What does not transfer, including anything [ETHICS.md](ETHICS.md) forbids.
+### Add evidence
 
-If you do not have a source, write UNKNOWN. Do not invent a recent interview to make the file feel current.
+Append each record immediately before the log. Use a unique lowercase slug that starts with a letter. Here is the field layout. Braces denote fields to replace.
+
+```md
+### {slug}
+
+CURRENT | VOICE | [YYYY-MM-DD](https://{source}) | {speaker, work, location and date basis}
+
+> {one short exact excerpt}
+
+{What the excerpt supports, the desk's interpretation and where it stops applying.}
+```
+
+Every quote and claim needs its own source URL and date. Open the source, check the speaker, wording and surrounding context, and prefer primary material. Use the publication date. For an undated method, explicitly label the access date and publication date UNKNOWN. Never infer recency from an access date. Identify third-party transcripts and link the original where available. A title, summary or someone else's description cannot establish voice.
+
+| Kind | What it can support |
+| --- | --- |
+| `VOICE` | A dated sample from the person, its setting and a specific pattern of speech or argument. |
+| `METHOD` | A published procedure, decision or trade-off. Label desk adaptations and limits. |
+| `POSITION` | A dated view on a specific choice, including the circumstances and exception. |
+| `CLAIM` | A report attributed to its claimant. Never treat it as audited, typical or the customer's proof. |
+
+No quote, no evidence entry. Preserve unresolved leads outside Evidence as UNVERIFIED with the missing fact UNKNOWN. If a previously sourced entry becomes doubtful, mark it `UNVERIFIED`, keep its quote and citation and remove active links. For a changed view append a new dated record of the same kind. Change only the earlier status to `SUPERSEDED BY {new-slug}`, explain the change on the new record and update the skill links. Do not mistake different audiences or conditions for a reversal. Only CURRENT records other than CLAIM may inform the skill.
+
+### Weekly check
+
+1. Read the last run and active positions. Check newer public primary sources and reopen any disputed evidence. Keep customer data and live learning out of Git.
+2. Add supported records or mark uncertainty. Update only affected board cues. Recheck routing separately if a procedure or card really needs to change.
+3. Append one line per actual run under `## Research log`. Use `- YYYY-MM-DD | UPDATED | [scope](https://{source}) and changed IDs` or `- YYYY-MM-DD | NO UPDATE | [scope](https://{source}) and what was checked`. Use NO UPDATE for a failed check too, explicitly recording the failure and leaving facts UNKNOWN. A check is an audit event, never evidence of a position.
+4. Set `Last checked:` to the final log date. Keep prior rows intact, including multiple runs on one day. Run `member check` and review the diff. The offline checks catch malformed entries, invalid successors, stale skill links and inconsistent log dates. The reviewer verifies truth, attribution and append-only history.
 
 ## Playbook contribution
 

@@ -1,6 +1,7 @@
 // @ts-nocheck
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
+import { checkResearch } from "./research.mjs";
 
 const ID_RE = /^[a-z][a-z0-9-]{1,40}$/;
 
@@ -41,6 +42,13 @@ export function checkMembers(catalog) {
     ids.add(skill.id);
     if (!skill.name) errors.push(`${skill.id || "member"} is missing a name`);
     if (!skill.role) errors.push(`${skill.id} is missing a role`);
+    if (catalog.root && skill.file && skill.research) {
+      const paths = [skill.file, skill.research].map((file) => join(catalog.root, file));
+      if (paths.every((path) => existsSync(path))) {
+        const [procedure, research] = paths.map((path) => readFileSync(path, "utf8"));
+        for (const error of checkResearch(procedure, research)) errors.push(skill.id + ": " + error);
+      } else errors.push(skill.id + " needs SKILL.md and RESEARCH.md");
+    }
     if (!Number.isFinite(skill.pipelineOrder)) errors.push(`${skill.id} has an invalid pipelineOrder`);
     if (!STAGES.includes(skill.stage)) errors.push(`${skill.id} has an invalid stage`);
     if (!skill.handoff?.trim()) errors.push(`${skill.id} is missing a handoff`);
