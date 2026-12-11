@@ -16,7 +16,9 @@ node cli.mjs report
 
 `prompt` exits with code `0` when it returns a brief, `2` when the [ethics rail](protocol/ETHICS.md) refuses the task, and `1` for command or runtime errors. The brief names the skills to load in order. A successful route selects at least two members. An explicit full-team request selects the entire catalog.
 
-Each route explains its keyword hits, semantic match, prior, outcome record, and reason for selecting a member. Scores and exploration settings live in [protocol/doctrine.json](protocol/doctrine.json). The local semantic index uses member cards, skill files, and playbook steps.
+Each route explains its keyword hits, semantic match, prior, outcome record, and reason for selecting a member. Scores and exploration settings live in [protocol/doctrine.json](protocol/doctrine.json). The local semantic index uses member cards, skill procedures and playbook steps. It excludes the internal board section and research history.
+
+For internal debate, use the selected skills’ voice and decision guidance. Keep outbound work in the actual sender's name. See the [Hormozi pilot and migration checklist](MIGRATION.md) for evidence, weekly research and the before-and-after route comparison.
 
 ```bash
 node cli.mjs embed reindex
@@ -57,7 +59,7 @@ The public repo carries code, playbooks, member cards, and the allowlisted JSONL
 
 ## Extend the desk
 
-- Add a directory with `node cli.mjs member new <id> --name "<Name>" --role "<Role>"`, then fill its card, skill, and research. Run `node cli.mjs member check` to validate the catalog and refresh the semantic index. [Member guide](protocol/MEMBER.md)
+- Add a directory with `node cli.mjs member new <id> --name "<Name>" --role "<Role>"`, then fill its card, skill, and research. Run `node cli.mjs member check` to validate the catalog and research ledgers and refresh the semantic index. [Member guide](protocol/MEMBER.md)
 - Use `invoke(name, args)` and `list()` from `index.mjs` when integrating from Node. The CLI calls the same registered operations. [Calling contract](protocol/CALLING.md)
 - See [GROKBOT.md](GROKBOT.md) for bot instructions and [SETUP-FOR-GROKBOT.md](SETUP-FOR-GROKBOT.md) for setup on a separate machine.
 
