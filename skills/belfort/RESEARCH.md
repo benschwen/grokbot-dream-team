@@ -99,10 +99,11 @@ Make qualification an explicit decision before presenting. The desk ends a sale 
 
 CURRENT | CLAIM | [2018-12-13](https://www.govinfo.gov/content/pkg/USCOURTS-nyed-2_14-cv-01044/pdf/USCOURTS-nyed-2_14-cv-01044-3.pdf#page=5) | US District Court, Eastern District of New York, Greene v. Paramount Pictures, memorandum and order, docket 77, p. 5
 
-> pled guilty to securities fraud, money laundering, and related
+> Jordan Belfort, one of Stratton Oakmont’s cofounders, eventually pled guilty to securities fraud, money laundering, and related charges
 
 The court records Belfort’s guilty plea. This is context for the desk’s ethics warning. Neither the firm’s history nor a sales story supplies evidence for a buyer’s expected result.
 
 ## Research log
 
 - 2026-12-10 | UPDATED | Reviewed [2018-10-10 define](https://sozai.app/transcript/12-steps-close-anyone-whiteboard-wednesday/), [2026-04-28 delivery](https://podscripts.co/podcasts/the-ed-mylett-show/jordan-belfort-sales-redemption-and-building-an-extraordinary-life), [2025-08-26 interest](https://sozai.app/transcript/wolf-wall-street-secret-sales-method/), [2018-12-13 record](https://www.govinfo.gov/content/pkg/USCOURTS-nyed-2_14-cv-01044/pdf/USCOURTS-nyed-2_14-cv-01044-3.pdf#page=5). Added define, delivery, interest, probe, rapport, fit, record. Separated call technique from the court record. The desk’s suitability and refusal rules override pressure tactics. No fixed objection loop or certainty score is presumed.
+- 2026-12-10 | UPDATED | Rechecked [court order, page 5](https://www.govinfo.gov/content/pkg/USCOURTS-nyed-2_14-cv-01044/pdf/USCOURTS-nyed-2_14-cv-01044-3.pdf#page=5). Expanded the record excerpt across the PDF line break to include the subject and complete phrase. The finding is unchanged.

@@ -162,7 +162,7 @@ function warningsFor(text, ordered) {
     warnings.push("Persistence stops at a legal opt-out. This framework will not keep contacting someone who asked to stop.");
   }
   if (ordered.includes("belfort")) {
-    warnings.push("Straight Line is for true claims only. Belfort's securities-fraud conviction is a constraint, not a playbook.");
+    warnings.push("Straight Line is for true claims and suitable buyers only. Respect a no. See protocol/ETHICS.md rule 4 and skills/belfort/RESEARCH.md#record.");
   }
   if (ordered.includes("garyvee") && ordered.includes("cardone")) {
     warnings.push("Give before you ask. Volume without a native, useful touch is spam and it trains the list to ignore you.");

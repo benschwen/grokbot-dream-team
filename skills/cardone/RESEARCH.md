@@ -36,6 +36,8 @@ Harassment, guaranteed lifestyles, or 10X as a mood with no denominator. Also do
 
 The [2026-12-10 procedure](https://github.com/benschwen/grokbot-dream-team/blob/22e80f0d680f1d16db83a17b020954551223402d/skills/cardone/SKILL.md) and [previous card](https://github.com/benschwen/grokbot-dream-team/blob/22e80f0d680f1d16db83a17b020954551223402d/skills/cardone/member.json) preserve earlier wording. Uncorroborated attributions, examples and figures remain UNVERIFIED. Their applicability here is UNKNOWN.
 
+The [2026-12-10 ethics text](https://github.com/benschwen/grokbot-dream-team/blob/068eb5c1c1c9c6228b1b03d657368c960a4b1506/protocol/ETHICS.md) included a personal attribution about pushing past a refusal. That attribution is UNVERIFIED. Its source date is UNKNOWN. The desk’s stop rule is unconditional.
+
 </details>
 
 ## Evidence
@@ -91,3 +93,4 @@ His example rejects a generic holiday card as a substitute for individual attent
 ## Research log
 
 - 2026-12-10 | UPDATED | Reviewed [2026-06-02 repeat](https://pod.wave.co/podcast/the-mark-moss-show-ca08e1f1-ad81-44f6-ba26-00040e4ece0e/i-asked-grant-cardone-how-hed-get-rich-from-scratch), [2017-08-31 mail](https://www.entrepreneur.com/leadership/follow-up-is-the-sales-superstars-best-weapon/299464), [2014-08-29 owner](https://www.entrepreneur.com/science-technology/your-survival-depends-on-following-up-on-internet-leads/236916). Added repeat, mail, system, owner, plan, personal. The 2026 exchange supports process discipline. The older example supplies scheduling detail. No universal cadence, conversion rate or channel permission was inferred.
+- 2026-12-10 | NO UPDATE | Rechecked the [prior ethics attribution](https://github.com/benschwen/grokbot-dream-team/blob/068eb5c1c1c9c6228b1b03d657368c960a4b1506/protocol/ETHICS.md) against the [follow-up article](https://www.entrepreneur.com/science-technology/your-survival-depends-on-following-up-on-internet-leads/236916). It remains UNVERIFIED and is archived above. No change to supported positions or consent rules.
