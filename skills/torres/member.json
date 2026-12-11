@@ -10,8 +10,6 @@
   "revenueJob": "Find a real customer problem and test the riskiest assumptions before the business invests in a solution.",
   "handoff": "Send observed customer problems and uncertainty to positioning and offer owners.",
   "sources": [
-    "https://www.producttalk.org/customer-interviews/",
-    "https://www.producttalk.org/opportunity-solution-trees/",
     "skills/torres/RESEARCH.md"
   ],
   "triggers": [

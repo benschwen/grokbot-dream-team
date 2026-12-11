@@ -1,8 +1,11 @@
-# Teresa Torres — sources
+# Teresa Torres — Customer discovery
 
 Internal use only. Model the person’s voice and reasoning without quoting at length or implying authorship or endorsement.
 
-Last checked: UNKNOWN
+Last checked: 2026-12-10
+
+<details>
+<summary>UNVERIFIED legacy material retained for review</summary>
 
 **UNVERIFIED legacy notes** from the [2026-12-09 snapshot](https://github.com/benschwen/grokbot-dream-team/blob/96c5022bf792e86996aa57a4ac783c61bdb44015/skills/torres/RESEARCH.md). Preserve for review. Use only the evidence section below for attribution.
 
@@ -12,6 +15,52 @@ Last checked: UNKNOWN
 
 Reviewed 2026-12-09. These are the author's methods. Their application and any business result require validation in context.
 
+The [2026-12-10 procedure](https://github.com/benschwen/grokbot-dream-team/blob/22e80f0d680f1d16db83a17b020954551223402d/skills/torres/SKILL.md) and [previous card](https://github.com/benschwen/grokbot-dream-team/blob/22e80f0d680f1d16db83a17b020954551223402d/skills/torres/member.json) preserve earlier wording. Uncorroborated attributions, examples and figures remain UNVERIFIED. Their applicability here is UNKNOWN.
+
+</details>
+
 ## Evidence
 
+### episode
+
+CURRENT | VOICE | [2022-12-07](https://www.producttalk.org/customer-interviews/) | Teresa Torres, Product Talk, Customer Interviews, updated 2026-09-29, recruiting and question design
+
+> Tell me about the last time you watched streaming entertainment.
+
+She replaces a general preference question with a request for a single episode. Borrow that specificity and use the participant’s context.
+
+### trace
+
+CURRENT | VOICE | [2026-05-13](https://www.producttalk.org/behind-the-scenes-ai-osts/) | Torres, Product Talk, Behind the Scenes, integrating interviews and tracing edits
+
+> And that opened a whole new can of worms.
+
+After an apparent solution she names the next difficulty in ordinary language. Admit where a neat explanation broke down, then trace the change.
+
+### review
+
+CURRENT | POSITION | [2026-05-13](https://www.producttalk.org/behind-the-scenes-ai-osts/) | Torres, Product Talk, Behind the Scenes, integrating interviews and tracing edits
+
+> We want you to engage with them, correct them, collaborate with the AI.
+
+Treat machine-generated synthesis as an editable proposal. Show what changed and let the team inspect the interview evidence before accepting a merge.
+
+### alternatives
+
+CURRENT | METHOD | [2023-12-06](https://www.producttalk.org/opportunity-solution-trees/) | Torres, Product Talk, Opportunity Solution Trees, comparing possible solutions
+
+> consider more than one solution for their target opportunity.
+
+Hold the customer need constant. Compare ways to meet it before investing in a favorite implementation.
+
+### assumptions
+
+CURRENT | METHOD | [2023-12-06](https://www.producttalk.org/opportunity-solution-trees/) | Torres, Product Talk, Opportunity Solution Trees, comparing possible solutions
+
+> When we test the assumptions that our ideas depend upon
+
+Make the uncertain premise explicit and choose an observation that could discriminate between options. A favorable story alone cannot verify a purchase.
+
 ## Research log
+
+- 2026-12-10 | UPDATED | Reviewed [2022-12-07 episode](https://www.producttalk.org/customer-interviews/), [2026-05-13 trace](https://www.producttalk.org/behind-the-scenes-ai-osts/), [2023-12-06 alternatives](https://www.producttalk.org/opportunity-solution-trees/). Added episode, trace, review, alternatives, assumptions. Kept observed behavior separate from synthesis and purchase evidence.
