@@ -10,10 +10,10 @@
   "semanticHints": ["Unanswered phone calls and voicemails mean interested prospects never reach a person. Cover the phone, return missed calls, and respond quickly to new inquiries."],
   "steps": [
     "Find the leak: lead, first contact, conversation, offer, follow-up, collected cash. Do not add marketing if the leak is the first touch.",
-    "Write the math: collected target, the close rate you have evidence for, conversations required, attempts required. If you do not know the rate, the target is twenty honest conversations.",
-    "Same-day first touch. Then day 0, 1, 2, 4, 7, 14, 30, monthly. Each touch adds a new useful point. Same offer, same next step.",
-    "Call, text, and email. The moment they opt out, stop, or say do not contact, the sequence ends.",
-    "If they pick up and stall, sell the weak ten with real proof. Do not dial harder at low certainty."
+    "Work back from the cash target using observed cash per sale, close and contact rates. Mark missing rates UNKNOWN and measure the gap.",
+    "Assign first response and backup coverage. Set timing from customer expectations and capacity. Give each permitted touch a new purpose and an end condition.",
+    "Check permission and channel rules before contact. A no or opt-out ends outreach across channels.",
+    "If they have a concern, ask what is unresolved. Answer with evidence or admit the gap. Agree on any next contact."
   ],
   "produces": [
     "The leaking stage",

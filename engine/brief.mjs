@@ -125,8 +125,8 @@ const ARTIFACTS = {
       `Conversation: ${task}`,
       "Open in control and gather facts: pain, how long, what they already tried, who decides, what done looks like.",
       "Three tens: assess fit and the buyer's confidence in the product, you and the company. Support claims with real evidence.",
-      "Loop, do not argue. 'Does the idea make sense?' If yes, the stall is certainty or logistics. Rebuild the weak ten with real proof and ask again.",
-      "Tonality: certainty, then sincerity, then a reasonable person. Scarcity only if the limit is real.",
+      "What did the buyer actually say? Clarify if invited. Give proof or admit the gap. Stop on refusal or poor fit.",
+      "Rehearse the line aloud. Where should you slow down and listen? Scarcity only if the limit is real.",
       "Future cost of staying the same versus the real cost of changing. No invented track record. No fake tonight-only.",
     ];
   },
@@ -134,22 +134,22 @@ const ARTIFACTS = {
     return [
       "ACTIVITY MATH",
       `Target: ${task}`,
-      "10X is a number of conversations, not a mood. Write the target, the close rate you have evidence for, and the conversations required this week.",
+      "Use the cash target, observed cash per sale and conversion rates to estimate conversations required. Mark missing inputs UNKNOWN.",
       "Find the leak: lead → first contact → conversation → offer → follow-up → collected cash.",
       "Set a response target based on customer expectations, staffing and actual conversion data.",
       "Use a useful, respectful follow-up cadence appropriate to the relationship, consent and channel rules.",
-      "Stop on opt-out, stop, or 'do not contact.' That is the law and the brand.",
+      "Who owns the next permitted contact and when does the sequence end? Stop across channels on refusal or opt-out.",
       "Scoreboard the team on collected revenue and attempts. The person closest to the buyer owns the next step.",
     ];
   },
   robbins(task) {
     return [
-      "STATE, THEN STORY, THEN THE PLAN YOU ALREADY HAVE",
+      "COMMITMENT AND FIRST ACTION",
       `Standard for: ${task}`,
-      "Two minutes before the work: breath, posture, one line said out loud about who you are on this job.",
-      "RPM — Result (a number and a date), Purpose (the reason it matters this week), Massive action (three moves that happen today).",
-      "Which of the six needs is the buyer missing: certainty, variety, significance, connection, growth, contribution? Sell to that, honestly.",
-      "Which need is the operator using as an excuse? Name it. Do the first physical action in the next 15 minutes.",
+      "What happened, what meaning did you give it and what is actually preventing the work?",
+      "RPM — What result by what date? Why does it matter? What specific actions get you there?",
+      "Start the first authorized action. Identify the owner, the next time block and an interruption that could break the commitment.",
+      "What evidence will you bring back? Who can resolve any remaining obstacle?",
     ];
   },
 };

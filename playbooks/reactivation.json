@@ -8,16 +8,16 @@
   "members": ["kennedy", "cardone", "hormozi", "godin"],
   "signals": ["reactivation", "win back", "dormant", "past customers", "re-engage", "lapsed"],
   "steps": [
-    "Only people who bought, opted in, or asked. Permission that was withdrawn stays withdrawn.",
+    "Check the purpose, channel and permission for each recipient. Past purchases alone are insufficient. Exclude refusals and opt-outs.",
     "One reason to come back that is a real next problem, not a fake expiring coupon.",
-    "Three touches, each with a new point, one ask, and a counted response. Then stop.",
+    "Plan only useful, permitted touches with one ask and an explicit end. Stop on refusal.",
     "Subject lines are headlines. Proof you have, or none. No borrowed story about 'customers like you.'",
     "Track replies, unsubscribes, and revenue from this list separately. Kill it if the list asks you to."
   ],
   "produces": [
     "Who is eligible, and who is excluded because they opted out",
     "The reason to return",
-    "Three touches",
+    "Planned touches and stopping rule",
     "The number: replies, opt-outs, collected revenue"
   ]
 }
