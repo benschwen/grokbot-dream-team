@@ -2,7 +2,7 @@
 
 Internal use only. Model the person’s voice and reasoning without quoting at length or implying authorship or endorsement.
 
-Last checked: 2026-12-10
+Last checked: 2026-12-15
 
 <details>
 <summary>UNVERIFIED legacy material retained for review</summary>
@@ -71,3 +71,4 @@ Use job-level economics to inform pricing and work selection. A bank balance alo
 ## Research log
 
 - 2026-12-10 | UPDATED | Reviewed [2026-10-06 confession](https://mikemichalowicz.com/you-didnt-outgrow-profit-first-you-outgrew-the-training-wheels/), [2026-10-20 where](https://mikemichalowicz.com/you-dont-have-a-profitable-business-you-have-a-few-profitable-jobs/). Added confession, where, trace, allocation, scale, visibility. Distinguished job contribution, allocated cash and unpaid work.
+- 2026-12-15 | NO UPDATE | [YouTube, last 30 days](https://www.youtube.com/@MikeMichalowiczOfficial/videos) checked. No in-window outlier; X returned no posts.

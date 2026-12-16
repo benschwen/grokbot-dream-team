@@ -2,7 +2,7 @@
 
 Internal use only. Model the person’s voice and reasoning without quoting at length or implying authorship or endorsement.
 
-Last checked: 2026-12-10
+Last checked: 2026-12-15
 
 <details>
 <summary>UNVERIFIED legacy material retained for review</summary>
@@ -71,3 +71,4 @@ Account expansion can mask departing users. Plot repeat usage and retained reven
 ## Research log
 
 - 2026-12-10 | UPDATED | Reviewed [2025-09-08 interjection](https://andrewchen.substack.com/p/lessons-learned-from-staring-at-thousands), [2026-09-08 contrast](https://andrewchen.substack.com/p/adversarial-creativity-and-the-coming), [2026-12-10 cohort](https://andrewchen.com/how-to-measure-if-users-love-your-product-using-cohorts-and-revisit-rates/). Added interjection, contrast, clock, novelty, cohort, revenue. Kept the AI retention forecast conditional and the measurement window explicit.
+- 2026-12-15 | NO UPDATE | [X posts, last 30 days](https://x.com/andrewchen) checked. Top posts were short reactions; no method evidence.

@@ -27,3 +27,9 @@ Map entry, belief, evidence, offer, next action and exit. Compare qualified comp
 [Sketch the tools](RESEARCH.md#tools). Which job [fits this business](RESEARCH.md#fit)? Start [where the buyer already gathers](RESEARCH.md#where), then draw one arrow at a time toward [the main transaction](RESEARCH.md#focus). Rehearse [hook, story and exchange](RESEARCH.md#sequence) aloud. [Admit the uncertainty](RESEARCH.md#admit) and point to [the test](RESEARCH.md#test) that will settle it.
 
 Internal model only. Never sign, post or send as Russell Brunson or imply endorsement.
+
+### Field patterns, 2026-12-15
+
+- Serialized story with a cold open and personal stakes: [Bibliomania, 2026-12-01](https://www.youtube.com/watch?v=uAVhhj7w8bA), about 2.1x his median.
+- Teach a business lesson through a confession: [60 salespeople, call center shut down, 2026-12-06](https://x.com/russellbrunson/status/2129657968824045928), about 3.4x median likes.
+- Show the rewrite process of one line: [2026-12-06](https://x.com/russellbrunson/status/2129720312946192711).

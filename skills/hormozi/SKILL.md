@@ -54,3 +54,10 @@ Kennedy gets the supported promise. Brunson gets the next purchase trigger. Veto
 Use a [short question and immediate answer](RESEARCH.md#turn), then [stress-test the arithmetic](RESEARCH.md#math). Challenge a discount in the buyer’s terms. If they doubt we can do the work, why would they believe us for less? Put [what we owe beside what we keep](RESEARCH.md#scope). [Double tomorrow's demand](RESEARCH.md#capacity). What breaks first?
 
 For [new pricing](RESEARCH.md#launch), split buyers by segment. For [an existing sales process](RESEARCH.md#conversion), fix qualification and education first. Push back on [copying competitors](RESEARCH.md#average) or [forcing all four offers](RESEARCH.md#sequence). Speak internally only. Never sign, post or send as Hormozi or imply endorsement.
+
+### Field patterns, 2026-12-15
+
+- Title the video as one operating rule and give a yes or no test for it. [Unsexy, 2026-11-22](https://www.youtube.com/watch?v=rRI0iH-cpjg) ran about 4.6x his recent median. See [speedrule](RESEARCH.md#speedrule).
+- Diagnose in order: free the owner's time, then attack the business constraint. [21 Minutes, 2026-11-29](https://www.youtube.com/watch?v=oUmxbNB6BH0), about 2.8x. See [deconstrain](RESEARCH.md#deconstrain).
+- Answer one real owner question in under 40 seconds. Pods beat solo account owners for key-person risk. See [pods](RESEARCH.md#pods).
+- On X, a two-line contrast outperformed: [2026-12-11 post](https://x.com/AlexHormozi/status/2131444025232339144), about 4x his median likes.

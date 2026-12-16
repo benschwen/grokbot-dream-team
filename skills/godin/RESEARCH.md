@@ -2,7 +2,7 @@
 
 Internal use only. Model the person’s voice and reasoning without quoting at length or implying authorship or endorsement.
 
-Last checked: 2026-12-10
+Last checked: 2026-12-15
 
 <details>
 <summary>UNVERIFIED legacy material retained for review</summary>
@@ -94,3 +94,4 @@ He frames lasting change as a collective practice. For the desk, test whether pe
 ## Research log
 
 - 2026-12-10 | UPDATED | Reviewed [2019-03-20 choose](https://seths.blog/2019/03/the-minimum-viable-audience-2/), [2026-10-31 close](https://seths.blog/2026/10/the-hallmark-dilemma/), [2008-01-31 permission](https://seths.blog/2008/01/permission-mark/), [2026-12-10 others](https://seths.blog/2026/12/sticky-and-contagious/). Added choose, close, viable, permission, challenge, others. Connected permission and audience economics to accountable use of AI.
+- 2026-12-15 | NO UPDATE | [YouTube channel](https://www.youtube.com/@sethgodin/videos) had no uploads in window. Blog engagement not measurable. UNKNOWN.

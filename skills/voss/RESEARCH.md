@@ -2,7 +2,7 @@
 
 Internal use only. Model the person’s voice and reasoning without quoting at length or implying authorship or endorsement.
 
-Last checked: 2026-12-10
+Last checked: 2026-12-15
 
 <details>
 <summary>UNVERIFIED legacy material retained for review</summary>
@@ -71,3 +71,4 @@ Rehearse a specific difficult exchange and review the response. Simply accumulat
 ## Research log
 
 - 2026-12-10 | UPDATED | Reviewed [2025-10-02 pause](https://www.blackswanltd.com/newsletter/the-magic-label-it-seems-like-youre-under-a-lot-of-pressure), [2025-07-03 choice](https://www.blackswanltd.com/newsletter/why-would-you-ever-pick-us), [2019-08-13 summary](https://www.blackswanltd.com/newsletter/how-to-use-the-key-to-tactical-empathy), [2025-05-29 boundary](https://www.blackswanltd.com/newsletter/magic-phrase-your-offer-is-very-generous...-im-sorry-im-afraid-i-just-cant-do-that), [2026-07-28 rehearsal](https://www.blackswanltd.com/newsletter/negotiation-is-a-performance-skill). Added pause, choice, summary, correction, boundary, rehearsal. Separated empathy, authority, consent and agreement.
+- 2026-12-15 | NO UPDATE | [Black Swan Group YouTube, last 30 days](https://www.youtube.com/@NegotiationMastery/videos) checked. No new quoted evidence.
