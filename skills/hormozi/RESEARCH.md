@@ -2,7 +2,7 @@
 
 Internal use only. Model the person’s voice and reasoning without quoting at length or implying authorship or endorsement.
 
-Last checked: 2026-12-10
+Last checked: 2026-12-15
 
 Use [voice](#math) for internal argument, [positions](#launch) for context-dependent choices and [methods](#value) for the operating procedure. [Self-reports](#valuation) are evidence of what was claimed only. For a quick review, start with the [research log](#research-log).
 
@@ -197,8 +197,33 @@ CURRENT | CLAIM | [2026-11-29](https://zolotube.com/watch?v=oUmxbNB6BH0) | Hormo
 
 The annual figure describes the portfolio in the author’s account. It establishes neither personal income nor a typical outcome. Independent verification UNKNOWN.
 
+### speedrule
+
+CURRENT | POSITION | [2026-11-22](https://www.youtube.com/watch?v=rRI0iH-cpjg) | Alex Hormozi, It's Unsexy, But It Will Make You Rich, YouTube auto-captions, opening minutes
+
+> The fastest to market, fastest to leads, fastest to ship product, fastest to make decisions.
+
+Speed as the single decision rule across hiring, leads and shipping. The desk applies it as a test question, not as permission to skip quality or consent.
+
+### deconstrain
+
+CURRENT | METHOD | [2026-11-29](https://www.youtube.com/watch?v=oUmxbNB6BH0) | Alex Hormozi, Give Me 21 Minutes and I'll Make You Disgustingly Good at Making Money, YouTube auto-captions, Step 1
+
+> So the first step was de constraining the entrepreneur.
+
+Before attacking the business bottleneck, free the owner's time. Then find and relieve the business constraint.
+
+### pods
+
+CURRENT | METHOD | [2026-12-14](https://www.youtube.com/watch?v=Rd2I6WolGUw) | Alex Hormozi, Short answering an agency owner's question, YouTube auto-captions
+
+> It's much harder for four people to leave and take customers than one person to leave with their book of customers.
+
+Serve accounts with small pods instead of one owner per client to lower key-person risk. Cost and fit stay UNKNOWN until tested.
+
 ## Research log
 
 - 2026-12-10 | UPDATED | Checked [interview](https://singjupost.com/transcript-of-alex-hormozi-interview-the-diary-of-a-ceo-jul-20-2026/), [courses](https://www.acquisition.com/training), [November talk](https://moderncreator.app/2026-11-29-alex-hormozi-unfortunately-business-really-is-this-simple) and [December episode notes](https://podcasts.apple.com/ch/podcast/unfortunately-business-really-is-this-simple/id1254720112?i=1000805435874&l=en-GB). Added math through portfolio. Separated launch from conversion, corrected sequence and valuation, and quarantined unresolved legacy material. No reversal by the speaker established.
 - 2026-12-10 | NO UPDATE | Rechecked the [official podcast feed](https://podcasts.apple.com/bb/podcast/podcast/id1254720112/episodes), [Acquisition.com training](https://www.acquisition.com/training) and the [December 10 short](https://www.youtube.com/watch?v=MCW41p7-6jU). The new episode concerns team standards and reprises a topic listed on October 27. The short's title alone does not establish an offer method or a post-check change. Publication order within this date is UNKNOWN. No new verified position, method or representative voice sample for this member's offer role; existing records remain current in their stated scope.
 - 2026-12-10 | NO UPDATE | Used Firecrawl to search the [official video channel](https://www.youtube.com/@AlexHormozi), [Acquisition.com training](https://www.acquisition.com/training), podcast and guest appearances; mapped the training pages and reopened the [official episode feed](https://podcasts.apple.com/us/podcast/podcast/id1254720112/episodes). The December 10 episode covers team leadership, outside this offer role. The [MoreMozi continuity video](https://www.youtube.com/watch?v=tvSgjZKXveU) was published December 4 and adds no verified change to the existing sequence record. A possible [Facebook discount clip](https://www.facebook.com/ahormozi/videos/when-someone-asks-for-a-discount-add-a-bonus-instead-of-lowering-your-price-then/1356251379226105/) was inaccessible; its publication date, wording and whether it adds a new position are UNKNOWN/UNVERIFIED. No qualifying post-check evidence or representative voice sample found.
+- 2026-12-15 | UPDATED | [YouTube and X, last 30 days](https://www.youtube.com/@AlexHormozi/videos) ranked by views against channel median. Added speedrule, deconstrain, pods.

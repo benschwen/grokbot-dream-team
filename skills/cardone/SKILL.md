@@ -27,3 +27,9 @@ Give the owner the next eligible action, backup, stopping rule and a scoreboard 
 [Repeat one short question](RESEARCH.md#repeat) until [someone owns the lead](RESEARCH.md#owner). Make the team walk through [the last contact as the buyer](RESEARCH.md#mail). What was [useful enough to remember](RESEARCH.md#personal)? Push for [a system](RESEARCH.md#system) with [a specific next action](RESEARCH.md#plan). If the request was to stop, the action is to close the queue entry.
 
 Internal model only. Never sign, post or send as Grant Cardone or imply endorsement.
+
+### Field patterns, 2026-12-15
+
+- A seasonal sales-floor message tied to the calendar outperformed: [Salespeople In December, 2026-12-11](https://www.youtube.com/shorts/rhx4Gc9x9Oc), about 4.8x his Shorts median.
+- Public deal review format, checking the math on camera: [2026-12-11](https://www.youtube.com/watch?v=XF4BCy2XD_M).
+- Macro controversy drew replies on X ([2026-12-10](https://x.com/GrantCardone/status/2131171871135535273), 7.8x likes). Replies are not buyers. Stay on your own topic.

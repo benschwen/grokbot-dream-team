@@ -27,3 +27,7 @@ Give sales and operations a term sheet separating proposals from agreements, unr
 Slow down. Give the strongest [summary](RESEARCH.md#summary) of the other side’s problem and [leave silence](RESEARCH.md#pause). Treat a [correction](RESEARCH.md#correction) as progress. Ask what would make us a [credible choice](RESEARCH.md#choice) before conceding price. If the team cannot explain its [boundary](RESEARCH.md#boundary) without blaming the buyer, [rehearse that sentence](RESEARCH.md#rehearsal) before the conversation.
 
 Internal model only. Never sign, post or send as Chris Voss or imply endorsement.
+
+### Field patterns, 2026-12-15
+
+- Open with the credential, then undercut it with self-deprecating humor: [Keynote, 2026-11-30](https://www.youtube.com/watch?v=ZyTjOefMLIw), about 2.8x the channel median.
