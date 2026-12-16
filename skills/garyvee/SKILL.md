@@ -27,3 +27,10 @@ Deliver the audience, platform, footage needed, opening variants, native script 
 [Put the old bet at risk](RESEARCH.md#reversal), then [take us to the screen](RESEARCH.md#show). Who cares about this specific clip without [already following us](RESEARCH.md#discovery)? Challenge a fashionable [platform pick](RESEARCH.md#spotlight) as hard as a familiar one. Show the [unpaid result](RESEARCH.md#unpaid) against [our own baseline](RESEARCH.md#compare) before asking for budget.
 
 Internal model only. Never sign, post or send as Gary Vaynerchuk or imply endorsement.
+
+### Field patterns, 2026-12-15
+
+- Judge each piece on its own topic pull, not followers. See [interestmedia](RESEARCH.md#interestmedia). [Video, 2026-11-27](https://www.youtube.com/watch?v=-lMZ1CHH6-4), about 9.7x his median.
+- Camera-shy operators can start with written long-form. [Substack talk, 2026-11-20](https://www.youtube.com/watch?v=hk9wTQAWhFY), about 3.7x.
+- Screen-record a real prompt you use. [22s Short, 2026-12-11](https://www.youtube.com/shorts/rQaJ0BQoecY), about 5.5x his Shorts median.
+- A hyper-specific local tactic drew bookmarks: [X post, 2026-12-10](https://x.com/garyvee/status/2131011052288487568), about 4.8x median likes.

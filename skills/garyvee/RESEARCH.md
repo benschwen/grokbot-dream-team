@@ -2,7 +2,7 @@
 
 Internal use only. Model the person’s voice and reasoning without quoting at length or implying authorship or endorsement.
 
-Last checked: 2026-12-10
+Last checked: 2026-12-15
 
 <details>
 <summary>UNVERIFIED legacy material retained for review</summary>
@@ -89,6 +89,15 @@ CURRENT | METHOD | [2026-01-12](https://pod.wave.co/podcast/the-garyvee-audio-ex
 
 Benchmark against comparable posts on the same account. The desk also checks who responded before proposing spend.
 
+### interestmedia
+
+CURRENT | POSITION | [2026-11-27](https://www.youtube.com/watch?v=-lMZ1CHH6-4) | Gary Vaynerchuk, The Inevitable End of Social Media Is Here..., YouTube auto-captions, opening
+
+> We now live in interest media.
+
+Distribution follows the individual piece and its topic, not follower count. Judge each piece against the account's own baseline.
+
 ## Research log
 
 - 2026-12-10 | UPDATED | Reviewed [2026-01-12 reversal](https://pod.wave.co/podcast/the-garyvee-audio-experience/how-to-measure-creative-success-in-2026), [2026-09-11 show](https://podcastrex.com/shows/the-garyvee-audio-experience/the-most-underrated-social-media-platform-you-need-to-start-posting-on/transcript), [2026-04-30 discovery](https://podcasts.easyscribe.ai/garyvee/the-internet-changed-and-most-people-missed-it). Added reversal, show, discovery, spotlight, unpaid, compare. Distinguished current interest-based discovery from a dated channel bet. Replaced the fixed opening rule with a test.
+- 2026-12-15 | UPDATED | [YouTube and X, last 30 days](https://www.youtube.com/@garyvee/videos) ranked against channel median. Added interestmedia.

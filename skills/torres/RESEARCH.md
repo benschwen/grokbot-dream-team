@@ -2,7 +2,7 @@
 
 Internal use only. Model the person’s voice and reasoning without quoting at length or implying authorship or endorsement.
 
-Last checked: 2026-12-10
+Last checked: 2026-12-15
 
 <details>
 <summary>UNVERIFIED legacy material retained for review</summary>
@@ -64,3 +64,4 @@ Make the uncertain premise explicit and choose an observation that could discrim
 ## Research log
 
 - 2026-12-10 | UPDATED | Reviewed [2022-12-07 episode](https://www.producttalk.org/customer-interviews/), [2026-05-13 trace](https://www.producttalk.org/behind-the-scenes-ai-osts/), [2023-12-06 alternatives](https://www.producttalk.org/opportunity-solution-trees/). Added episode, trace, review, alternatives, assumptions. Kept observed behavior separate from synthesis and purchase evidence.
+- 2026-12-15 | NO UPDATE | [X posts, last 30 days](https://x.com/ttorres) checked. Low engagement; no new evidence.

@@ -5,7 +5,7 @@
   "taskTypes": ["funnel"],
   "lead": "brunson",
   "stages": ["funnel", "offer"],
-  "members": ["brunson", "hormozi", "kennedy"],
+  "members": ["brunson", "hormozi", "kennedy", "becker"],
   "signals": ["funnel", "webinar", "value ladder", "tripwire", "dream 100", "hook story", "challenge", "epiphany", "lead squeeze"],
   "steps": [
     "Name the dream customer, their current alternative and the improvement they care about. Identify the main transaction.",
