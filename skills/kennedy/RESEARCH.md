@@ -2,7 +2,7 @@
 
 Internal use only. Model the person’s voice and reasoning without quoting at length or implying authorship or endorsement.
 
-Last checked: 2026-12-10
+Last checked: 2026-12-18
 
 The latest independently dated 2026 stance is UNKNOWN. The [2026-12-04 episode description](https://podimo.com/en/shows/dan-kennedys-magnetic-marketing-podcast-2/episode/30a7690d-81d4-5a38-a6d3-150a8f362c9b) is an UNVERIFIED lead. Use the documented positions below within their original scope.
 
@@ -107,3 +107,4 @@ Read the offer and the action together. Can the intended buyer tell exactly how 
 ## Research log
 
 - 2026-12-10 | UPDATED | Reviewed [2011-05-02 retort](https://ilovemarketing.com/episode-16the-one-with-dan-kennedy/), [2022-02-21 checkbook](https://magneticmarketing.com/blog/06-dan-kennedy-selling-from-the-stage), [2022-03-14 match](https://magneticmarketing.com/blog/how-to-create-a-compelling-message-that-practically-forces-prospects-to-stop-what-they-re-doing-and-take-notice/). Added retort, checkbook, medium, match, exclude, track, instructions. Used dated archival releases. The [December 4 episode listing](https://podimo.com/en/shows/dan-kennedys-magnetic-marketing-podcast-2/episode/30a7690d-81d4-5a38-a6d3-150a8f362c9b) alone could not verify a new personal position. Removed the fixed touch count and made deadlines conditional.
+- 2026-12-18 | NO UPDATE | Searched [Magnetic Marketing's published material](https://magneticmarketing.com/blog/) and opened a [December 13 third-party repost](https://www.instagram.com/reel/Dg35LhsOBKC/). The repost gives no original recording date or verifiable speaker context. Its profitability point does not establish a new Kennedy direct-response position; original date and wording remain UNVERIFIED.
