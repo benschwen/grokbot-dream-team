@@ -34,7 +34,8 @@ createServer(async (req,res)=>{
       const task=JSON.parse(body).task.trim()
       if(!task || task.length>1500)return fail()
       const {decision,brief,prompt}=desk(task,emptyOverlay())
-      return json({decision,summary:brief.summary,actions:brief.today,prompt})
+      const lead=brief.sections.find(section=>section.id===decision.primary)
+      return json({decision,summary:brief.summary,actions:brief.today,worksheet:lead?.artifact,prompt})
     }
     send(404,'text/plain','Not found')
   } catch {fail()}

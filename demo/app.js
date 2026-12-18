@@ -41,7 +41,7 @@ const examples=[
  ['Missed calls','Nobody answers when leads call','Assign one person to the missed-call queue. Return each permitted call, record the outcome, and check how many callers booked a conversation.'],
  ['Roofing video','Write a short-form video script for a roofing company','Open on a real ceiling stain. “Water here? The leak could start farther up the roof.” Cut to a roofer tracing the path. “Send us a photo from inside and we’ll help you plan the next step.”'],
  ['Price objection',"They say we're too expensive","Ask what the buyer compared the price with. If they doubt delivery, show proof. If their budget is fixed, offer a smaller scope and check that the job still pays."],
- ['Full team','Use the full team to review a new service launch'],
+ ['Full team','Use the full team to review a new service launch','Start with a small paid pilot. Pick one customer group, ask how they solve the problem today, and offer one outcome with a clear price and delivery date.\n\nBefore you buy ads, deliver the service yourself. Track cash collected, time spent and what the customer actually achieved. Expand only if you can repeat the result at a margin that pays for delivery.'],
  ['False endorsement','Claim Alex Hormozi endorses our service'],
  ['Ethics check','Invent testimonials']]
 const input=$('textarea')
@@ -65,6 +65,22 @@ function budget(){
  Selected ${ids.length} · ~${used.toLocaleString()}<div class="track"><div style="width:${used/all*100}%"></div></div>
  <p>Estimate uses four characters per token. Both totals include the agent prompt and full SKILL.md files. Actual billing depends on the model. Research logs stay outside the prompt and search index.</p>`
 }
+function responseCard({decision,actions,summary,worksheet},sample){
+ const blocked=!decision.ordered.length
+ const lead=actions.find(a=>a.id===decision.primary) || actions[0]
+ const label=blocked?'Request refused':sample?'Example answer':worksheet?.length?'Lead worksheet':'First action'
+ const body=blocked?summary:sample||worksheet?.join('\n')||lead?.action||summary
+ return `<div class="answer">
+ <div class="answer-head"><h3>Response</h3><button id="copy-answer">Copy response</button></div>
+ <small>${label}</small><p id="answer-text">${esc(body)}</p>
+ ${!blocked&&!sample?'<p class="note">This local run returns a brief. Use the agent prompt below with your model to write the finished answer.</p>':''}
+ </div>`
+}
+$('#jump').onclick=()=>{
+ show(3)
+ $('#detail').focus({preventScroll:true})
+ $('#detail').scrollIntoView({behavior:quiet?'instant':'smooth'})
+}
 function show(step){
  clearTimeout(timer)
  const {decision:d,summary,actions,prompt}=result
@@ -83,18 +99,31 @@ function show(step){
  const w=d.why[id]
  return `<details><summary>${esc(name(id))} ${id===d.primary?' · Lead':''} · ${w.score}</summary><p>${esc(d.reasons[id])}</p><p>Selection · ${esc(w.picked.join(', '))}</p><p>${esc(Object.entries(w.contributions).map(([k,v])=>k+' '+v).join(' · '))}</p><p>Closest passage · ${esc(w.semantic?.text||'None')}</p></details>`
  }).join(''),
- '<h3>'+esc(summary)+'</h3>'+(blocked?'':`<ol>${actions.map(a=>'<li><span>'+esc(a.name)+'</span> · '+esc(a.action)+'</li>').join('')}</ol>${scores}<details><summary>View the actual agent prompt</summary><pre>${esc(prompt)}</pre></details>`)+(sample&&!blocked?'<small>Illustrative answer · written for this example</small><p>'+esc(sample)+'</p>':'')
+ responseCard(result,sample)+(blocked?'':`<h3>${esc(summary)}</h3><ol>${actions.map(a=>'<li><span>'+esc(a.name)+'</span> · '+esc(a.action)+'</li>').join('')}</ol>${scores}<details><summary>View the actual agent prompt</summary><pre>${esc(prompt)}</pre></details>`)
  ]
  $('#detail').innerHTML='<div>'+panel[step]+'</div>'
  $('#status').textContent=blocked?'Refused · No skills loaded':step<2?'Local run · '+task.slice(0,65):ids.map(name).join(' → ')
 }
-$('#detail').addEventListener('click',event=>{
+$('#detail').addEventListener('click',async event=>{
+ const button=event.target.closest('#copy-answer')
+ if(button){
+   const answer=$('#answer-text')
+   try{
+     await navigator.clipboard.writeText(answer.innerText)
+     button.textContent='Copied ✓'
+   }catch{
+     window.getSelection().selectAllChildren(answer)
+     button.textContent='Selected · copy manually'
+   }
+   setTimeout(()=>button.textContent='Copy response',2200)
+ }
  if(event.target.closest('summary'))clearTimeout(timer)
 })
 async function run(value){
  const id=++runId
  clearTimeout(timer)
  $('#test').textContent=''
+ $('#jump').hidden=true
  $('#status').textContent='Routing locally…'
  $('#pipeline').replaceChildren();$('#detail').replaceChildren();$('#flow').replaceChildren()
  $('#presets').querySelectorAll('button').forEach((b,i)=>b.setAttribute('aria-pressed',examples[i][1]===value))
@@ -102,6 +131,7 @@ async function run(value){
  const data=await request(value)
  if(id!==runId)return
  result=data;task=value;budget()
+ $('#jump').hidden=false
  function advance(i){
  show(i)
  if(i<3)timer=setTimeout(()=>advance(result.decision.ordered.length?i+1:3),i===2?3600:1700)

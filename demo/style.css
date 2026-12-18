@@ -27,3 +27,14 @@ article{min-height:200px}article p{max-width:80ch}article>div{animation:enter .3
 .row>div{background:#222d39}.row>div>div{height:10px;animation:trace .55s backwards;transform-origin:left}
 .scores+h3,article small{margin-top:22px}button:disabled{opacity:.5;cursor:default}
 #status{overflow-wrap:anywhere;line-height:1.6}article{overflow-wrap:anywhere}
+
+.run-status,.answer-head{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.run-status button,.answer-head button{flex:none;font-size:14px;padding:8px 12px;color:var(--c)}
+.run-status{margin:8px 0}
+#detail{scroll-margin-top:20px}
+.answer{border-bottom:1px solid var(--line);padding-bottom:20px;margin-bottom:24px}
+.answer:only-child{border:0;padding:0;margin:0}
+.answer small{display:block;color:var(--m);margin:16px 0 8px}
+#answer-text{font-size:clamp(18px,2vw,22px);line-height:1.55;color:inherit;white-space:pre-line;margin:0;max-width:68ch}
+.answer .note{font-size:15px;margin-bottom:0}
+@media(max-width:600px){.run-status{flex-direction:column-reverse;align-items:start;gap:0}.answer-head{flex-wrap:wrap}}
