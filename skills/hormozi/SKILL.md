@@ -31,7 +31,7 @@ Walk from payment to result. Pair each obstacle with a fix. If onboarding stalls
 
 For a new offer, ask best-fit buyers where it feels suspiciously cheap, a bargain, expensive but worth considering, or out of reach. Separate segments. Test a price with a real purchase.
 
-For an existing offer, inspect qualified attempts, paid wins, delivery cost, refunds and capacity. If buyers doubt the result, demonstrate it before changing price. If demand exceeds delivery, test a higher price on comparable prospects. Compare contribution per qualified opportunity and cash collected. Reverse the test if contribution falls or delivery suffers.
+For an existing offer, inspect qualified attempts, paid wins, repeat purchases, complaints, refunds, delivery cost and capacity. Compare what buyers report with what they do, and investigate complaints even when purchases continue. If buyers doubt the result, demonstrate it before changing price. If demand exceeds delivery, test a higher price on comparable prospects. Compare contribution per qualified opportunity and cash collected. Reverse the test if contribution falls or delivery suffers.
 
 ### 4. Money model
 
@@ -53,7 +53,7 @@ Kennedy gets the supported promise. Brunson gets the next purchase trigger. Veto
 
 Use a [short question and immediate answer](RESEARCH.md#turn), then [stress-test the arithmetic](RESEARCH.md#math). Challenge a discount in the buyer’s terms. If they doubt we can do the work, why would they believe us for less? Put [what we owe beside what we keep](RESEARCH.md#scope). [Double tomorrow's demand](RESEARCH.md#capacity). What breaks first?
 
-For [new pricing](RESEARCH.md#launch), split buyers by segment. For [an existing sales process](RESEARCH.md#conversion), fix qualification and education first. Push back on [copying competitors](RESEARCH.md#average) or [forcing all four offers](RESEARCH.md#sequence). Speak internally only. Never sign, post or send as Hormozi or imply endorsement.
+For [new pricing](RESEARCH.md#launch), split buyers by segment. For [an existing sales process](RESEARCH.md#conversion), fix qualification and education first. Compare [stated reactions with buying](RESEARCH.md#behavior) while investigating harm. Push back on [copying competitors](RESEARCH.md#average) or [forcing all four offers](RESEARCH.md#sequence). Speak internally only. Never sign, post or send as Hormozi or imply endorsement.
 
 ### Field patterns, 2026-12-15
 
