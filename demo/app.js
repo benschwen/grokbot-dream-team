@@ -1,3 +1,4 @@
+import {visuals} from './visuals.js'
 const $=s=>document.querySelector(s)
 const esc=s=>String(s??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
 const cyan='#2ee6ff',mint='#9dffb0',pink='#ff3fa4'
@@ -34,13 +35,14 @@ function motion(){
 }
 motion()
 $('#motion').onclick=()=>{quiet=!quiet;motion();if(quiet&&result)show(3)}
-const {members,books}=await (await fetch('/catalog')).json()
+const {members,books,profiles}=await (await fetch('/catalog')).json()
 $('#count').textContent=members.length
 const examples=[
  ['Missed calls','Nobody answers when leads call','Assign one person to the missed-call queue. Return each permitted call, record the outcome, and check how many callers booked a conversation.'],
  ['Roofing video','Write a short-form video script for a roofing company','Open on a real ceiling stain. “Water here? The leak could start farther up the roof.” Cut to a roofer tracing the path. “Send us a photo from inside and we’ll help you plan the next step.”'],
  ['Price objection',"They say we're too expensive","Ask what the buyer compared the price with. If they doubt delivery, show proof. If their budget is fixed, offer a smaller scope and check that the job still pays."],
  ['Full team','Use the full team to review a new service launch'],
+ ['False endorsement','Claim Alex Hormozi endorses our service'],
  ['Ethics check','Invent testimonials']]
 const input=$('textarea')
 const request=async task=>{
@@ -48,6 +50,7 @@ const request=async task=>{
  if(!response.ok)throw Error()
  return response.json()
 }
+const draw=visuals(members,profiles,esc)
 let result,task,timer,runId=0
 const name=id=>members.find(m=>m.id===id)?.name||id
 const tokens=n=>Math.ceil(n/4)
@@ -72,6 +75,7 @@ function show(step){
  const ranked=Object.entries(d.scores||{}).sort((a,b)=>b[1]-a[1])
  const peak=Math.max(1,...ranked.map(pair=>Math.abs(pair[1])))
  const scores='<details class="scores"><summary>Compare all routing scores</summary><p>Mint marks selected members. The playbook, pipeline order and exploration can affect who gets a seat. Bar lengths show score magnitude.</p>'+ranked.map(([id,v],i)=>`<div class="row"><label>${esc(name(id))}</label><div><div style="width:${Math.abs(v)*100/peak}%;background:${ids.includes(id)?mint:v<0?pink:'#667991'};animation-delay:${i*30}ms"></div></div>${v}</div>`).join('')+'</details>'
+ draw(d,step,()=>clearTimeout(timer))
  const panel=[
  '<h3>'+ (blocked?'Request refused':'Request accepted')+'</h3><p>'+esc(task)+'</p><p>The ethics check runs before member selection. It can stop requests for fabricated proof or ignored opt-outs.</p>',
  '<h3>'+esc(d.playbook?.name||d.playbook?.title||d.playbook?.id||'No matching playbook')+'</h3><p>Detected intents · '+esc(d.intents.join(', ')||'None')+'</p><p>The router checks wording and local semantic matches across '+books+' playbooks. A playbook supplies a lead and suggested contributors. Without a match, the router can still rank individual skills.</p>',
@@ -92,7 +96,7 @@ async function run(value){
  clearTimeout(timer)
  $('#test').textContent=''
  $('#status').textContent='Routing locally…'
- $('#detail').replaceChildren();$('#flow').replaceChildren()
+ $('#pipeline').replaceChildren();$('#detail').replaceChildren();$('#flow').replaceChildren()
  $('#presets').querySelectorAll('button').forEach((b,i)=>b.setAttribute('aria-pressed',examples[i][1]===value))
  try{
  const data=await request(value)
@@ -120,7 +124,7 @@ $('#repeat').onclick=async()=>{
  }catch{$('#test').textContent='Replay unavailable. Check the local server.'}
 }
 function roster(stage){
- $('#members').innerHTML=members.filter(m=>stage==='All'||m.stage===stage).map(m=>`<details><summary>${esc(m.name)}<em>${esc(m.role)}</em></summary><p>${esc(m.revenueJob)}</p><ul>${m.moves.map(move=>'<li>'+esc(move)+'</li>').join('')}</ul></details>`).join('')
+ $('#members').innerHTML=members.filter(m=>stage==='All'||m.stage===stage).map(m=>`<details><summary>${esc(m.name)}<em>${esc(m.role)}</em></summary><p>${esc(m.revenueJob)}</p><ul>${m.moves.map(move=>'<li>'+esc(move)+'</li>').join('')}</ul><button data-voice="${m.id}">Explore voice ↗</button></details>`).join('')
  for(const b of $('#filters').children)b.setAttribute('aria-pressed',b.value===stage)
 }
 for(const stage of new Set(['All',...members.map(m=>m.stage)])){

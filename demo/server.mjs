@@ -1,3 +1,4 @@
+import { notes, experiment } from './sandbox.mjs'
 import { createServer } from 'node:http'
 import { readFileSync } from 'node:fs'
 import { catalog, desk, emptyOverlay } from '../index.mjs'
@@ -6,7 +7,8 @@ const read = name => readFileSync(new URL(name, import.meta.url))
 const members = catalog.skills.map(({id,name,role,stage,revenueJob,moves,file}) => ({
   id,name,role,stage,revenueJob,moves,chars:read('../'+file).toString().length
 }))
-const assets = {'/':'index.html','/style.css':'style.css','/app.js':'app.js','/space.woff2':'space.woff2','/mono.woff2':'mono.woff2','/mark.svg':'mark.svg'}
+const profiles=catalog.skills.map(notes)
+const assets = {'/visuals.js':'visuals.js','/visuals.css':'visuals.css','/':'index.html','/style.css':'style.css','/app.js':'app.js','/space.woff2':'space.woff2','/mono.woff2':'mono.woff2','/mark.svg':'mark.svg'}
 const mime = {html:'text/html',css:'text/css',js:'text/javascript',woff2:'font/woff2',svg:'image/svg+xml'}
 const port = Number(process.env.PORT || 4173)
 createServer(async (req,res)=>{
@@ -22,7 +24,9 @@ createServer(async (req,res)=>{
       const file=assets[req.url]
       return send(200,mime[file.split('.').pop()],read(file))
     }
-    if(req.method==='GET' && req.url==='/catalog') return json({members,books:catalog.playbooks.length})
+    if(req.method==='GET' && req.url==='/catalog') return json({members,profiles,books:catalog.playbooks.length})
+    if(req.method==='POST' && ['/win','/loss'].includes(req.url) && req.headers['content-type']==='application/json')
+      return json(experiment(req.url==='/win'))
     if(req.method==='POST' && req.url==='/route' && req.headers['content-type']==='application/json'){
       let body=''
       req.setEncoding('utf8')

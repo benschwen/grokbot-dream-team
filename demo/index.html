@@ -2,10 +2,10 @@
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Dream Team · Schwen Scalability</title>
-<link rel="icon" href="/mark.svg"><link rel="stylesheet" href="/style.css"><script type="module" src="/app.js"></script>
+<link rel="icon" href="/mark.svg"><link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/visuals.css"><script type="module" src="/app.js"></script>
 </head><body>
 <header><div class="wrap"><a class="brand" href="#"><img src="/mark.svg" width="38" height="38" alt="">Schwen Scalability</a>
-<nav><a href="#lab">Router</a><a href="#inside">Under the hood</a><a href="#team">The team</a></nav>
+<nav><a href="#lab">Router</a><a href="#memory">Learning</a><a href="#voice">Voice</a><a href="#inside">Tokens</a><a href="#team">The team</a></nav>
 <a class="repo" href="https://github.com/benschwen/grokbot-dream-team" target="_blank" rel="noopener">GitHub ↗</a></div></header>
 <main class="wrap">
 <section class="intro">
@@ -21,10 +21,26 @@
 <div id="presets"></div>
 <form><textarea rows="2" required maxlength="1500" aria-label="Your prompt"></textarea><button class="cta">Run route <span>→</span></button></form>
 <div id="status" role="status"></div>
-<div id="flow"></div><article id="detail"></article>
+<div id="pipeline"></div><div id="flow"></div><article id="detail"></article>
+</section>
+<section id="memory">
+<div class="eyebrow">02 / Learning lab</div>
+<h2>Follow the feedback<span>.</span></h2>
+<p>What happens after a missed call? Give the same team a hypothetical win or loss. Watch the desk save it, read it back and score the same request again.</p>
+<div class="viz"><div class="bar"><small>SQLite · isolated example</small><div id="choices"><button data-run="win">✓ Win</button> <button data-run="loss">× Loss</button> <button data-run="reset">Reset</button></div></div>
+<div id="dbmap"></div><div id="outcome" aria-live="polite"></div></div>
+<div class="explore"><div><h3>Inside desk.db</h3><p>The desk normally stores private feedback in <code>~/.dream-team/data/desk.db</code>. This demo uses a temporary copy of the schema with synthetic data. Select a group to see what goes in and what comes back.</p><div id="tables"></div></div><div id="schema"></div></div>
+</section>
+<section id="voice">
+<div class="eyebrow">03 / Research studio</div>
+<h2>From source to voice<span>.</span></h2>
+<p>Choose a member to trace a short public quote into the instructions used for internal debate. Each member’s <code>RESEARCH.md</code> holds the evidence. <code>SKILL.md</code> carries short cues into the brief. Outbound work stays in the actual sender’s name.</p>
+<div class="viz"><div class="bar"><select id="person" aria-label="Member research"></select><div id="samples"></div></div>
+<div id="researchmap"></div><div id="evidence"></div></div>
+<div id="calendar"></div>
 </section>
 <section id="inside">
-<div class="eyebrow">02 / Under the hood</div><h2>What the model sees<span>.</span></h2>
+<div class="eyebrow">04 / Under the hood</div><h2>What the model sees<span>.</span></h2>
 <div class="split"><div id="cost"></div><div>
 <h3>What’s decided locally?</h3>
 <p>Code checks the request, matches a playbook, scores members and orders the work. Local text similarity can catch related phrasing. No language model runs during routing.</p>
@@ -33,7 +49,7 @@
 <button id="repeat">Test repeatability ↻</button><p id="test" role="status"></p>
 </div></div>
 </section>
-<section id="team"><div class="eyebrow">03 / Member directory</div><h2>Meet the team<span>.</span></h2>
+<section id="team"><div class="eyebrow">05 / Member directory</div><h2>Meet the team<span>.</span></h2>
 <p>Each profile models a public figure’s decision style for internal use. The people shown aren’t participants or endorsers.</p>
 <div id="filters"></div><div id="members"></div></section>
 <footer>Schwen Scalability · Dream Team <a href="#">Back to top ↑</a></footer>
