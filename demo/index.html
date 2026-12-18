@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dream Team · Schwen Scalability</title>
+<link rel="icon" href="/mark.svg"><link rel="stylesheet" href="/style.css"><script type="module" src="/app.js"></script>
+</head><body>
+<header><div class="wrap"><a class="brand" href="#"><img src="/mark.svg" width="38" height="38" alt="">Schwen Scalability</a>
+<nav><a href="#lab">Router</a><a href="#inside">Under the hood</a><a href="#team">The team</a></nav>
+<a class="repo" href="https://github.com/benschwen/grokbot-dream-team" target="_blank" rel="noopener">GitHub ↗</a></div></header>
+<main class="wrap">
+<section class="intro">
+<div><div class="eyebrow"><i></i> Local routing engine</div>
+<h1>Dream Team<span>.</span></h1>
+<p>One prompt. <b id="count">17</b> specialists. Watch the router pick a team, put their work in order, and build a brief for your AI.</p>
+<div class="links"><a class="cta" href="#lab">Try the router ↓</a><a href="#team">Meet the team ↗</a></div></div>
+<div id="art"><svg viewBox="0 0 600 396" role="img" aria-label="Animated circuit linking specialist modules to the central Dream Team router"></svg><button id="motion" aria-label="Pause motion">Ⅱ</button></div>
+</section>
+<section id="lab">
+<div class="eyebrow">01 / Interactive demo</div>
+<h2>Route a prompt<span>.</span></h2>
+<div id="presets"></div>
+<form><textarea rows="2" required maxlength="1500" aria-label="Your prompt"></textarea><button class="cta">Run route <span>→</span></button></form>
+<div id="status" role="status"></div>
+<div id="flow"></div><article id="detail"></article>
+</section>
+<section id="inside">
+<div class="eyebrow">02 / Under the hood</div><h2>What the model sees<span>.</span></h2>
+<div class="split"><div id="cost"></div><div>
+<h3>What’s decided locally?</h3>
+<p>Code checks the request, matches a playbook, scores members and orders the work. Local text similarity can catch related phrasing. No language model runs during routing.</p>
+<p>The same input, catalog and learning state give repeatable selections. Even exploration uses a hash. In normal use, measured outcomes can change later routes. This sandbox starts fresh every time.</p>
+<p>The model still interprets the brief and writes the answer. Its wording and accuracy can vary. A smaller context can reduce input costs, but it doesn’t guarantee better reasoning.</p>
+<button id="repeat">Test repeatability ↻</button><p id="test" role="status"></p>
+</div></div>
+</section>
+<section id="team"><div class="eyebrow">03 / Member directory</div><h2>Meet the team<span>.</span></h2>
+<p>Each profile models a public figure’s decision style for internal use. The people shown aren’t participants or endorsers.</p>
+<div id="filters"></div><div id="members"></div></section>
+<footer>Schwen Scalability · Dream Team <a href="#">Back to top ↑</a></footer>
+</main></body></html>
