@@ -234,6 +234,11 @@ function stepsFor(decision, sections) {
   return steps;
 }
 
+export const deliveryRules = [
+  "Follow the requested format, length and channel. Return only the requested deliverable. Use playbook defaults only when the task leaves the output open.",
+  "Never assume prices, availability or completed actions. When arranging a time, ask for preferences without promising a slot unless availability is confirmed.",
+];
+
 export function buildPrompt(catalog, decision, task, sections, lessons) {
   const lines = [];
   const count = catalog.skills?.length || sections.length;
@@ -254,7 +259,8 @@ export function buildPrompt(catalog, decision, task, sections, lessons) {
   lines.push("- For regulated products, verify claims, product status and channel eligibility with current authoritative sources.");
   lines.push("- Separate cash collected from signed work, pipeline and engagement. An intermediate metric is not revenue.");
   lines.push("- Earlier pipeline steps own the promise. Later steps only deliver it.");
-  lines.push("- Label unknowns UNKNOWN. End with the action that happens today and the number you will watch.");
+  lines.push("- Label unknowns UNKNOWN. For open-ended plans, end with today’s action and a metric to watch.");
+  for (const rule of deliveryRules) lines.push(`- ${rule}`);
   if (decision.warnings?.length) {
     lines.push("Warnings:");
     for (const warning of decision.warnings) lines.push(`- ${warning}`);
@@ -262,14 +268,14 @@ export function buildPrompt(catalog, decision, task, sections, lessons) {
   const steps = stepsFor(decision, sections);
   if (steps.length) {
     lines.push("");
-    lines.push("Do:");
+    lines.push("Internal working steps (use where relevant):");
     steps.forEach((step, index) => lines.push(`${index + 1}. ${step}`));
   }
   const produces = decision.playbook?.produces?.length
     ? decision.playbook.produces
     : ["The assets the task asked for", "The number you will watch"];
   lines.push("");
-  lines.push("Produce:");
+  lines.push("Default outputs for open-ended requests:");
   for (const item of produces) lines.push(`- ${item}`);
   if (decision.principles?.length) {
     lines.push("");
@@ -291,7 +297,7 @@ export function buildPrompt(catalog, decision, task, sections, lessons) {
   lines.push("");
   lines.push(`Open only: ${sections.map((section) => `skills/${section.id}/SKILL.md`).join(", ")}`);
   lines.push("For citation checks only, open the selected member’s linked research entry. Cite URL and date. Leave unsupported claims UNKNOWN.");
-  lines.push("Write the assets now.");
+  lines.push("Deliver the requested work now. Keep internal steps and extra worksheets out of the answer unless requested.");
   return lines.join("\n");
 }
 

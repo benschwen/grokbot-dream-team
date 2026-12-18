@@ -233,3 +233,15 @@ test("sales prompts and worksheets agree on when to stop", () => {
     }
   }
 });
+
+test("a single follow-up message takes priority over the full sales playbook", () => {
+  const task = "Write one short follow-up text for a homeowner who requested a roof inspection. Ask which morning works.";
+  const decision = desk(task);
+  const { prompt } = composeBrief(catalog, decision, task);
+  assert.ok(prompt.includes(task));
+  assert.ok(decision.playbook.produces.length);
+  assert.match(prompt, /Return only the requested deliverable/);
+  assert.match(prompt, /without promising a slot/);
+  assert.match(prompt, /Default outputs for open-ended requests/);
+  assert.doesNotMatch(prompt, /^Produce:|End with the action that happens today/m);
+});
