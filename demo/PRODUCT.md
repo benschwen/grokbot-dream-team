@@ -6,7 +6,15 @@ Responsive web app for local use. Run `node demo/server.mjs` from the repository
 
 ## Audience and purpose
 
-Assumption from the brief: operators and developers want to test their own requests and explain why specific profiles were chosen. Show the real cold-start decision, the agent prompt and an illustrative answer where available. Keep the demo independent of private learning and external inference.
+Assumption from the brief: operators and developers want to test their own requests and explain why specific profiles were chosen. Show the real cold-start decision, the agent prompt and a streaming local answer. The initial preview is illustrative. The demo runs independently of private learning.
+
+## Local inference
+
+Install Ollama. Start it in one terminal with `OLLAMA_NO_CLOUD=1 ollama serve` unless already running. In another terminal, run `ollama pull qwen3:1.7b` once and start the website with `node demo/server.mjs`. On subsequent starts the model stays installed.
+
+Submit a prompt or choose a preset. The browser requests a route, then requests an answer. The server independently verifies the route with an empty learning overlay before sending the request and selected specialist guidance to Ollama on 127.0.0.1:11434. The CLI brief remains available separately. No tools or private learning records are exposed to the model. The preview, refusals and repeatability checks do not generate answers.
+
+Use **View response** to jump ahead or **Stop generation** to cancel. A new run cancels the previous one. Review output before use. The router checks the incoming request, and generated text can contain mistakes.
 
 ## Design
 

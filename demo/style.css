@@ -38,3 +38,6 @@ article{min-height:200px}article p{max-width:80ch}article>div{animation:enter .3
 #answer-text{font-size:clamp(18px,2vw,22px);line-height:1.55;color:inherit;white-space:pre-line;margin:0;max-width:68ch}
 .answer .note{font-size:15px;margin-bottom:0}
 @media(max-width:600px){.run-status{flex-direction:column-reverse;align-items:start;gap:0}.answer-head{flex-wrap:wrap}}
+.model-strip{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:14px;color:var(--m)}
+.model-strip small{line-height:1.6}
+#stop{padding:7px 12px;font-size:14px;flex:none}

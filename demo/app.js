@@ -1,3 +1,4 @@
+import {records} from './stream.mjs'
 import {visuals} from './visuals.js'
 const $=s=>document.querySelector(s)
 const esc=s=>String(s??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
@@ -63,19 +64,52 @@ function budget(){
  <p>Compared with attaching every skill to this same brief.</p>
  All ${members.length} skills · ~${all.toLocaleString()}<div class="track"><div></div></div>
  Selected ${ids.length} · ~${used.toLocaleString()}<div class="track"><div style="width:${used/all*100}%"></div></div>
- <p>Estimate uses four characters per token. Both totals include the agent prompt and full SKILL.md files. Actual billing depends on the model. Research logs stay outside the prompt and search index.</p>`
+ <p>Estimate uses four characters per token. Both estimates include the CLI prompt and full SKILL.md files. Live answers use shorter specialist notes. See the response for measured token counts. Actual billing depends on the model. Research logs stay outside the prompt and search index.</p>`
 }
-function responseCard({decision,actions,summary,worksheet},sample){
+let generation
+function responseCard({decision,summary,live},sample){
  const blocked=!decision.ordered.length
- const lead=actions.find(a=>a.id===decision.primary) || actions[0]
- const label=blocked?'Request refused':sample?'Example answer':worksheet?.length?'Lead worksheet':'First action'
- const body=blocked?summary:sample||worksheet?.join('\n')||lead?.action||summary
  return `<div class="answer">
  <div class="answer-head"><h3>Response</h3><button id="copy-answer">Copy response</button></div>
- <small>${label}</small><p id="answer-text">${esc(body)}</p>
- ${!blocked&&!sample?'<p class="note">This local run returns a brief. Use the agent prompt below with your model to write the finished answer.</p>':''}
+ <small id="answer-label" role="status">${blocked?'Request refused':'Preview · Run the prompt for a live answer'}</small>
+ <p id="answer-text">${esc(blocked?summary:live?'':sample)}</p>
  </div>`
 }
+function paint(){
+ const live=result?.live
+ if(!live)return
+ $('#model-state').textContent=result.model+' · '+live.status
+ $('#stop').hidden=!live.pending
+ if(!$('#answer-text'))return
+ $('#answer-label').textContent=$('#model-state').textContent
+ $('#answer-text').textContent=live.text||(live.pending?'Preparing your answer…':live.status)
+ $('#copy-answer').disabled=!live.text
+}
+async function generate(data,value,signal){
+ const live=data.live
+ try{
+   const response=await fetch('/answer',{method:'POST',signal,headers:{'Content-Type':'application/json'},body:JSON.stringify({task:value})})
+   if(!response.ok)throw Error()
+   for await(const row of records(response.body)){
+     if(signal.aborted)return
+     if(row.error){live.status=row.error;return}
+     if(row.text){live.text+=row.text;live.status='Writing…'}
+     if(row.done){
+       live.status=row.limited?'Output limit reached · partial answer':'Complete'
+       if(row.input && row.output)live.status+=' · '+row.input+' tokens in · '+row.output+' out'
+       return
+     }
+     paint()
+   }
+   throw Error()
+ }catch{live.status='Connection interrupted. Run again to retry.'}
+ finally{
+   if(signal.aborted)live.status='Stopped'
+   live.pending=false
+   if(data===result)paint()
+ }
+}
+$('#stop').onclick=()=>generation?.abort()
 $('#jump').onclick=()=>{
  show(3)
  $('#detail').focus({preventScroll:true})
@@ -86,7 +120,7 @@ function show(step){
  const {decision:d,summary,actions,prompt}=result
  const ids=d.ordered, blocked=!ids.length
  const sample=examples.find(e=>e[1]===task)?.[2]
- $('#flow').innerHTML=['Check request','Match playbook','Select team','Return brief'].map((label,i)=>`<button ${blocked&&i>0&&i<3?'disabled':''} class="${i<=step?'lit':''}" aria-pressed="${step===i}"><small>0${i+1}</small>${label}</button>`).join('')
+ $('#flow').innerHTML=['Check request','Match playbook','Select team','Response'].map((label,i)=>`<button ${blocked&&i>0&&i<3?'disabled':''} class="${i<=step?'lit':''}" aria-pressed="${step===i}"><small>0${i+1}</small>${label}</button>`).join('')
  $('#flow').querySelectorAll('button').forEach((b,i)=>b.onclick=()=>show(i))
  const ranked=Object.entries(d.scores||{}).sort((a,b)=>b[1]-a[1])
  const peak=Math.max(1,...ranked.map(pair=>Math.abs(pair[1])))
@@ -99,9 +133,10 @@ function show(step){
  const w=d.why[id]
  return `<details><summary>${esc(name(id))} ${id===d.primary?' · Lead':''} · ${w.score}</summary><p>${esc(d.reasons[id])}</p><p>Selection · ${esc(w.picked.join(', '))}</p><p>${esc(Object.entries(w.contributions).map(([k,v])=>k+' '+v).join(' · '))}</p><p>Closest passage · ${esc(w.semantic?.text||'None')}</p></details>`
  }).join(''),
- responseCard(result,sample)+(blocked?'':`<h3>${esc(summary)}</h3><ol>${actions.map(a=>'<li><span>'+esc(a.name)+'</span> · '+esc(a.action)+'</li>').join('')}</ol>${scores}<details><summary>View the actual agent prompt</summary><pre>${esc(prompt)}</pre></details>`)
+ responseCard(result,sample)+(blocked?'':`<h3>${esc(summary)}</h3><ol>${actions.map(a=>'<li><span>'+esc(a.name)+'</span> · '+esc(a.action)+'</li>').join('')}</ol>${scores}${result.live?`<details><summary>View local model input</summary><pre>${esc(result.system)}\n\n${esc(task)}</pre></details>`:""}<details><summary>View the full CLI agent prompt</summary><pre>${esc(prompt)}</pre></details>`)
  ]
  $('#detail').innerHTML='<div>'+panel[step]+'</div>'
+ paint()
  $('#status').textContent=blocked?'Refused · No skills loaded':step<2?'Local run · '+task.slice(0,65):ids.map(name).join(' → ')
 }
 $('#detail').addEventListener('click',async event=>{
@@ -119,7 +154,11 @@ $('#detail').addEventListener('click',async event=>{
  }
  if(event.target.closest('summary'))clearTimeout(timer)
 })
-async function run(value){
+async function run(value,preview=false){
+ generation?.abort()
+ result=null
+ $('#model-state').textContent=preview?'Local preview':'Checking request…'
+ $('#stop').hidden=true
  const id=++runId
  clearTimeout(timer)
  $('#test').textContent=''
@@ -132,12 +171,18 @@ async function run(value){
  if(id!==runId)return
  result=data;task=value;budget()
  $('#jump').hidden=false
+ if(!data.decision.ordered.length)$('#model-state').textContent='Stopped before inference'
+ else if(!preview){
+   generation=new AbortController()
+   data.live={pending:true,text:'',status:'Reading the brief…'}
+   generate(data,value,generation.signal)
+ }
  function advance(i){
  show(i)
  if(i<3)timer=setTimeout(()=>advance(result.decision.ordered.length?i+1:3),i===2?3600:1700)
  }
  advance(quiet?3:0)
- }catch{$('#status').textContent='Could not run the prompt. Check the local server and retry.'}
+ }catch{if(id!==runId)return;$('#model-state').textContent='';$('#status').textContent='Could not run the prompt. Check the local server and retry.'}
 }
 for(const [label,value] of examples){
  const b=document.createElement('button');b.textContent=label
@@ -162,4 +207,4 @@ for(const stage of new Set(['All',...members.map(m=>m.stage)])){
 }
 roster('All')
 input.value=examples[0][1]
-await run(input.value)
+await run(input.value,true)
