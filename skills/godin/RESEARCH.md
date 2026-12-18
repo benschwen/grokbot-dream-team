@@ -2,7 +2,7 @@
 
 Internal use only. Model the person’s voice and reasoning without quoting at length or implying authorship or endorsement.
 
-Last checked: 2026-12-15
+Last checked: 2026-12-18
 
 <details>
 <summary>UNVERIFIED legacy material retained for review</summary>
@@ -91,7 +91,16 @@ CURRENT | POSITION | [2026-12-10](https://seths.blog/2026/12/sticky-and-contagio
 
 He frames lasting change as a collective practice. For the desk, test whether people have a reason to share or repeat the behavior before asking for reach.
 
+### density
+
+CURRENT | POSITION | [2026-12-18](https://seths.blog/2026/12/information-density-2/) | Seth Godin, Information density, authored blog post on AI-assisted communication
+
+> Information density takes effort
+
+He warns that cheap AI output can increase the recipient's work while offering little value. His stated alternative is to use AI for deeper understanding and to convey the result with empathy. For desk marketing, test whether the message saves a recipient effort and adds useful insight; do not equate a short message with a useful one.
+
 ## Research log
 
 - 2026-12-10 | UPDATED | Reviewed [2019-03-20 choose](https://seths.blog/2019/03/the-minimum-viable-audience-2/), [2026-10-31 close](https://seths.blog/2026/10/the-hallmark-dilemma/), [2008-01-31 permission](https://seths.blog/2008/01/permission-mark/), [2026-12-10 others](https://seths.blog/2026/12/sticky-and-contagious/). Added choose, close, viable, permission, challenge, others. Connected permission and audience economics to accountable use of AI.
 - 2026-12-15 | NO UPDATE | [YouTube channel](https://www.youtube.com/@sethgodin/videos) had no uploads in window. Blog engagement not measurable. UNKNOWN.
+- 2026-12-18 | UPDATED | Checked the [daily blog feed](https://seths.blog/feed/) and read [December 16's interface post](https://seths.blog/2026/12/whats-the-interface/), [December 17's typeface post](https://seths.blog/2026/12/ugly-fonts/) and [December 18's information-density essay](https://seths.blog/2026/12/information-density-2/). Added density for the desk's communication choice; the other posts did not change its audience or permission guidance.
