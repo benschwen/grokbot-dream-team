@@ -2,7 +2,7 @@
 
 Internal use only. Model the person’s voice and reasoning without quoting at length or implying authorship or endorsement.
 
-Last checked: 2026-12-15
+Last checked: 2026-12-18
 
 <details>
 <summary>UNVERIFIED legacy material retained for review</summary>
@@ -96,7 +96,24 @@ CURRENT | METHOD | [2022-12-23](https://podscripts.co/podcasts/the-russell-bruns
 
 Try meaningfully different page designs when the whole approach is uncertain. A win for a package cannot isolate which detail mattered.
 
+### event
+
+CURRENT | METHOD | [2026-12-18](https://www.youtube.com/watch?v=w24E1rHPinY) | Russell Brunson, Bootstrapped Secrets, book launch funnel walkthrough, official YouTube auto-captions
+
+> what if it's a, a book launch funnel where there's an event tied to it?
+
+He uses a free launch event as the entry, then offers a relevant early purchase and later products. The event is a conditional option for a product with a real launch and audience, not a required rung for every funnel. His sales figures in the video are self-reports, not desk forecasts.
+
+### recover
+
+CURRENT | METHOD | [2026-12-18](https://www.youtube.com/watch?v=w24E1rHPinY) | Brunson, same official video and auto-captions, front-end economics after the launch walkthrough
+
+> the goal is just to break even.
+
+In this example he aims for the initial box, bumps and upsell to cover goods, shipping and ad cost while a newsletter generates recurring revenue. Before adopting the structure, the desk must measure full acquisition cost, refunds, fulfillment, retention and cash timing. The reported recurring revenue and conversion rates remain unverified self-reports.
+
 ## Research log
 
 - 2026-12-10 | UPDATED | Reviewed [2026-07-06 tools](https://podscripts.co/podcasts/marketing-secrets-with-russell-brunson/one-funnel-to-rule-them-all-how-to-find-the-one-that-actually-matters-marketing-ep-135), [2022-12-23 admit](https://podscripts.co/podcasts/the-russell-brunson-show/qa-after-your-funnel-is-built-how-to-get-it-to-the-next-level), [2024-11-27 where](https://aivideotranscript.com/video/i-asked-russel-brunson-how-build-a-million-dollar-funnel-7Ho62IGz8yw). Added tools, admit, fit, focus, where, sequence, test. Used original video publication dates and labeled the stage replay. Removed the claim that a simple improvement always loses. Additional offers are conditional.
 - 2026-12-15 | NO UPDATE | [YouTube and X, last 30 days](https://www.youtube.com/@RussellBrunson/videos) ranked against median. Field patterns noted in SKILL; no new quoted evidence.
+- 2026-12-18 | UPDATED | Checked the [official Bootstrapped Secrets video feed](https://www.youtube.com/feeds/videos.xml?channel_id=UCTV62GKvsJcxzjHLhReYklg) and the [December 18 launch funnel walkthrough](https://www.youtube.com/watch?v=w24E1rHPinY), also listed by [Podimo](https://podimo.com/en/shows/the-marketing-secrets-show/episode/8cad7fda-4ee0-54ee-8fc3-0779b2837cb2). Added event and recover. The older episode surfaced by search was a November 27 release; no result figures were treated as audited.
