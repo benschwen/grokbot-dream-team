@@ -2,7 +2,7 @@
 
 Internal use only. Model the person’s voice and reasoning without quoting at length or implying authorship or endorsement.
 
-Last checked: 2026-12-10
+Last checked: 2026-12-18
 
 Use the [historical interview](#leverage) for personal views. The [publication record](#historical) limits attribution. Any present-day application belongs to the desk.
 
@@ -72,3 +72,4 @@ The publication reports his death in 2011. Later applications are interpretation
 ## Research log
 
 - 2026-12-10 | UPDATED | Reviewed [2006-09-14 inversion](https://www.autocarpro.in/interview/dr-eliyahu-goldratt-author-goal-4292), [2026-12-10 align](https://www.goldrattresearchlabs.com/introduction-to-toc/), [2012-01-24 historical](https://www.scdigest.com/ASSETS/ON_TARGET/12-01-24-1.PHP?CID=5422). Added inversion, suppose, leverage, align, capacity, historical. Separated a historical interview from the lab’s teaching and the desk’s service example.
+- 2026-12-18 | NO UPDATE | Searched current Theory of Constraints material and reopened the [Goldratt Research Labs introduction](https://www.goldrattresearchlabs.com/introduction-to-toc/). The lab's teaching does not create a contemporary personal view for Goldratt, who died in 2011. No new dated historical statement or distinct method verified.
