@@ -46,7 +46,7 @@ export function visuals(members,profiles,esc){
    area.innerHTML=reset?'<p>Choose a result above. Each run uses a fresh temporary database that is deleted after replay. Your private history stays separate.</p>':'<p>Recording the example and reopening SQLite…</p>'
    if(reset)return
    try{
-     const r=await fetch('/'+mode,{method:'POST',headers:{'Content-Type':'application/json'}})
+     const r=await fetch('/dream-team/api/demo?op='+mode,{method:'POST',headers:{'Content-Type':'application/json'}})
      const result=await r.json()
      if(ticket!==attempt)return
      if(result.unavailable){area.textContent='This experiment needs Node with SQLite enabled.';return}
@@ -55,7 +55,7 @@ export function visuals(members,profiles,esc){
      area.innerHTML=`<small>${events} event read back · ${chunks} chunks indexed · Temporary database removed</small>
      ${scores.map(({id,from,to})=>`<div class="delta"><strong>${name(id)}</strong><div><div style="width:${from*12}%"></div><div style="width:${to*12}%;background:var(--${win?'m':'p'})"></div></div><code>${from} → ${to}</code></div>`).join('')}
      <p>Gray shows the original score. The colored bar shows the score after one ${mode}. ${prior.join()===next.join()?'The order held.':'The order changed.'}</p><small>Before · ${order(prior)}<br>After · ${order(next)}</small>`
-   }catch{if(ticket===attempt)area.textContent='SQLite replay failed. Restart the demo server and retry.'}
+   }catch{if(ticket===attempt)area.textContent='SQLite replay failed. Please retry.'}
  }
  $('#choices').onclick=e=>{if(e.target.dataset.run)learn(e.target.dataset.run)}
  learn('reset')

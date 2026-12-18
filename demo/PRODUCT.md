@@ -1,18 +1,14 @@
-# Dream Team local explorer
+# Dream Team explorer
 
-## Platform
+The unlisted Schwen Scalability demo runs in the separate schwen-dream-team Vercel project. An unlisted URL is public. The site requests no indexing and has no homepage navigation link.
 
-Responsive web app for local use. Run `node demo/server.mjs` from the repository root and open http://127.0.0.1:4173. Set PORT to use a different port. Restart after editing the catalog or engine.
+Choosing a preset routes the request and shows a written example. Submitting the form on the hosted site runs the router again with an empty learning overlay and sends only the prompt and selected guidance to Claude Sonnet 5 via Vercel AI Gateway. The function uses its Vercel OIDC identity. No homepage keys, customer records, outreach tools or learning database are required. Requests can incur inference charges. The function limits generation to 900 output tokens and makes a best-effort allowance of four requests per visitor IP and twenty total per minute per warm instance. This is not a global billing cap.
 
-## Audience and purpose
+## Preview and release
 
-Assumption from the brief: operators and developers want to test their own requests and explain why specific profiles were chosen. Show the real cold-start decision, the agent prompt and a streaming local answer. The initial preview is illustrative. The demo runs independently of private learning.
+Run `node demo/server.mjs` and open http://127.0.0.1:4173. Local preview shows the worksheet for custom tasks. No inference service runs locally.
 
-## Local inference
-
-Install Ollama. Start it in one terminal with `OLLAMA_NO_CLOUD=1 ollama serve` unless already running. In another terminal, run `ollama pull qwen3:1.7b` once and start the website with `node demo/server.mjs`. On subsequent starts the model stays installed.
-
-Submit a prompt or choose a preset. The browser requests a route, then requests an answer. The server independently verifies the route with an empty learning overlay before sending the request and selected specialist guidance to Ollama on 127.0.0.1:11434. The CLI brief remains available separately. No tools or private learning records are exposed to the model. The preview, refusals and repeatability checks do not generate answers.
+To update the hosted site, run `sh demo/hosted/stage.sh "$out"` from the repository root with an empty temporary directory as out. Link that directory to schwen-dream-team under the schwen-scalability team, then deploy it with Vercel CLI. Keep the homepage deployment separate. The website project rewrites the demo path and its children to the demo project's production alias, stripping cookies and authorization. Check the public route, preset and custom answer after release.
 
 Use **View response** to jump ahead or **Stop generation** to cancel. A new run cancels the previous one. Review output before use. The router checks the incoming request, and generated text can contain mistakes.
 

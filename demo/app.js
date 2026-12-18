@@ -15,7 +15,7 @@ function chip(x,y,w,color,n){
   <path d="M-${w} 0v12L0 ${d+12}l${w} -${d}V0" fill="#182433" stroke="#435366"/>
   <path d="${shape}" fill="url(#face)" stroke="${color}" stroke-width="1.6"/>
   <path d="${shape}" fill="${color}" fill-opacity=".06" stroke="${color}" stroke-opacity=".4" transform="scale(.87)"/>
-  <g transform="matrix(1 .5 -1 .5 0 0)">${center?'<image href="/mark.svg" x="-40" y="-40" width="80" height="80"/>':'<path d="'+icons[n]+'" fill="none" stroke="'+color+'" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>'}</g></g></g>`
+  <g transform="matrix(1 .5 -1 .5 0 0)">${center?'<image href="/dream-team/mark.svg" x="-40" y="-40" width="80" height="80"/>':'<path d="'+icons[n]+'" fill="none" stroke="'+color+'" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>'}</g></g></g>`
 }
 $('svg').innerHTML=`<defs><linearGradient id="face" x2=".65" y2="1"><stop stop-color="#344358"/><stop offset="1" stop-color="#0b111b"/></linearGradient><pattern id="grid" width="44" height="22" patternUnits="userSpaceOnUse"><path d="M0 11L22 0 44 11 22 22Z" fill="none" stroke="#273b4c" stroke-width=".7"/><circle cx="22" r="1.6" fill="#536478"/></pattern><radialGradient id="fade"><stop offset=".45" stop-color="white"/><stop offset="1"/></radialGradient><mask id="mask"><rect width="600" height="396" fill="url(#fade)"/></mask></defs>
 <rect width="600" height="396" fill="url(#grid)" mask="url(#mask)"/>`+
@@ -36,7 +36,8 @@ function motion(){
 }
 motion()
 $('#motion').onclick=()=>{quiet=!quiet;motion();if(quiet&&result)show(3)}
-const {members,books,profiles}=await (await fetch('/catalog')).json()
+const {hosted,members,books,profiles}=await (await fetch('/dream-team/api/demo?op=catalog')).json()
+if(!hosted)$('#demo-note').textContent='Local preview · Presets show worked examples. Custom prompts return the routed worksheet without calling a model.'
 $('#count').textContent=members.length
 const examples=[
  ['Missed calls','Nobody answers when leads call','Assign one person to the missed-call queue. Return each permitted call, record the outcome, and check how many callers booked a conversation.'],
@@ -47,7 +48,7 @@ const examples=[
  ['Ethics check','Invent testimonials']]
 const input=$('textarea')
 const request=async task=>{
- const response=await fetch('/route',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({task})})
+ const response=await fetch('/dream-team/api/demo?op=route',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({task})})
  if(!response.ok)throw Error()
  return response.json()
 }
@@ -71,8 +72,8 @@ function responseCard({decision,summary,live},sample){
  const blocked=!decision.ordered.length
  return `<div class="answer">
  <div class="answer-head"><h3>Response</h3><button id="copy-answer">Copy response</button></div>
- <small id="answer-label" role="status">${blocked?'Request refused':'Preview · Run the prompt for a live answer'}</small>
- <p id="answer-text">${esc(blocked?summary:live?'':sample)}</p>
+ <small id="answer-label" role="status">${blocked?'Request refused':!hosted&&!sample?'Lead worksheet':hosted?'Example · Run the prompt for a live answer':'Worked example'}</small>
+ <p id="answer-text">${esc(blocked?summary:live?'':sample||result.worksheet?.join('\n')||summary)}</p>
  </div>`
 }
 function paint(){
@@ -88,7 +89,7 @@ function paint(){
 async function generate(data,value,signal){
  const live=data.live
  try{
-   const response=await fetch('/answer',{method:'POST',signal,headers:{'Content-Type':'application/json'},body:JSON.stringify({task:value})})
+   const response=await fetch('/dream-team/api/demo?op=answer',{method:'POST',signal,headers:{'Content-Type':'application/json'},body:JSON.stringify({task:value})})
    if(!response.ok)throw Error()
    for await(const row of records(response.body)){
      if(signal.aborted)return
@@ -133,11 +134,11 @@ function show(step){
  const w=d.why[id]
  return `<details><summary>${esc(name(id))} ${id===d.primary?' · Lead':''} · ${w.score}</summary><p>${esc(d.reasons[id])}</p><p>Selection · ${esc(w.picked.join(', '))}</p><p>${esc(Object.entries(w.contributions).map(([k,v])=>k+' '+v).join(' · '))}</p><p>Closest passage · ${esc(w.semantic?.text||'None')}</p></details>`
  }).join(''),
- responseCard(result,sample)+(blocked?'':`<h3>${esc(summary)}</h3><ol>${actions.map(a=>'<li><span>'+esc(a.name)+'</span> · '+esc(a.action)+'</li>').join('')}</ol>${scores}${result.live?`<details><summary>View local model input</summary><pre>${esc(result.system)}\n\n${esc(task)}</pre></details>`:""}<details><summary>View the full CLI agent prompt</summary><pre>${esc(prompt)}</pre></details>`)
+ responseCard(result,sample)+(blocked?'':`<h3>${esc(summary)}</h3><ol>${actions.map(a=>'<li><span>'+esc(a.name)+'</span> · '+esc(a.action)+'</li>').join('')}</ol>${scores}${result.live?`<details><summary>View model input</summary><pre>${esc(result.system)}\n\n${esc(task)}</pre></details>`:""}<details><summary>View the full CLI agent prompt</summary><pre>${esc(prompt)}</pre></details>`)
  ]
  $('#detail').innerHTML='<div>'+panel[step]+'</div>'
  paint()
- $('#status').textContent=blocked?'Refused · No skills loaded':step<2?'Local run · '+task.slice(0,65):ids.map(name).join(' → ')
+ $('#status').textContent=blocked?'Refused · No skills loaded':step<2?'Routing · '+task.slice(0,65):ids.map(name).join(' → ')
 }
 $('#detail').addEventListener('click',async event=>{
  const button=event.target.closest('#copy-answer')
@@ -157,13 +158,13 @@ $('#detail').addEventListener('click',async event=>{
 async function run(value,preview=false){
  generation?.abort()
  result=null
- $('#model-state').textContent=preview?'Local preview':'Checking request…'
+ $('#model-state').textContent=preview?'Worked example':'Checking request…'
  $('#stop').hidden=true
  const id=++runId
  clearTimeout(timer)
  $('#test').textContent=''
  $('#jump').hidden=true
- $('#status').textContent='Routing locally…'
+ $('#status').textContent='Routing…'
  $('#pipeline').replaceChildren();$('#detail').replaceChildren();$('#flow').replaceChildren()
  $('#presets').querySelectorAll('button').forEach((b,i)=>b.setAttribute('aria-pressed',examples[i][1]===value))
  try{
@@ -172,6 +173,7 @@ async function run(value,preview=false){
  result=data;task=value;budget()
  $('#jump').hidden=false
  if(!data.decision.ordered.length)$('#model-state').textContent='Stopped before inference'
+ else if(!hosted&&!preview)$('#model-state').textContent='Local preview · No model call'
  else if(!preview){
    generation=new AbortController()
    data.live={pending:true,text:'',status:'Reading the brief…'}
@@ -182,11 +184,11 @@ async function run(value,preview=false){
  if(i<3)timer=setTimeout(()=>advance(result.decision.ordered.length?i+1:3),i===2?3600:1700)
  }
  advance(quiet?3:0)
- }catch{if(id!==runId)return;$('#model-state').textContent='';$('#status').textContent='Could not run the prompt. Check the local server and retry.'}
+ }catch{if(id!==runId)return;$('#model-state').textContent='';$('#status').textContent='Could not run the prompt. Please retry.'}
 }
 for(const [label,value] of examples){
  const b=document.createElement('button');b.textContent=label
- b.onclick=()=>{input.value=value;run(value)}
+ b.onclick=()=>{input.value=value;run(value,true)}
  $('#presets').append(b)
 }
 $('form').onsubmit=e=>{e.preventDefault();if(input.value.trim())run(input.value.trim());else input.focus()}
@@ -196,7 +198,7 @@ $('#repeat').onclick=async()=>{
  try{
  const runs=await Promise.all([request(task),request(task),request(task)])
  if(id===runId)$('#test').textContent=runs.every(r=>JSON.stringify(r.decision)===JSON.stringify(result.decision))?'3 of 3 decisions matched the displayed run, including scores.':'The decision changed during replay.'
- }catch{$('#test').textContent='Replay unavailable. Check the local server.'}
+ }catch{$('#test').textContent='Replay unavailable. Please retry.'}
 }
 function roster(stage){
  $('#members').innerHTML=members.filter(m=>stage==='All'||m.stage===stage).map(m=>`<details><summary>${esc(m.name)}<em>${esc(m.role)}</em></summary><p>${esc(m.revenueJob)}</p><ul>${m.moves.map(move=>'<li>'+esc(move)+'</li>').join('')}</ul><button data-voice="${m.id}">Explore voice ↗</button></details>`).join('')

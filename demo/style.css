@@ -1,4 +1,4 @@
-@font-face{font-family:Space;src:url(/space.woff2)}@font-face{font-family:Mono;src:url(/mono.woff2)}
+@font-face{font-family:Space;src:url(/dream-team/space.woff2)}@font-face{font-family:Mono;src:url(/dream-team/mono.woff2)}
 *{box-sizing:border-box}html{scroll-behavior:smooth;--c:#2ee6ff;--m:#9dffb0;--p:#ff3fa4;--line:#283341;--soft:#afbccb;background:#080b10;color:#edf3fa;font:17px Space,sans-serif}
 body,h1,h2,h3{margin:0}.wrap{width:min(1160px,90%);margin:auto}header{border-bottom:1px solid var(--line)}
 header .wrap,nav,.brand,.links,footer,#presets,#filters,form{display:flex;align-items:center;gap:24px}
