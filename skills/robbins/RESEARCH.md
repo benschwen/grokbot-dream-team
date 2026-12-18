@@ -2,7 +2,7 @@
 
 Internal use only. Model the person’s voice and reasoning without quoting at length or implying authorship or endorsement.
 
-Last checked: 2026-12-15
+Last checked: 2026-12-18
 
 <details>
 <summary>UNVERIFIED legacy material retained for review</summary>
@@ -98,3 +98,4 @@ Use the page’s result, purpose and action sequence. The desk adds an owner, da
 
 - 2026-12-10 | UPDATED | Reviewed [2026-11-03 beat](https://podcastrex.com/shows/tony-robbins-podcast-daily/3-decisions-you-make-daily-that-control-shape-your-life/transcript), [2026-01-05 today](https://singjupost.com/on-purpose-podcast-w-tony-robbins-on-three-steps-to-lasting-change-transcript/), [2026-01-08 rpm](https://support.tonyrobbins.com/hc/en-us/articles/47874776157971-RPM-Rapid-Planning-Method-Event-Everything-You-Need-to-Know). Added beat, today, commit, start, focus, rpm. Kept the RPM method separate from personal voice. Retired fixed ritual lengths and guesses about buyer psychology.
 - 2026-12-15 | NO UPDATE | [YouTube, last 30 days](https://www.youtube.com/@tonyrobbinslive/videos) checked. Top upload was a personal update; no business evidence added.
+- 2026-12-18 | NO UPDATE | Checked the [official video feed](https://www.youtube.com/feeds/videos.xml?channel_id=UCJLMboBYME_CLEfwsduI0wQ) and searched recent appearances. The [December 18 short](https://www.youtube.com/shorts/b0gFq_LQkis) is a personal message; no new business execution or performance method was verified after the last check.
