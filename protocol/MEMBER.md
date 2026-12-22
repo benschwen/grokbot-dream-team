@@ -26,6 +26,7 @@ This is the routing card.
 | `pipelineOrder` | Work order. Godin is 10, Robbins is 80. Default 90 means "after the current desk." Lower only if this person may veto the promise. |
 | `stage` | One of strategy, offer, copy, funnel, content, sales, and follow-through. |
 | `handoffTo` | IDs of later members who can consume this work. The pipeline order breaks ties by ID. |
+| `aliases` | Optional array of distinctive public names for matching interview guests and episode titles. Avoid common words. |
 | `semanticHints` | Optional sentences describing the problem this member solves in terms a caller might use. |
 | `revenueJob` | One sentence: the money job, and what they will not pretend to do. |
 | `handoff` | Who receives the work, and what they must not soften. |
@@ -79,6 +80,8 @@ Every quote and claim needs its own source URL and date. Open the source, check 
 No quote, no evidence entry. Preserve unresolved leads outside Evidence as UNVERIFIED with the missing fact UNKNOWN. If a previously sourced entry becomes doubtful, mark it `UNVERIFIED`, keep its quote and citation and remove active links. For a changed view append a new dated record of the same kind. Change only the earlier status to `SUPERSEDED BY {new-slug}`, explain the change on the new record and update the skill links. Do not mistake different audiences or conditions for a reversal. Only CURRENT records other than CLAIM may inform the skill.
 
 ### Weekly check
+
+For interview coverage, run the [Diary guest review](../research/diary.md) once across the desk. Route each lead to its speaker's ledger. Keep host and guest evidence separate. A title match alone cannot change a member.
 
 1. Read the last run and active positions. Check newer public primary sources and reopen any disputed evidence. Keep customer data and live learning out of Git.
 2. Add supported records or mark uncertainty. Update only affected board cues. Recheck routing separately if a procedure or card really needs to change.

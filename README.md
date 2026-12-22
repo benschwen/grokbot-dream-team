@@ -29,6 +29,12 @@ node cli.mjs fn list
 node cli.mjs fn call route --json '{"task":"Write a follow-up email"}'
 ```
 
+## Founder interviews and guest discovery
+
+Run `node cli.mjs prompt "Prepare a Diary of a CEO podcast interview with Alex Hormozi"`. Steven Bartlett leads the questions. Name known guests in the task to bring their own decision rules into the room. The offline router does not resolve arbitrary video URLs.
+
+Run `npm run research:diary` for an optional network scan of the show's podcast and YouTube feeds. Review [overlaps, prospective members and verification steps](research/diary.md). The scan never adds a member or loads episode text into prompts.
+
 ## Record results
 
 ```bash
