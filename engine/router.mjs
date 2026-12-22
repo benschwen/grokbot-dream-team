@@ -1,5 +1,6 @@
 import { createHash } from "node:crypto";
 // @ts-nocheck
+import { guestIds } from "./guests.mjs";
 import { hasTerm } from "./match.mjs";
 import { blendScore, emptyStats, formatRecord, LEAD_BONUS, MIN_PRIOR, PRIOR_SCALE, statsFor } from "./stats.mjs";
 import { choosePlaybook, matchPlaybooks } from "./playbooks.mjs";
@@ -288,7 +289,12 @@ export function routeTask(catalog, task, learning) {
         }
       }
     } else {
-      pick(ranked.find((id) => id !== playbook?.lead), "top");
+      if (playbook?.id === "interview") {
+        for (const id of guestIds(catalog.skills, text, playbook.lead)) pick(id, "named-guest");
+        if (picked.size === 1) pick(playbook.members.find(id => id !== playbook.lead), "listener");
+      } else {
+        pick(ranked.find((id) => id !== playbook?.lead), "top");
+      }
       for (const id of ranked) {
         if (scores[id] >= minScore && scores[id] >= scores[top] * scoreRatio) pick(id, "ratio");
       }
@@ -315,7 +321,9 @@ export function routeTask(catalog, task, learning) {
   const why = {};
   for (const [index, id] of ordered.entries()) {
     const skill = skills.get(id);
-    reasons[id] = reasonFor(catalog, id, mode, parts, hits, explored, playbook);
+    reasons[id] = picked.get(id).includes("named-guest")
+      ? "Named interview guest. Keep their evidence separate from the host's questions."
+      : reasonFor(catalog, id, mode, parts, hits, explored, playbook);
     records[id] = parts[id]?.stats || emptyStats();
     why[id] = {
       score: scores[id], ...parts[id], keywordHits: hits[id], stage: skill.stage,

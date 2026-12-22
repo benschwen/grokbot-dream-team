@@ -34,6 +34,7 @@ function loadSkills(root) {
     skills.push({
       id,
       name: raw.name || id,
+      aliases: raw.aliases || [],
       role: raw.role || "",
       pipelineOrder: raw.pipelineOrder,
       stage: raw.stage || "",

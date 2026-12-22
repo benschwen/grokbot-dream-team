@@ -1,6 +1,7 @@
 {
   "id": "garyvee",
   "name": "Gary Vaynerchuk",
+  "aliases": ["Gary Vee", "GaryVee"],
   "role": "Content",
   "pipelineOrder": 50,
   "stage": "content",

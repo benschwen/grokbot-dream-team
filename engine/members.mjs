@@ -49,6 +49,10 @@ export function checkMembers(catalog) {
         for (const error of checkResearch(procedure, research)) errors.push(skill.id + ": " + error);
       } else errors.push(skill.id + " needs SKILL.md and RESEARCH.md");
     }
+    if (skill.aliases != null && (!Array.isArray(skill.aliases) ||
+        skill.aliases.some(name => typeof name !== "string" || !/[\p{L}\p{N}]/u.test(name)))) {
+      errors.push(`${skill.id} has invalid aliases`);
+    }
     if (!Number.isFinite(skill.pipelineOrder)) errors.push(`${skill.id} has an invalid pipelineOrder`);
     if (!STAGES.includes(skill.stage)) errors.push(`${skill.id} has an invalid stage`);
     if (!skill.handoff?.trim()) errors.push(`${skill.id} is missing a handoff`);

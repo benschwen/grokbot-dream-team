@@ -1,6 +1,7 @@
 {
   "id": "hormozi",
   "name": "Alex Hormozi",
+  "aliases": ["Hormozi"],
   "role": "Offers",
   "pipelineOrder": 20,
   "stage": "offer",

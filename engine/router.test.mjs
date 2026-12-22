@@ -174,3 +174,14 @@ test("AI agency specialists take their own tasks", () => {
     if (book) assert.equal(decision.playbook?.id, book);
   }
 });
+
+test("interviews include named guests without redirecting customer discovery", () => {
+  const panel = desk("Diary of a CEO podcast interview with Alex Hormozi, Chris Voss and Gary Vee");
+  assert.equal(panel.primary, "bartlett");
+  assert.equal(panel.ordered[0], "bartlett");
+  for (const id of ["hormozi", "voss", "garyvee"]) {
+    assert.ok(panel.why[id].picked.includes("named-guest"));
+  }
+  assert.deepEqual(desk("Prepare podcast questions for a founder").ordered, ["bartlett", "godin"]);
+  assert.equal(desk("Plan a customer interview").primary, "torres");
+});
