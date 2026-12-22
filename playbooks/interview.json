@@ -7,7 +7,7 @@
   "leadFirst": true,
   "stages": ["content"],
   "members": ["bartlett", "godin", "garyvee"],
-  "signals": ["diary of a ceo", "doac", "steven bartlett", "founder interview", "podcast interview", "podcast guest", "podcast questions"],
+  "signals": ["thediaryofaceo", "diary of a ceo", "doac", "steven bartlett", "founder interview", "podcast interview", "podcast guest", "podcast questions"],
   "steps": [
     "Name the listener and one decision that an honest answer could change.",
     "Open on the guest's choice. Branch on their answer and unpack a term in their own words.",

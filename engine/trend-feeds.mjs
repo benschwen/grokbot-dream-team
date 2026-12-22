@@ -40,7 +40,7 @@ function linkTag(xml) {
   return "";
 }
 
-export function parseFeed(xml, source) {
+export function parseFeed(xml, source, enrich) {
   if (!/<(?:rss|feed)\b/i.test(xml)) throw new Error("Response is not an RSS or Atom feed.");
   const blocks = [...xml.matchAll(/<(item|entry)\b[^>]*>([\s\S]*?)<\/\1\s*>/gi)];
   if (!blocks.length) throw new Error("The feed did not contain any entries.");
@@ -61,6 +61,7 @@ export function parseFeed(xml, source) {
     const date = Date.parse(rawDate);
     entries.push({
       id: createHash("sha256").update(source.id).update("\0").update(id).digest("hex"),
+      ...(enrich ? enrich(block, title) : {}),
       source: source.id, title: title.slice(0, 400), url: link,
       publishedAt: Number.isFinite(date) ? new Date(date).toISOString() : null,
     });

@@ -11,6 +11,7 @@
   "sources": ["skills/bartlett/RESEARCH.md"],
   "semanticHints": ["Prepare podcast guest questions and follow-up probes for a long-form conversation with a founder."],
   "triggers": [
+    { "term": "thediaryofaceo", "w": 9 },
     { "term": "diary of a ceo", "w": 9 },
     { "term": "doac", "w": 8 },
     { "term": "steven bartlett", "w": 9 },
