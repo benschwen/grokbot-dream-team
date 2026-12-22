@@ -2,7 +2,7 @@
 
 Internal use only. Model the person’s voice and reasoning without quoting at length or implying authorship or endorsement.
 
-Last checked: 2026-12-18
+Last checked: 2026-12-22
 
 <details>
 <summary>UNVERIFIED legacy material retained for review</summary>
@@ -68,8 +68,25 @@ CURRENT | POSITION | [2026-07-28](https://www.blackswanltd.com/newsletter/negoti
 
 Rehearse a specific difficult exchange and review the response. Simply accumulating conversations is an inadequate practice plan.
 
+### upsetlabel
+
+CURRENT | METHOD | [2026-12-15](https://www.youtube.com/shorts/0lkVuP0dJYo) | Chris Voss, Ben Affleck FELT This FBI Trick, auto-generated or uploader captions read through the public watch page; feed date, UTC
+
+> that sounds like I've upset you
+
+Name the emotion when someone pushes back, then stop talking. Keep the voice calm. It is a way to hear the objection, not a trick to get past a no.
+
+### weakhand
+
+CURRENT | POSITION | [2026-12-16](https://www.youtube.com/shorts/enIT3oHL95U) | Chris Voss, How We Caught This Bank Robber, auto-generated or uploader captions read through the public watch page; feed date, UTC
+
+> a great CEO negotiator will make themselves look weak
+
+When a counterpart says a board or partner will not allow it, find out who really decides. The bank robbery is the illustration. Do not accuse a buyer of hiding authority; ask how the decision gets made.
+
 ## Research log
 
 - 2026-12-10 | UPDATED | Reviewed [2025-10-02 pause](https://www.blackswanltd.com/newsletter/the-magic-label-it-seems-like-youre-under-a-lot-of-pressure), [2025-07-03 choice](https://www.blackswanltd.com/newsletter/why-would-you-ever-pick-us), [2019-08-13 summary](https://www.blackswanltd.com/newsletter/how-to-use-the-key-to-tactical-empathy), [2025-05-29 boundary](https://www.blackswanltd.com/newsletter/magic-phrase-your-offer-is-very-generous...-im-sorry-im-afraid-i-just-cant-do-that), [2026-07-28 rehearsal](https://www.blackswanltd.com/newsletter/negotiation-is-a-performance-skill). Added pause, choice, summary, correction, boundary, rehearsal. Separated empathy, authority, consent and agreement.
 - 2026-12-15 | NO UPDATE | [Black Swan Group YouTube, last 30 days](https://www.youtube.com/@NegotiationMastery/videos) checked. No new quoted evidence.
 - 2026-12-18 | NO UPDATE | Checked the [Black Swan newsletter list](https://www.blackswanltd.com/newsletter/all) and [official video feed](https://www.youtube.com/feeds/videos.xml?channel_id=UCk7jHqdlFFDBhC1QIFqi54w). The [December 15 rapport article](https://www.blackswanltd.com/newsletter/how-to-build-rapport-with-someone-who-has-a-big-ego) is institutional, and the [December 17 CEO short](https://www.youtube.com/shorts/IFwThdnbbbk) concerns general business advice. Neither establishes a changed personal negotiation method.
+- 2026-12-22 | UPDATED | [YouTube Shorts](https://www.youtube.com/@NegotiationMastery/shorts) and X, last 30 days, ranked against recent medians. Added upsetlabel and weakhand.

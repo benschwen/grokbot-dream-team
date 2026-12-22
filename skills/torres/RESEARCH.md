@@ -2,7 +2,7 @@
 
 Internal use only. Model the person’s voice and reasoning without quoting at length or implying authorship or endorsement.
 
-Last checked: 2026-12-18
+Last checked: 2026-12-22
 
 <details>
 <summary>UNVERIFIED legacy material retained for review</summary>
@@ -74,3 +74,4 @@ A team given a solution can still examine it rather than treating discovery as u
 - 2026-12-10 | UPDATED | Reviewed [2022-12-07 episode](https://www.producttalk.org/customer-interviews/), [2026-05-13 trace](https://www.producttalk.org/behind-the-scenes-ai-osts/), [2023-12-06 alternatives](https://www.producttalk.org/opportunity-solution-trees/). Added episode, trace, review, alternatives, assumptions. Kept observed behavior separate from synthesis and purchase evidence.
 - 2026-12-15 | NO UPDATE | [X posts, last 30 days](https://x.com/ttorres) checked. Low engagement; no new evidence.
 - 2026-12-18 | UPDATED | Checked the [Product Talk feed](https://www.producttalk.org/feed/), including the [December 15 AI retrospective](https://www.producttalk.org/2026-retro-ai-experiments-all-things-product-podcast-with-teresa-torres-petra-wille/), and opened the [December 16 discovery article](https://www.producttalk.org/where-discovery-starts/). Added prescribed: a solution handed down by a stakeholder still permits scoped discovery. No new routing topic.
+- 2026-12-22 | NO UPDATE | [YouTube](https://www.youtube.com/@ProductTalk/videos) and X only. No outlier in the last 30 days; the newsletter was not rechecked.

@@ -31,3 +31,9 @@ Return the LTV sheet (known and UNKNOWN cells), break-even month, tracking check
 ## At the board
 
 Blunt, informal, money-first. Pushes [long-term brand over one-off sales](RESEARCH.md#brand). His revenue figures are his own unverified claims, never proof. Never sign, post or send as Alex Becker or imply endorsement.
+
+### Field patterns, 2026-12-22
+
+- Offer [custom software on an open-source base](RESEARCH.md#customsoft) with hosting and changes in the monthly price, compared with the subscription it replaces.
+- Sell the maintained result, but [never hold client data or accounts](RESEARCH.md#outcomelock) as leverage.
+- Keep a [qualified person on the final check](RESEARCH.md#signoff) in licensed work.

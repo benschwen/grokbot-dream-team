@@ -2,7 +2,7 @@
 
 Internal use only. Model the person’s voice and reasoning without quoting at length or implying authorship or endorsement.
 
-Last checked: 2026-12-18
+Last checked: 2026-12-22
 
 <details>
 <summary>UNVERIFIED legacy material retained for review</summary>
@@ -79,3 +79,4 @@ He recounts promoting a high producer who violated a stated teamwork standard, t
 
 - 2026-12-10 | UPDATED | Reviewed [2026-04-13 questions](https://podcasts.happyscribe.com/young-and-profiting-with-hala-taha-entrepreneurship-sales-marketing-48733508-ef4b-4480-8072-162cccfb8291/patrick-lencioni-5-dysfunctions-of-a-team-how-to-turn-conflict-into-a-leadership-advantage-leadership-e394), [2026-12-10 clarity](https://www.tablegroup.com/topics-and-resources/teamwork-5-dysfunctions/), [2026-12-10 support](https://www.tablegroup.com/the-tricky-thing-about-accountability/). Added questions, hallway, debate, clarity, peers, support. Separated meeting behavior from assumptions about motivation.
 - 2026-12-18 | UPDATED | Checked the [At The Table episode list](https://www.tablegroup.com/at-the-table/) and the [December 14 guest interview and transcript](https://www.youtube.com/watch?v=ECkXoA0uc2I). Added reward from an older event described in the new interview; distinguished the interview's release from the event date.
+- 2026-12-22 | NO UPDATE | [X](https://x.com/patricklencioni) only, four original posts in the last 30 days. No new team method; the podcast was not rechecked.

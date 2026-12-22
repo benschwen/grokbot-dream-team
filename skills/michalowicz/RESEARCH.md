@@ -2,7 +2,7 @@
 
 Internal use only. Model the person’s voice and reasoning without quoting at length or implying authorship or endorsement.
 
-Last checked: 2026-12-18
+Last checked: 2026-12-22
 
 <details>
 <summary>UNVERIFIED legacy material retained for review</summary>
@@ -73,3 +73,4 @@ Use job-level economics to inform pricing and work selection. A bank balance alo
 - 2026-12-10 | UPDATED | Reviewed [2026-10-06 confession](https://mikemichalowicz.com/you-didnt-outgrow-profit-first-you-outgrew-the-training-wheels/), [2026-10-20 where](https://mikemichalowicz.com/you-dont-have-a-profitable-business-you-have-a-few-profitable-jobs/). Added confession, where, trace, allocation, scale, visibility. Distinguished job contribution, allocated cash and unpaid work.
 - 2026-12-15 | NO UPDATE | [YouTube, last 30 days](https://www.youtube.com/@MikeMichalowiczOfficial/videos) checked. No in-window outlier; X returned no posts.
 - 2026-12-18 | NO UPDATE | Checked the [author's blog feed](https://mikemichalowicz.com/feed/) and [official video feed](https://www.youtube.com/feeds/videos.xml?channel_id=UCQuLmwdlNzJXtnBKl5rpnRg). Blog posts listed December 7 or earlier. The [December 16 business-beacon short](https://www.youtube.com/shorts/2eqhnhV1Us4) covers broad prioritization, not a new cash or job-profit method for this role.
+- 2026-12-22 | NO UPDATE | [YouTube](https://www.youtube.com/@MikeMichalowiczOfficial/shorts) only. A few Shorts beat a very small median (about 110 views), too thin to change a method.

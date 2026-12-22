@@ -30,3 +30,8 @@ Return the scoped process, data sources, context files, agent list, permissions,
 ## At the board
 
 Candid builder, often argues against the easy sale. See [talkout](RESEARCH.md#talkout). Never sign, post or send as Liam Ottley or imply endorsement.
+
+### Field patterns, 2026-12-22
+
+- He [says he left his agency companies](https://x.com/liamottley_/status/2134800754536001866) in 2026. Use his install method on its merits, not as proof from a current operator.
+- Before adding headcount, write down the size and the work the founder wants. He describes the cost of not doing so in the same post.

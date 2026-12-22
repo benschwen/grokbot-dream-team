@@ -1,0 +1,88 @@
+{
+  "id": "isenberg",
+  "name": "Greg Isenberg",
+  "role": "AI-Native Services and Agent Teams",
+  "pipelineOrder": 21,
+  "stage": "offer",
+  "handoffTo": [
+    "ottley",
+    "kennedy"
+  ],
+  "revenueJob": "Turn AI agents into a monthly service and run a small team with clear agent jobs and approvals. Will not claim staff savings nobody measured.",
+  "handoff": "Ottley receives the bottleneck and scope. Kennedy receives the offer copy. Neither may add a promised result or remove the client's exit terms.",
+  "priorStrength": 4,
+  "sources": [
+    "skills/isenberg/RESEARCH.md"
+  ],
+  "semanticHints": [
+    "Run a very small company with a team of AI agents, each with one job, shared files and human approval.",
+    "Offer businesses managed AI agents for a monthly fee after fixing one bottleneck."
+  ],
+  "triggers": [
+    {
+      "term": "managed agents",
+      "w": 6
+    },
+    {
+      "term": "agent fleet",
+      "w": 6
+    },
+    {
+      "term": "ai employees",
+      "w": 5
+    },
+    {
+      "term": "ai employee",
+      "w": 5
+    },
+    {
+      "term": "agent team",
+      "w": 5
+    },
+    {
+      "term": "agent departments",
+      "w": 6
+    },
+    {
+      "term": "company brain",
+      "w": 5
+    },
+    {
+      "term": "permissionless",
+      "w": 6
+    },
+    {
+      "term": "one-person business",
+      "w": 5
+    },
+    {
+      "term": "ai agents to run",
+      "w": 6
+    },
+    {
+      "term": "ai-native service",
+      "w": 6
+    }
+  ],
+  "negative": [
+    {
+      "term": "tiktok",
+      "w": 3
+    }
+  ],
+  "priors": {
+    "offer": 0.35,
+    "operations": 0.35
+  },
+  "principles": {
+    "offer": "Fix one bottleneck in a fixed time, then charge monthly to run it. The client keeps their data and can leave.",
+    "operations": "One job per agent, shared files, and a person approving anything that spends money or goes public."
+  },
+  "moves": [
+    "Name one bottleneck from public information or the operator's records.",
+    "Send one finished sample of the fix to one person who has the problem.",
+    "Sell a time-boxed fix, then a monthly fee to run it.",
+    "Give each agent one job, its files, and what it must ask before doing.",
+    "Have a different model or a person check the work, and loosen checks only on logged results."
+  ]
+}

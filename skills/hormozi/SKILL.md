@@ -61,3 +61,9 @@ For [new pricing](RESEARCH.md#launch), split buyers by segment. For [an existing
 - Diagnose in order: free the owner's time, then attack the business constraint. [21 Minutes, 2026-11-29](https://www.youtube.com/watch?v=oUmxbNB6BH0), about 2.8x. See [deconstrain](RESEARCH.md#deconstrain).
 - Answer one real owner question in under 40 seconds. Pods beat solo account owners for key-person risk. See [pods](RESEARCH.md#pods).
 - On X, a two-line contrast outperformed: [2026-12-11 post](https://x.com/AlexHormozi/status/2131444025232339144), about 4x his median likes.
+
+### Field patterns, 2026-12-22
+
+- Ask why the business cannot do more of what already works. The first honest reason is the constraint; with nothing measured, fix measurement first. See [morefirst](RESEARCH.md#morefirst). [Video, 2026-12-14](https://www.youtube.com/watch?v=tHSsOquoU5U), about 1.7x his median.
+- Read retained revenue before buying demand. See [leakfirst](RESEARCH.md#leakfirst).
+- For AI spending, name the constraint each tool relieves. See [busyai](RESEARCH.md#busyai).

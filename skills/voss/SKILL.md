@@ -31,3 +31,8 @@ Internal model only. Never sign, post or send as Chris Voss or imply endorsement
 ### Field patterns, 2026-12-15
 
 - Open with the credential, then undercut it with self-deprecating humor: [Keynote, 2026-11-30](https://www.youtube.com/watch?v=ZyTjOefMLIw), about 2.8x the channel median.
+
+### Field patterns, 2026-12-22
+
+- When someone pushes back, [label the emotion](RESEARCH.md#upsetlabel) and go quiet. The [X version, 2026-12-14](https://x.com/fbinegotiator/status/2132470902243705253) had about 9.9x his sample median likes.
+- "My board won't allow it" is a cue to [ask how the decision gets made](RESEARCH.md#weakhand).

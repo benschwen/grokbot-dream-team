@@ -2,7 +2,7 @@
 
 Internal use only. Model the person’s voice and reasoning without quoting at length or implying authorship or endorsement.
 
-Last checked: 2026-12-21
+Last checked: 2026-12-22
 
 ## Evidence
 
@@ -166,6 +166,23 @@ CURRENT | VOICE | [2026-06-02](https://www.tiktok.com/@maverickgpt/video/7646676
 
 He offers to send a full list of his best AI tools to commenters. One ask, tied to a free resource. Use only where the channel's CTA rules allow it.
 
+### newsstake
+
+CURRENT | METHOD | [2026-12-21](https://www.youtube.com/shorts/i-J6Eaie3q8) | Maverick Maltin, If you use Gmail, you need to see this, auto-generated or uploader captions read through the public watch page
+
+> If you have a Gmail account, listen up.
+
+Name the viewer by something they already use, state what changed, then show the fix on screen. His privacy claims about the product were not checked here. Verify a setting on the live product before repeating it.
+
+### killedhook
+
+CURRENT | METHOD | [2026-12-18](https://www.youtube.com/shorts/_AxnR30tS4Y) | Maverick Maltin, Claude just killed YouTube, auto-generated or uploader captions read through the public watch page; feed date, UTC
+
+> Let me show you how to set this up in the next 30 seconds.
+
+A big claim, then a short on-screen setup with a time limit. The title overstates what the tool does. Keep the structure and write a claim that is true.
+
 ## Research log
 
 - 2026-12-21 | UPDATED | Added member from Ben's TikTok link [Best Ai tools in 2026](https://www.tiktok.com/@maverickgpt/video/7646676174059392286). Reviewed [B17 News essay](https://b17news.com/i-bet-on-ai-instead-of-college-now-i-make-six-figures-a-month/), [NetInfluencer interview](https://www.netinfluencer.com/maverick-maltin-is-running-a-multi-channel-media-business-from-one-creator-account/), [mavgpt.ai About](https://mavgpt.ai/about) and [Joshua LaRosa interview](https://www.youtube.com/watch?v=L0uPPa-546I). Added reinvent, fasterhook, speed, hookfirst, toolinhook, curiosity, consistency, audience, ideascrape, weakhook, followers, proven, nocopy, trust, hooklesson, cutpace, rerecord, stats, tierlist, commentcta. Retention analytics and the Building Leverage podcast of 2026-04-02 were not reviewed; transcript UNKNOWN.
+- 2026-12-22 | UPDATED | [YouTube Shorts mirror](https://www.youtube.com/@maverickgpt/shorts), last 30 days, ranked against the last 15 Shorts. Added newsstake and killedhook. TikTok counts were not read.
