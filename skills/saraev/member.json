@@ -1,0 +1,77 @@
+{
+  "id": "saraev",
+  "name": "Nick Saraev",
+  "role": "AI Agency Sales",
+  "pipelineOrder": 57,
+  "stage": "sales",
+  "handoffTo": [
+    "belfort",
+    "cardone"
+  ],
+  "revenueJob": "Win and price the first clients of an AI or automation agency. Will not promise income or a guarantee the operator cannot fund.",
+  "handoff": "Belfort receives live objections and Cardone receives permitted follow-up. Neither may add a guaranteed result or reopen a firm no.",
+  "priorStrength": 4,
+  "sources": [
+    "skills/saraev/RESEARCH.md"
+  ],
+  "semanticHints": [
+    "An AI automation agency owner needs a first client, a setup fee, or a way to turn a finished project into a monthly retainer."
+  ],
+  "triggers": [
+    {
+      "term": "first agency client",
+      "w": 6
+    },
+    {
+      "term": "first ai client",
+      "w": 6
+    },
+    {
+      "term": "ai agency client",
+      "w": 6
+    },
+    {
+      "term": "automation agency client",
+      "w": 6
+    },
+    {
+      "term": "setup fee",
+      "w": 5
+    },
+    {
+      "term": "ai automation agency",
+      "w": 4
+    },
+    {
+      "term": "sell automation",
+      "w": 4
+    },
+    {
+      "term": "project to retainer",
+      "w": 5
+    },
+    {
+      "term": "ai closer",
+      "w": 5
+    }
+  ],
+  "negative": [
+    {
+      "term": "tiktok",
+      "w": 3
+    }
+  ],
+  "priors": {
+    "cold-email": 0.4
+  },
+  "principles": {
+    "cold-email": "Count sent, replied, positive, booked and closed. Fix the first broken stage, and leave fees out of the first message."
+  },
+  "moves": [
+    "Get the counts for each outreach stage and work on the first one that breaks.",
+    "If a free offer gets silence, change the outcome or the proof before the price.",
+    "Work out value with the buyer's numbers, then name a setup fee.",
+    "Price the retainer on next month's planned work.",
+    "After a no, ask why once, offer a smaller step, then stop."
+  ]
+}

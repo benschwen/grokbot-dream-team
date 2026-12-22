@@ -10,7 +10,7 @@
   "members": [
     "goldratt",
     "michalowicz",
-    "hormozi", "ottley"
+    "hormozi", "ottley", "isenberg"
   ],
   "signals": [
     "bottleneck",
@@ -18,7 +18,9 @@
     "delivery capacity",
     "fulfillment capacity",
     "operational constraint",
-    "throughput"
+    "throughput",
+    "ai agents to run",
+    "agent departments"
   ],
   "steps": [
     "Map demand, delivery steps, waiting work, capacity and quality.",

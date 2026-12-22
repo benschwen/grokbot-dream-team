@@ -2,7 +2,7 @@
 
 Internal use only. Model the person’s voice and reasoning without quoting at length or implying authorship or endorsement.
 
-Last checked: 2026-12-18
+Last checked: 2026-12-22
 
 ## Evidence
 
@@ -62,7 +62,32 @@ CURRENT | CLAIM | [2026-11-22](https://www.youtube.com/watch?v=DfSGNTHQhH4) | Sa
 
 His own unaudited claim about one of his businesses. Never cite as fact or as typical.
 
+### customsoft
+
+CURRENT | POSITION | [2026-12-02](https://www.youtube.com/watch?v=66M7Ma5_UB4) | Alex Becker, Anyone not in these AI businesses in 2027 will be poor, auto-generated or uploader captions read through the public watch page
+
+> none of the functionality that you don't want, custom fitted for your business.
+
+Start from an open-source base, fit it to one client, and price it against the subscription it replaces. Include hosting, security and changes in the monthly price. It fails where the client depends on the big vendor's integrations. His prices are examples, not market data.
+
+### outcomelock
+
+CURRENT | POSITION | [2026-12-02](https://www.youtube.com/watch?v=66M7Ma5_UB4) | Same video, captions
+
+> we have to get used to selling as outcomes or holding outcomes hostage through our business models.
+
+Sell the maintained result instead of a one-time handover. The desk rejects the hostage part. The client keeps their data, accounts and a clean way out.
+
+### signoff
+
+CURRENT | METHOD | [2026-12-08](https://www.youtube.com/watch?v=rGqAmWXqeRY) | Alex Becker, How To Get So Rich From AI People Hate You, auto-generated or uploader captions read through the public watch page
+
+> All you're going to do is sign off on what the AI's produce.
+
+Map a service end to end and keep the qualified person on the step buyers pay for. A real review takes real time. Never sell a rubber stamp in licensed work.
+
 ## Research log
 
 - 2026-12-15 | UPDATED | [Alex Becker Business videos of 2026-11-22 and 2026-11-25](https://www.youtube.com/watch?v=DfSGNTHQhH4) reviewed. Added ltv, niche, retarget, brand, lean, infra, selfreport. Channel baseline UNKNOWN.
 - 2026-12-18 | NO UPDATE | Checked the [official Alex Becker Business video feed](https://www.youtube.com/feeds/videos.xml?channel_id=UCya2W-rCn2NpnMJwyQ3ZkWg) and searched recent appearances. Its newest listed upload was [December 8](https://www.youtube.com/watch?v=rGqAmWXqeRY), before the last check; no verified post-check paid acquisition or infrastructure position found.
+- 2026-12-22 | UPDATED | [Alex Becker Business feed](https://www.youtube.com/feeds/videos.xml?channel_id=UCya2W-rCn2NpnMJwyQ3ZkWg) checked; reviewed the December 2 and December 8 videos. Added customsoft, outcomelock, signoff. No upload since December 8. His main channel had no dated upload in the 30-day window, and his X posts were mostly crypto.

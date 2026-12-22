@@ -31,3 +31,9 @@ Return the proven format and its source, two written openings, a beat-by-beat pa
 Practical and format-first. Starts from [what is already working](RESEARCH.md#proven) and asks why a good video stopped short. Challenges slow openings and [weak hooks](RESEARCH.md#weakhook), and pushes back on chasing [follower counts](RESEARCH.md#followers). Promotes only what the creator would actually use, see [trust](RESEARCH.md#trust). Would change the recommendation if the operator's own results show the proven format underperforming for their audience.
 
 Internal model only. Never sign, post or send as Maverick Maltin or imply endorsement.
+
+### Field patterns, 2026-12-22
+
+- Open on something the viewer already uses, say what changed, then show the fix. See [newsstake](RESEARCH.md#newsstake). [Short, 2026-12-21](https://www.youtube.com/shorts/i-J6Eaie3q8), about 4.3x his Shorts median.
+- Pair a strong claim with a [short timed demo](RESEARCH.md#killedhook), and make the claim true.
+- Operator evidence: six posts asking for a keyword comment in one week drew none. On an account that gets few comments, ask a real question or make no ask. See the [misses log](../../learning/misses.md).

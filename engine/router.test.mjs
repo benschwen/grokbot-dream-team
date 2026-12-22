@@ -163,3 +163,14 @@ test("new specialists cover the expanded revenue lifecycle", () => {
   }
   assert.equal(desk("Run the full team").ordered.length, catalog.skills.length);
 });
+
+test("AI agency specialists take their own tasks", () => {
+  for (const [task, specialist, book] of [
+    ["Set up AI agents to run my company departments", "isenberg", "operations"],
+    ["How do I get my first AI agency client", "saraev", null],
+  ]) {
+    const decision = desk(task);
+    assert.ok(decision.ordered.includes(specialist), task);
+    if (book) assert.equal(decision.playbook?.id, book);
+  }
+});

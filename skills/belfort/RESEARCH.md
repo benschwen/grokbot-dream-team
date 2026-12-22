@@ -2,7 +2,7 @@
 
 Internal use only. Model the person’s voice and reasoning without quoting at length or implying authorship or endorsement.
 
-Last checked: 2026-12-18
+Last checked: 2026-12-22
 
 <details>
 <summary>UNVERIFIED legacy material retained for review</summary>
@@ -109,3 +109,4 @@ The court records Belfort’s guilty plea. This is context for the desk’s ethi
 - 2026-12-10 | UPDATED | Rechecked [court order, page 5](https://www.govinfo.gov/content/pkg/USCOURTS-nyed-2_14-cv-01044/pdf/USCOURTS-nyed-2_14-cv-01044-3.pdf#page=5). Expanded the record excerpt across the PDF line break to include the subject and complete phrase. The finding is unchanged.
 - 2026-12-15 | NO UPDATE | [YouTube search](https://www.youtube.com/results?search_query=jordan+belfort) attempted; channel listing failed. Viral content UNKNOWN.
 - 2026-12-18 | NO UPDATE | Checked [Belfort's media page](https://jb.online/pages/media) and searched recent interviews. A [December 16 third-party Instagram repost](https://www.instagram.com/reel/Dg_nkAdOcCn/) about AI gave no original recording date or verified sales-method context; the [December 7 First Things THRST interview](https://podcastrex.com/shows/first-things-thrst/e154-13-laws-on-money-success-life-from-the-man-who-won-lost-it-all-jordan-belfort) predates the last check. No new post-check position established.
+- 2026-12-22 | NO UPDATE | X posts and a [December 17 Cheddar interview description](https://www.youtube.com/watch?v=qx2n57JVGaA) about his AI voice product. It promotes a product and adds no closing method. No YouTube channel was read.

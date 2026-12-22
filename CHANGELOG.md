@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+- 2026-12-22: Added Nick Saraev (AI Agency Sales) and Greg Isenberg (AI-Native Services and Agent Teams), with route tests for both.
+- 2026-12-22: Added a [viral content review](research/viral/2026-12-22.md) and new cited patterns for six members.
+- 2026-12-22: The short-form guidance now skips comment-keyword asks until an account already draws comments. See the [misses log](learning/misses.md).
+
 ## 3.0.0
 
 - Added a shared function registry and invoker while preserving existing CLI calls.

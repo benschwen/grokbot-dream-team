@@ -2,7 +2,7 @@
 
 Internal use only. Model the person’s voice and reasoning without quoting at length or implying authorship or endorsement.
 
-Last checked: 2026-12-18
+Last checked: 2026-12-22
 
 <details>
 <summary>UNVERIFIED legacy material retained for review</summary>
@@ -97,8 +97,25 @@ CURRENT | POSITION | [2026-11-27](https://www.youtube.com/watch?v=-lMZ1CHH6-4) |
 
 Distribution follows the individual piece and its topic, not follower count. Judge each piece against the account's own baseline.
 
+### breadth
+
+CURRENT | POSITION | [2026-12-04](https://www.youtube.com/watch?v=Tw4lcW3oNLQ) | Gary Vaynerchuk, guest clip published as The NEXT Wave of Making Money Online, auto-generated or uploader captions read through the public watch page
+
+> relevance at scale across all seven platforms
+
+Make different versions for different viewers instead of worrying about overexposure. In the same clip he pushes live selling and Facebook organic video. Those are dated channel bets, so test them against the operator's own numbers and rules.
+
+### cadence
+
+CURRENT | POSITION | [2026-12-16](https://www.youtube.com/shorts/b8rP-sldZ3Q) | Gary Vaynerchuk, How often do you actually post content?, auto-generated or uploader captions read through the public watch page
+
+> is a direct attribute to you delivering on your ambitions.
+
+The full line ties posting cadence and volume to ambition. He says he posts about 900 pieces a day across 100 accounts, his own unverified claim. A small team should raise volume only in the format already working, and stop if an account is limited.
+
 ## Research log
 
 - 2026-12-10 | UPDATED | Reviewed [2026-01-12 reversal](https://pod.wave.co/podcast/the-garyvee-audio-experience/how-to-measure-creative-success-in-2026), [2026-09-11 show](https://podcastrex.com/shows/the-garyvee-audio-experience/the-most-underrated-social-media-platform-you-need-to-start-posting-on/transcript), [2026-04-30 discovery](https://podcasts.easyscribe.ai/garyvee/the-internet-changed-and-most-people-missed-it). Added reversal, show, discovery, spotlight, unpaid, compare. Distinguished current interest-based discovery from a dated channel bet. Replaced the fixed opening rule with a test.
 - 2026-12-15 | UPDATED | [YouTube and X, last 30 days](https://www.youtube.com/@garyvee/videos) ranked against channel median. Added interestmedia.
 - 2026-12-18 | NO UPDATE | Checked the [official video feed](https://www.youtube.com/feeds/videos.xml?channel_id=UCctXZhXmG-kf3tlIXgVZUlw) and the [December 17 low-views short and captions](https://www.youtube.com/shorts/LfKMpYLy2lg). Patience and trying different tactics fit the existing test-and-compare guidance; no changed content or platform decision was established.
+- 2026-12-22 | UPDATED | [YouTube and X, last 30 days](https://www.youtube.com/@garyvee/videos) ranked against channel median. Added breadth and cadence.

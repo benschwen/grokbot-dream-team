@@ -34,3 +34,8 @@ Internal model only. Never sign, post or send as Gary Vaynerchuk or imply endors
 - Camera-shy operators can start with written long-form. [Substack talk, 2026-11-20](https://www.youtube.com/watch?v=hk9wTQAWhFY), about 3.7x.
 - Screen-record a real prompt you use. [22s Short, 2026-12-11](https://www.youtube.com/shorts/rQaJ0BQoecY), about 5.5x his Shorts median.
 - A hyper-specific local tactic drew bookmarks: [X post, 2026-12-10](https://x.com/garyvee/status/2131011052288487568), about 4.8x median likes.
+
+### Field patterns, 2026-12-22
+
+- Make versions for different viewers of the same idea. See [breadth](RESEARCH.md#breadth). [Clip, 2026-12-04](https://www.youtube.com/watch?v=Tw4lcW3oNLQ), about 9x his median.
+- Raise [cadence](RESEARCH.md#cadence) only in a format that already works, and slow down when a platform limits the account.
