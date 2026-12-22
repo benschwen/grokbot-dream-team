@@ -5,7 +5,7 @@
   "taskTypes": ["content"],
   "lead": "garyvee",
   "stages": ["content", "strategy"],
-  "members": ["garyvee", "godin"],
+  "members": ["garyvee", "godin", "maverick"],
   "signals": ["content", "organic", "linkedin", "youtube", "jab", "social", "content calendar"],
   "steps": [
     "Where does this buyer already pay attention, and is that attention still cheap to earn?",

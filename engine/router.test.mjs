@@ -13,7 +13,7 @@ function desk(task, overlay = emptyOverlay()) {
 test("cold-start routes keep their playbook, lead and full working order", () => {
   for (const [task, book, lead, order] of [
     ["Nobody answers when leads call", "followup", "cardone", ["kennedy", "belfort", "cardone"]],
-    ["Write a short-form video script for a roofing company", "short-form", "garyvee", ["garyvee", "godin", "brunson"]],
+    ["Write a short-form video script for a roofing company", "short-form", "garyvee", ["garyvee", "godin", "brunson", "maverick"]],
     ["They say we're too expensive", "pricing", "hormozi", ["michalowicz", "hormozi", "kennedy"]],
   ]) {
     const result = desk(task);
