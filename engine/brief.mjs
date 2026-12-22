@@ -1,6 +1,15 @@
 // @ts-nocheck
 
 const ARTIFACTS = {
+  bartlett(task) {
+    return [
+      "FOUNDER INTERVIEW",
+      `Listener decision to clarify: ${task}`,
+      "Open on the choice the guest faced. What was at risk?",
+      "If the answer is abstract, ask for the first action. If it sounds universal, ask where it failed.",
+      "Keep speaker, timestamp, evidence and exception together. Never invent a guest answer.",
+    ];
+  },
   torres(task) {
     return [
       "DISCOVERY INTERVIEW",

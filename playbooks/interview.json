@@ -1,0 +1,18 @@
+{
+  "id": "interview",
+  "title": "Plan a founder interview",
+  "label": "Podcast interview",
+  "taskTypes": ["interview"],
+  "lead": "bartlett",
+  "leadFirst": true,
+  "stages": ["content"],
+  "members": ["bartlett", "godin", "garyvee"],
+  "signals": ["diary of a ceo", "doac", "steven bartlett", "founder interview", "podcast interview", "podcast guest", "podcast questions"],
+  "steps": [
+    "Name the listener and one decision that an honest answer could change.",
+    "Open on the guest's choice. Branch on their answer and unpack a term in their own words.",
+    "Ask when the advice fails. Separate the host's premise from the guest's claim and identify what still needs checking.",
+    "Select a self-contained exchange with its caveat. Never script a guest's testimony."
+  ],
+  "produces": ["Opening question", "Two conditional probes", "Claim and verification list", "Clip with speaker, context and limit"]
+}

@@ -67,3 +67,5 @@ For [new pricing](RESEARCH.md#launch), split buyers by segment. For [an existing
 - Ask why the business cannot do more of what already works. The first honest reason is the constraint; with nothing measured, fix measurement first. See [morefirst](RESEARCH.md#morefirst). [Video, 2026-12-14](https://www.youtube.com/watch?v=tHSsOquoU5U), about 1.7x his median.
 - Read retained revenue before buying demand. See [leakfirst](RESEARCH.md#leakfirst).
 - For AI spending, name the constraint each tool relieves. See [busyai](RESEARCH.md#busyai).
+
+- For AI offers, [lead with the buyer's outcome](RESEARCH.md#selloutcome) while keeping material disclosures.

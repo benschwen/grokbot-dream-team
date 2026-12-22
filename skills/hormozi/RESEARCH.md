@@ -253,6 +253,14 @@ CURRENT | POSITION | [2026-12-06](https://www.youtube.com/watch?v=Lrew77330hc) |
 
 A test for tool spending: name the constraint the tool relieves. If nobody can, the work was not the constraint. Early learning time is a fair exception when it has an end date.
 
+### selloutcome
+
+CURRENT | POSITION | [2026-07-20](https://www.youtube.com/watch?v=HwmwyBgzj8c) | Alex Hormozi answering Steven Bartlett on The Diary Of A CEO. Podcast audio 04:16 to 04:36, [publisher transcript](https://rss.flightcast.com/transcripts/01KXQ966BYYBG6CYJQCK9Y59JE.vtt). Publication date, historical backfill.
+
+> advertise the thing that your customer cares about
+
+For an AI-enabled offer, test the buyer's desired outcome as the headline. Founder enthusiasm alone tells us little about buyer demand. If the technology is a purchase criterion, explain it. Preserve material AI disclosures. This complements [busyai](#busyai), which tests internal spending.
+
 ## Research log
 
 - 2026-12-10 | UPDATED | Checked [interview](https://singjupost.com/transcript-of-alex-hormozi-interview-the-diary-of-a-ceo-jul-20-2026/), [courses](https://www.acquisition.com/training), [November talk](https://moderncreator.app/2026-11-29-alex-hormozi-unfortunately-business-really-is-this-simple) and [December episode notes](https://podcasts.apple.com/ch/podcast/unfortunately-business-really-is-this-simple/id1254720112?i=1000805435874&l=en-GB). Added math through portfolio. Separated launch from conversion, corrected sequence and valuation, and quarantined unresolved legacy material. No reversal by the speaker established.
@@ -261,3 +269,5 @@ A test for tool spending: name the constraint the tool relieves. If nobody can, 
 - 2026-12-15 | UPDATED | [YouTube and X, last 30 days](https://www.youtube.com/@AlexHormozi/videos) ranked by views against channel median. Added speedrule, deconstrain, pods.
 - 2026-12-18 | UPDATED | Checked the [official video feed](https://www.youtube.com/feeds/videos.xml?channel_id=UCUyDOdBWhC1MCxEjC46d-zw) and inspected the [December 18 mystery-cup short and captions](https://www.youtube.com/shorts/hSDW6bF7N5U); the [iteration short](https://www.youtube.com/shorts/hh9O980KjqA) repeated the earlier speed position. Added behavior for observed buying versus stated reaction, with its single-example limit.
 - 2026-12-22 | UPDATED | [YouTube and X, last 30 days](https://www.youtube.com/@AlexHormozi/videos) ranked against channel median. Added morefirst, leakfirst, busyai. YouTube comments could not be read.
+
+- 2026-12-22 | UPDATED | Backfilled [Bartlett interview](https://www.youtube.com/watch?v=HwmwyBgzj8c), verified in the show audio. Added selloutcome. No change to busyai.
