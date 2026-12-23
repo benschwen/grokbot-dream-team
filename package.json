@@ -8,6 +8,8 @@
   },
   "scripts": {
     "test": "node --test",
+    "docs:sync": "node scripts/sync-docs.mjs",
+    "docs:check": "node scripts/sync-docs.mjs --check",
     "benchmark:learning": "node scripts/benchmark-learning.mjs",
     "research:diary": "node scripts/diary.mjs",
     "learn:daily": "sh scripts/daily-learning.sh",
