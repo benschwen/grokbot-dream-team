@@ -25,9 +25,10 @@ The [archive](https://rss2.flightcast.com/xmsftuzjjykcmqwolaqn6mdn) returned 925
 These are research questions, not statements about the guests' positions.
 
 - **Codie Sanchez** from the [2025-08-07 panel](https://podcasts.apple.com/mt/podcast/money-making-experts-this-3-step-offer-formula-makes/id1291423644?i=1000721000330). Is there a repeatable buy-versus-build decision beyond the desk's cash allocation work?
-- **Chris Koerner** from the [2026-12-21 episode](https://rss.flightcast.com/transcripts/01MA09227WSVH0KMER20RENNHW.vtt). Can he narrow a local service idea to a first paid field test that Isenberg and Torres would miss?
 
 ## Admitted after review | 2026-12-22
+
+**Chris Koerner** owns the choice of territory and adjacent buyer for a first paid local job. See [evidence and limits](../skills/koerner/RESEARCH.md). At `2d3c0a9`, “Which city should we test first for a stump grinding business?” entered general diagnosis. Koerner now leads the field test with Torres checking past behavior. Existing local search visibility stays with Godin. Isenberg handles recurring AI services. The [2026-12-21 panel](https://www.youtube.com/watch?v=xxu6uc6Xxdc) now matches both Priestley and Koerner.
 
 **Daniel Priestley** owns the decision to invite a paid pilot after comparing qualified interest with real delivery capacity. See [evidence and limits](../skills/priestley/RESEARCH.md). Torres tests whether the customer problem is real. Hormozi structures the offer and checks payment. Priestley's handoff includes the segment, observation window and threshold for a viable batch.
 

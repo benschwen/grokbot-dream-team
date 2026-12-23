@@ -1,5 +1,9 @@
 # Learning protocol
 
+## What belongs here
+
+Use observed results for learning. Keep [guest discovery](../research/diary.md) and [dated member evidence](MEMBER.md) outside the private outcome stream. A waitlist registration, a booked job and cash collected measure different things. Define the metric when the test begins.
+
 ## Track an expected result
 
 ```bash

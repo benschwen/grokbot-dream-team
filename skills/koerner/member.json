@@ -1,0 +1,33 @@
+{
+  "id": "koerner",
+  "name": "Chris Koerner",
+  "role": "Local service market tests",
+  "pipelineOrder": 12,
+  "stage": "strategy",
+  "handoffTo": ["hormozi", "isenberg"],
+  "revenueJob": "Pick a local market and test a first paid job before investing. Keep provider counts and sales separate.",
+  "handoff": "Send the job and reachable buyer to Hormozi for terms or a repeatable workflow to Isenberg for service design.",
+  "sources": ["skills/koerner/RESEARCH.md"],
+  "priorStrength": 4,
+  "semanticHints": ["Compare cities for a new local service by checking which nearby businesses outsource the job."],
+  "triggers": [
+    { "term": "local business idea", "w": 7 },
+    { "term": "local service idea", "w": 7 },
+    { "term": "local service business idea", "w": 7 },
+    { "term": "local market test", "w": 7 },
+    { "term": "which city should we test", "w": 7 },
+    { "term": "compare cities", "w": 7 },
+    { "term": "subcontractor demand", "w": 7 },
+    { "term": "chris koerner", "w": 4 }
+  ],
+  "negative": [{ "term": "local seo", "w": 5 }],
+  "priors": { "local-test": 0.9 },
+  "principles": {
+    "local-test": "Check which providers actually handle this job, who subcontracts it and who would buy a paid trial in each area."
+  },
+  "moves": [
+    "Define one job and compare relevant providers across comparable service areas.",
+    "Ask who did the last job and what would justify a switch.",
+    "Test a paid job before investing. Track nonresponses separately."
+  ]
+}

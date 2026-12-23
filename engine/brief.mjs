@@ -1,6 +1,15 @@
 // @ts-nocheck
 
 const ARTIFACTS = {
+  koerner(task) {
+    return [
+      "LOCAL MARKET TEST",
+      `Job and territory: ${task}`,
+      "Compare like areas. Count relevant providers, replies and outsourcing separately.",
+      "Who handled the last job? What would make a buyer try a different provider?",
+      "Specify a deliverable paid trial, travel cost, owner and stop date. Mark missing evidence UNKNOWN.",
+    ];
+  },
   priestley(task) {
     return [
       "PRELAUNCH DEMAND TEST",

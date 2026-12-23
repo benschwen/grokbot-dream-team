@@ -10,6 +10,10 @@ The pass fetches `origin/main`, creates a temporary worktree, and scans seven pu
 
 Use `node cli.mjs report` and `node cli.mjs rules list` to review private learning. For lower-confidence edits use `rules accept <id>` or `rules dismiss <id>` on a review branch. Publish the output of `export --public` with approved source changes. Keep the private database, raw JSONL, and snapshots outside the public commit.
 
+## Member research is separate
+
+The daily script does not run the [Diary feed review](../research/diary.md) or maintain member evidence. Use the weekly research checklist in [MEMBER.md](MEMBER.md). A guest mention or a public claim is never an observed customer outcome.
+
 ## Review signals
 
 ```bash

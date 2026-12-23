@@ -1,0 +1,18 @@
+{
+  "id": "local-test",
+  "title": "Test a local service market",
+  "label": "Local market test",
+  "taskTypes": ["local-test"],
+  "lead": "koerner",
+  "leadFirst": true,
+  "stages": ["strategy"],
+  "members": ["koerner", "torres"],
+  "signals": ["local business idea", "local service idea", "local service business idea", "local market test", "which city should we test", "compare cities", "subcontractor demand"],
+  "steps": [
+    "Pick comparable service areas and remove irrelevant providers and duplicates.",
+    "Ask a prospective buyer how the last job was fulfilled. Separate missed calls from explicit answers.",
+    "Choose a site or state the missing evidence. Price one job with a real delivery path and a stopping rule.",
+    "Record the order, cash collected and direct costs separately. Never impersonate a customer."
+  ],
+  "produces": ["Area comparison", "Buyer question", "Paid trial and stop condition"]
+}
