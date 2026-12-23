@@ -20,7 +20,9 @@ Then edit the three files it creates. The field list, priors, and the playbook k
 
 ```bash
 node cli.mjs member check
-node cli.mjs route "a task this person should win"
+node cli.mjs route "a task this person should win" --explain
+npm run docs:sync
+npm run docs:check
 node --test
 ```
 
@@ -87,6 +89,12 @@ node --test
 ```
 
 Add a test when you change who gets a job, what a loss does to the next route, or what the ethics rail refuses. The existing tests in `engine/router.test.mjs` lock the cold-start leads (offer → Hormozi, short-form → GaryVee, and the rest). Do not "fix" those by weakening them.
+
+## Documentation before merging
+
+Run `npm run docs:sync` after changes to names, roles, work order, playbooks or diagnostic settings. Commit the generated sections in [README](README.md) and [the offline prompt](entry/SYSTEM.md) with the change. Edit their source data instead of changing the text between the catalog markers. The test suite runs the read-only drift check.
+
+Review new files, commands, flags and setup steps against [bot instructions](GROKBOT.md), [installation](SETUP-FOR-GROKBOT.md), [calling conventions](protocol/CALLING.md), [member guidance](protocol/MEMBER.md) and the [changelog](CHANGELOG.md). Update the relevant research or demo guide when its workflow changes. Keep dated snapshots intact. Check links and run the documented examples against an isolated data home.
 
 ## Pull requests
 

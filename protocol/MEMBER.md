@@ -6,9 +6,11 @@ A member is a directory. The router reads it. You do not register them anywhere 
 node cli.mjs member new ogilvy --name "David Ogilvy" --role "Advertising"
 ```
 
-That copies `skills/_template/` to `skills/ogilvy/` and fills the name, id, and role. Then you edit.
+That copies `skills/_template/` to `skills/ogilvy/` and fills the name, id, and role. Then edit the card, procedure and evidence ledger. After changing the catalog, refresh the documentation before testing.
 
 ```bash
+npm run docs:sync
+npm run docs:check
 node cli.mjs member check
 node cli.mjs route "Write a headline for a magazine ad"
 ```
@@ -46,7 +48,7 @@ The router can add a declared specialist with little evidence to a route as an e
 
 This is the procedure the agent opens only after selection. Write for action. Identify the decision, when to defer, the diagnostic question, competing moves, the evidence that reverses the choice, the refusal, output, measure and handoff. Keep biography, quotes, history and research logs out. Use the [template](../skills/_template/SKILL.md).
 
-Use one `## At the board` section for internal voice and current positions. Fit it in about 100 words. Distill cadence and reasoning into instructions. Show what the member would challenge and what would change the answer. Link each cue to a record with `[label](RESEARCH.md#slug)`. Use UNKNOWN for an unsupported voice or stance. Do not invent a signature phrase. Ordinary skill sections inform search. This section and its subheadings are excluded from retrieval, so weekly updates here do not change routing.
+Use one `## At the board` section for internal voice and current positions. Fit it in about 100 words. Distill cadence and reasoning into instructions. Show what the member would challenge and what would change the answer. Use a relative link from each cue to its evidence heading, as in [Koerner’s board](../skills/koerner/SKILL.md#at-the-board). Use UNKNOWN for an unsupported voice or stance. Do not invent a signature phrase. Ordinary skill sections inform search. This section and its subheadings are excluded from retrieval, so weekly updates here do not change routing.
 
 Model members freely in internal debate. Separate the simulated discussion from anything meant for a customer. Use the actual sender's identity. Never sign, post or send as a member, attribute a draft to them or imply endorsement. [Ethics rule 6](ETHICS.md) governs every member.
 
@@ -96,8 +98,12 @@ To give them a job that does not exist yet, add `playbooks/<id>.json`. See [CONT
 
 ## Check
 
+Review the generated [README](../README.md) and [offline roster](../entry/SYSTEM.md). Add the decision, a neighboring task that must retain its lead and a worksheet test where appropriate. A custom worksheet belongs in `engine/brief.mjs`. Without it the brief uses the card's moves.
+
 ```bash
 node cli.mjs member check
+node cli.mjs embed reindex
+npm run docs:check
 node --test
 ```
 

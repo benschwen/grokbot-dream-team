@@ -1,5 +1,9 @@
 # Member migration and research checks
 
+For the current roster see the [generated catalog](README.md). New additions use [the member contract](protocol/MEMBER.md), [guest review](research/diary.md) and [pre-merge documentation checks](CONTRIBUTING.md#documentation-before-merging). The following counts, route captures and test results describe historical checkpoints.
+
+## Original pilot and rollout
+
 Checked 2026-12-10. The [member contract](protocol/MEMBER.md) defines the file format and the weekly routine. [Hormozi’s skill](skills/hormozi/SKILL.md) and [evidence ledger](skills/hormozi/RESEARCH.md) are the worked example. All 15 members now have dated evidence and a compact board section. See the [rollout](#rollout-to-the-other-14-members) and [routing diff](research/2026-12-10-member-rollout.diff).
 
 ## What changed and why
