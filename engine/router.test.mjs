@@ -206,3 +206,18 @@ test("Bartlett leads a Priestley interview even with the abbreviated show name",
   assert.deepEqual(desk("Diary of a CEO with Daniel Priestley and Alex Hormozi").ordered,
     ["bartlett", "priestley", "hormozi"]);
 });
+
+test("Koerner tests a territory without taking over SEO, discovery or waitlists", () => {
+  const task = "Which city should we test first for a stump grinding business?";
+  const decision = desk(task);
+  assert.equal(decision.playbook.id, "local-test");
+  assert.equal(decision.primary, "koerner");
+  assert.deepEqual(decision.ordered, ["koerner", "torres"]);
+  assert.equal(composeBrief(catalog, decision, task).sections[0].artifact[0], "LOCAL MARKET TEST");
+  assert.equal(desk("Validate a local service business idea").primary, "koerner");
+  assert.equal(desk("Improve local SEO").primary, "godin");
+  assert.equal(desk("Plan a customer interview").primary, "torres");
+  assert.equal(desk("Should we open a waitlist?").primary, "priestley");
+  assert.deepEqual(desk("DOAC with Chris Koerner and Daniel Priestley").ordered,
+    ["bartlett", "koerner", "priestley"]);
+});

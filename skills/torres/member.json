@@ -43,12 +43,14 @@
     }
   ],
   "priors": {
+    "local-test": 0.38,
     "discovery": 0.95,
     "positioning": 0.55,
     "offer": 0.45,
     "retention": 0.48
   },
   "principles": {
+    "local-test": "Reconstruct the last outsourced job and ask what prompted the buyer to switch providers.",
     "discovery": "Start with a business outcome. Collect specific stories about past behavior, map customer opportunities, and test the riskiest assumptions.",
     "trend-research": "Test whether the apparent trend corresponds to a real buyer problem before building a solution."
   },
