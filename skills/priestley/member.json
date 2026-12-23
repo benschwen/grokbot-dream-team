@@ -1,0 +1,32 @@
+{
+  "id": "priestley",
+  "name": "Daniel Priestley",
+  "role": "Prelaunch demand and waitlists",
+  "pipelineOrder": 15,
+  "stage": "strategy",
+  "handoffTo": ["hormozi", "brunson"],
+  "revenueJob": "Decide whether qualified interest justifies a paid pilot within real delivery capacity. Never count a waitlist as revenue.",
+  "handoff": "Hormozi gets the paid test and buyer objections. Brunson gets the permissioned invitation and actual availability.",
+  "sources": ["skills/priestley/RESEARCH.md"],
+  "priorStrength": 4,
+  "semanticHints": ["Compare two launch ideas with a waiting list before committing to production."],
+  "triggers": [
+    { "term": "waitlist", "w": 8 },
+    { "term": "waiting list", "w": 8 },
+    { "term": "oversubscribed", "w": 8 },
+    { "term": "prelaunch demand", "w": 7 },
+    { "term": "pre-launch demand", "w": 7 },
+    { "term": "test demand before", "w": 7 },
+    { "term": "daniel priestley", "w": 4 }
+  ],
+  "negative": [{ "term": "customer interview", "w": 5 }],
+  "priors": { "prelaunch": 0.9 },
+  "principles": {
+    "prelaunch": "Compare qualified signals with actual capacity over the same window, then test paid commitment before expanding."
+  },
+  "moves": [
+    "Define the outcome, segment and available delivery slots.",
+    "Invite an explicit signal of interest and group replies by obstacle and budget.",
+    "Set a paid pilot threshold and decision date. Record cash separately."
+  ]
+}
