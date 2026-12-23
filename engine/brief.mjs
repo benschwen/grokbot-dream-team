@@ -1,6 +1,15 @@
 // @ts-nocheck
 
 const ARTIFACTS = {
+  priestley(task) {
+    return [
+      "PRELAUNCH DEMAND TEST",
+      `Release decision: ${task}`,
+      "Who wants which outcome by when? Verify available slots after existing commitments.",
+      "Write a permission-based interest invitation. Compare qualified opt-ins per eligible visitor by segment.",
+      "Set the smallest viable paid batch and review date. Separate opt-ins, orders, cash received and satisfaction.",
+    ];
+  },
   bartlett(task) {
     return [
       "FOUNDER INTERVIEW",

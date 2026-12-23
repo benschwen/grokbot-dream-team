@@ -185,3 +185,24 @@ test("interviews include named guests without redirecting customer discovery", (
   assert.deepEqual(desk("Prepare podcast questions for a founder").ordered, ["bartlett", "godin"]);
   assert.equal(desk("Plan a customer interview").primary, "torres");
 });
+
+test("Priestley qualifies a release while discovery and pricing keep their leads", () => {
+  const task = "Should we open a waitlist before launching our next cohort?";
+  const decision = desk(task);
+  assert.equal(decision.playbook.id, "prelaunch");
+  assert.equal(decision.primary, "priestley");
+  assert.deepEqual(decision.ordered, ["priestley", "hormozi"]);
+  const brief = composeBrief(catalog, decision, task);
+  assert.equal(brief.sections[0].artifact[0], "PRELAUNCH DEMAND TEST");
+  assert.equal(desk("How do we test demand before we build?").primary, "priestley");
+  assert.equal(desk("Plan a customer interview").primary, "torres");
+  assert.equal(desk("Should I change my offer or pricing?").primary, "hormozi");
+});
+
+test("Bartlett leads a Priestley interview even with the abbreviated show name", () => {
+  const decision = desk("DOAC with Daniel Priestley");
+  assert.equal(decision.primary, "bartlett");
+  assert.deepEqual(decision.ordered, ["bartlett", "priestley"]);
+  assert.deepEqual(desk("Diary of a CEO with Daniel Priestley and Alex Hormozi").ordered,
+    ["bartlett", "priestley", "hormozi"]);
+});

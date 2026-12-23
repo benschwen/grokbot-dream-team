@@ -28,6 +28,7 @@
   ],
   "negative": [],
   "priors": {
+    "prelaunch": 0.35,
     "offer": 0.95,
     "pricing": 0.95,
     "retention": 0.72,
@@ -38,6 +39,7 @@
     "direct": 0.42
   },
   "principles": {
+    "prelaunch": "Test a real paid pilot with qualified buyers before increasing delivery capacity.",
     "offer": "Score the value equation and attack the worst number. Stack a vehicle for every obstacle. Guarantee only what you can honor.",
     "pricing": "Price the outcome and the proof you have, not your hours. If likelihood is unproven, fix proof before you raise price.",
     "retention": "Continuity is a problem that actually repeats. It is not a vague retainer.",

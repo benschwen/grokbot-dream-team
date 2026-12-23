@@ -1,0 +1,18 @@
+{
+  "id": "prelaunch",
+  "title": "Test demand before a release",
+  "label": "Prelaunch demand",
+  "taskTypes": ["prelaunch"],
+  "lead": "priestley",
+  "leadFirst": true,
+  "stages": ["strategy", "offer"],
+  "members": ["priestley", "hormozi"],
+  "signals": ["waitlist", "waiting list", "oversubscribed", "prelaunch demand", "pre-launch demand", "test demand before"],
+  "steps": [
+    "Name one buyer outcome, the invitation channel and a release window. Verify the delivery limit before advertising a cap.",
+    "Set a qualification rule and review date in advance. Compare distinct qualified opt-ins against comparable exposure.",
+    "State what is available today and get permission for the next contact. No fake checkout or false scarcity.",
+    "Choose a real paid pilot, another test or a pause. Keep stated interest, paid orders and cash received separate."
+  ],
+  "produces": ["Honest invitation", "Segment comparison", "Capacity and paid threshold", "Decision and review date"]
+}

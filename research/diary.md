@@ -24,6 +24,11 @@ The [archive](https://rss2.flightcast.com/xmsftuzjjykcmqwolaqn6mdn) returned 925
 
 These are research questions, not statements about the guests' positions.
 
-- **Daniel Priestley** appeared in the [2025-08-07 Hormozi panel](https://podcasts.apple.com/mt/podcast/money-making-experts-this-3-step-offer-formula-makes/id1291423644?i=1000721000330) and the [2026-12-21 conversation with Chris Koerner](https://www.youtube.com/watch?v=xxu6uc6Xxdc). Can he help decide when demand justifies a waiting list before a launch? Compare with Hormozi and Torres.
 - **Codie Sanchez** from the [2025-08-07 panel](https://podcasts.apple.com/mt/podcast/money-making-experts-this-3-step-offer-formula-makes/id1291423644?i=1000721000330). Is there a repeatable buy-versus-build decision beyond the desk's cash allocation work?
 - **Chris Koerner** from the [2026-12-21 episode](https://rss.flightcast.com/transcripts/01MA09227WSVH0KMER20RENNHW.vtt). Can he narrow a local service idea to a first paid field test that Isenberg and Torres would miss?
+
+## Admitted after review | 2026-12-22
+
+**Daniel Priestley** owns the decision to invite a paid pilot after comparing qualified interest with real delivery capacity. See [evidence and limits](../skills/priestley/RESEARCH.md). Torres tests whether the customer problem is real. Hormozi structures the offer and checks payment. Priestley's handoff includes the segment, observation window and threshold for a viable batch.
+
+At `2aa22f2` the cold-start question “Should we open a waitlist before launching our next cohort?” returned a five-person diagnosis led by Goldratt. The prelaunch playbook routes that question to Priestley and Hormozi. A name alone does not activate this playbook, so Bartlett retains the lead on interviews. The [2025-08-07 panel](https://podcasts.apple.com/mt/podcast/money-making-experts-this-3-step-offer-formula-makes/id1291423644?i=1000721000330) now matches both members and keeps Sanchez in the review queue.
