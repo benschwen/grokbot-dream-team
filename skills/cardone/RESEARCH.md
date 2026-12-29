@@ -2,7 +2,7 @@
 
 Internal use only. Model the person’s voice and reasoning without quoting at length or implying authorship or endorsement.
 
-Last checked: 2026-12-22
+Last checked: 2026-12-29
 
 <details>
 <summary>UNVERIFIED legacy material retained for review</summary>
@@ -98,6 +98,14 @@ CURRENT | VOICE | [2026-12-17](https://www.youtube.com/shorts/3OyYiBNO4QI) | Gra
 
 State the business purpose of a call at the start so the other person is not guessing. It does not license pressure, and relationship-led buyers may need more time.
 
+### effectiveprice
+
+CURRENT | VOICE | [2026-12-26](https://www.youtube.com/shorts/Kx6OaIo7Dp0) | Grant Cardone, YouTube Short, 95% Leased. Only 89% Occupied., public transcript
+
+> they're offering that eight week concession
+
+He questions a listed rent after hearing that tenants receive free months. The wording comes from automatic captions. Desk adaptation: compare actual collected amounts after discounts.
+
 ## Research log
 
 - 2026-12-10 | UPDATED | Reviewed [2026-06-02 repeat](https://pod.wave.co/podcast/the-mark-moss-show-ca08e1f1-ad81-44f6-ba26-00040e4ece0e/i-asked-grant-cardone-how-hed-get-rich-from-scratch), [2017-08-31 mail](https://www.entrepreneur.com/leadership/follow-up-is-the-sales-superstars-best-weapon/299464), [2014-08-29 owner](https://www.entrepreneur.com/science-technology/your-survival-depends-on-following-up-on-internet-leads/236916). Added repeat, mail, system, owner, plan, personal. The 2026 exchange supports process discipline. The older example supplies scheduling detail. No universal cadence, conversion rate or channel permission was inferred.
@@ -105,3 +113,4 @@ State the business purpose of a call at the start so the other person is not gue
 - 2026-12-15 | NO UPDATE | [YouTube and X, last 30 days](https://www.youtube.com/@GrantCardone/videos) ranked against median. Field patterns noted in SKILL; no new quoted evidence.
 - 2026-12-18 | NO UPDATE | Checked the [official video feed](https://www.youtube.com/feeds/videos.xml?channel_id=UCdlNK1xcy-Sn8liq7feNxWw). The sales [7-step stream](https://www.youtube.com/watch?v=McHCVDH28-U) was scheduled for December 19, so its description cannot establish what Cardone said. Other recent clips concerned real estate; no verified new sales follow-up method found.
 - 2026-12-22 | UPDATED | [YouTube and X, last 30 days](https://www.youtube.com/@GrantCardone/videos) ranked against channel median. Added transact. The best long-form piece was a [live deal review](https://www.youtube.com/watch?v=_UOMe6o_BTw); his most-liked X posts were about Bitcoin and carry no sales method.
+- 2026-12-29 | UPDATED | [YouTube](https://www.youtube.com/@GrantCardone/videos) and [X](https://x.com/GrantCardone) for the last 30 days. Added effectiveprice.

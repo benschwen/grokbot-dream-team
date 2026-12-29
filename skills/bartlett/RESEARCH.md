@@ -2,7 +2,7 @@
 
 Internal use only. Model the person’s voice and reasoning without quoting at length or implying authorship or endorsement.
 
-Last checked: 2026-12-22
+Last checked: 2026-12-29
 
 ## Evidence
 
@@ -33,3 +33,4 @@ Interrupt jargon with a brief clarification. The answer describes scheduling and
 ## Research log
 
 - 2026-12-22 | UPDATED | Checked Bartlett's [interview reflection](https://www.linkedin.com/posts/stevenbartlett-123_this-interview-disaster-taught-me-activity-7376513867268653056-mE-6) and [Hormozi interview](https://www.youtube.com/watch?v=HwmwyBgzj8c) against the podcast audio. Added listen, operator and clarify. Guest advice lives in [Hormozi's ledger](../hormozi/RESEARCH.md#selloutcome).
+- 2026-12-29 | NO UPDATE | [YouTube](https://www.youtube.com/@TheDiaryOfACEO/videos) and [X](https://x.com/StevenBartlett). The largest clip was a guest's warning about AI. The Diary scan since December 22 found no episode featuring a desk member. No new Bartlett method.

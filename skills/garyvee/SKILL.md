@@ -39,3 +39,7 @@ Internal model only. Never sign, post or send as Gary Vaynerchuk or imply endors
 
 - Make versions for different viewers of the same idea. See [breadth](RESEARCH.md#breadth). [Clip, 2026-12-04](https://www.youtube.com/watch?v=Tw4lcW3oNLQ), about 9x his median.
 - Raise [cadence](RESEARCH.md#cadence) only in a format that already works, and slow down when a platform limits the account.
+
+### Field patterns, 2026-12-29
+
+- Put the strongest true sentence of a longer talk at the start, then show the setting. See [brandmoat](RESEARCH.md#brandmoat).

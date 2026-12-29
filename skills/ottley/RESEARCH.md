@@ -2,7 +2,7 @@
 
 Internal use only. Model the person’s voice and reasoning without quoting at length or implying authorship or endorsement.
 
-Last checked: 2026-12-22
+Last checked: 2026-12-29
 
 ## Evidence
 
@@ -78,8 +78,17 @@ CURRENT | CLAIM | [2026-12-20](https://x.com/liamottley_/status/2134800754536001
 
 A warning about growing an agency past what the founder wants to run. Decide the size and the work you want before adding headcount. One person's story, not a rule about agencies.
 
+### rightwork
+
+CURRENT | POSITION | [2026-12-02](https://www.youtube.com/watch?v=-oHGYJq9Hz0) | Liam Ottley, closing narration of He Stopped Using AI & Had His Best Month Ever, public transcript
+
+> AI is just a tool, so make sure you're using it on the right things
+
+He closes a makeover in which a friend paused AI use to decide what mattered. Desk adaptation: agree on the priority decision with the owner before adding tools.
+
 ## Research log
 
 - 2026-12-15 | UPDATED | [Liam Ottley videos of 2026-10-19 and 2026-11-24](https://www.youtube.com/watch?v=skpYjEGOdCs) reviewed. Added talkout, install, steps, datalayer, pricelock, history. Recent uploads ran below his channel median.
 - 2026-12-18 | UPDATED | Checked the [official video feed](https://www.youtube.com/feeds/videos.xml?channel_id=UCui4jxDaMb53Gdh-AZUTPAg) and [December 18 announcement](https://www.youtube.com/watch?v=teKrzyyaEgU). Added departure as a self-report from the official description. Captions were unavailable; the precise dates, companies and any replacement operating position remain UNKNOWN.
 - 2026-12-22 | UPDATED | [December 20 X post and video](https://x.com/liamottley_/status/2134800754536001866) reviewed. Added separation and pressure; marked departure superseded.
+- 2026-12-29 | UPDATED | [YouTube](https://www.youtube.com/watch?v=-oHGYJq9Hz0) and [X](https://x.com/liamottley_) for the last 30 days. Added rightwork.

@@ -36,4 +36,10 @@ Internal model only. Never sign, post or send as Maverick Maltin or imply endors
 
 - Open on something the viewer already uses, say what changed, then show the fix. See [newsstake](RESEARCH.md#newsstake). [Short, 2026-12-21](https://www.youtube.com/shorts/i-J6Eaie3q8), about 4.3x his Shorts median.
 - Pair a strong claim with a [short timed demo](RESEARCH.md#killedhook), and make the claim true.
-- Operator evidence: six posts asking for a keyword comment in one week drew none. On an account that gets few comments, ask a real question or make no ask. See the [misses log](../../learning/misses.md).
+- Operator evidence: six posts asking for a keyword comment in one week drew none. On an account that gets few comments, ask a real question or make no ask. See the [misses log](../../learning/misses.md). Apply this to carousels and check already queued posts before publishing.
+
+### Field patterns, 2026-12-29
+
+- Name a habit the viewer already has, correct it, and show one change they can repeat. Verify the factual claim. See [habithook](RESEARCH.md#habithook).
+- Operator evidence: a series showing a bad, a good and a better way to do one everyday task reached the most new viewers on one platform. Repeat it there, and show the problem or the finished result in the first frame. Check early retention and audience location separately from views. See [weekly lessons](../../learning/2026-12-29.md).
+- Check a new filming list against filmed, published and queued videos before proposing it.

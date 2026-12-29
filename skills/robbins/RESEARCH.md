@@ -2,7 +2,7 @@
 
 Internal use only. Model the person’s voice and reasoning without quoting at length or implying authorship or endorsement.
 
-Last checked: 2026-12-22
+Last checked: 2026-12-29
 
 <details>
 <summary>UNVERIFIED legacy material retained for review</summary>
@@ -100,3 +100,4 @@ Use the page’s result, purpose and action sequence. The desk adds an owner, da
 - 2026-12-15 | NO UPDATE | [YouTube, last 30 days](https://www.youtube.com/@tonyrobbinslive/videos) checked. Top upload was a personal update; no business evidence added.
 - 2026-12-18 | NO UPDATE | Checked the [official video feed](https://www.youtube.com/feeds/videos.xml?channel_id=UCJLMboBYME_CLEfwsduI0wQ) and searched recent appearances. The [December 18 short](https://www.youtube.com/shorts/b0gFq_LQkis) is a personal message; no new business execution or performance method was verified after the last check.
 - 2026-12-22 | NO UPDATE | [YouTube](https://www.youtube.com/@tonyrobbinslive/videos) and X, last 30 days, ranked against recent medians. The December 4 health update is still the outlier; nothing newer changed a performance method.
+- 2026-12-29 | NO UPDATE | [YouTube](https://www.youtube.com/@tonyrobbinslive/videos) and [X](https://x.com/TonyRobbins). The December 4 health update remains the leading piece. No new business method recorded.

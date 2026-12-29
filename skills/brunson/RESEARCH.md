@@ -2,7 +2,7 @@
 
 Internal use only. Model the person’s voice and reasoning without quoting at length or implying authorship or endorsement.
 
-Last checked: 2026-12-22
+Last checked: 2026-12-29
 
 <details>
 <summary>UNVERIFIED legacy material retained for review</summary>
@@ -118,3 +118,4 @@ In this example he aims for the initial box, bumps and upsell to cover goods, sh
 - 2026-12-15 | NO UPDATE | [YouTube and X, last 30 days](https://www.youtube.com/@RussellBrunson/videos) ranked against median. Field patterns noted in SKILL; no new quoted evidence.
 - 2026-12-18 | UPDATED | Checked the [official Bootstrapped Secrets video feed](https://www.youtube.com/feeds/videos.xml?channel_id=UCTV62GKvsJcxzjHLhReYklg) and the [December 18 launch funnel walkthrough](https://www.youtube.com/watch?v=w24E1rHPinY), also listed by [Podimo](https://podimo.com/en/shows/the-marketing-secrets-show/episode/8cad7fda-4ee0-54ee-8fc3-0779b2837cb2). Added event and recover. The older episode surfaced by search was a November 27 release; no result figures were treated as audited.
 - 2026-12-22 | NO UPDATE | [YouTube](https://www.youtube.com/@RussellBrunson/videos) and X, last 30 days, ranked against recent medians. The top pieces were already recorded on December 15; no newer funnel method outperformed.
+- 2026-12-29 | NO UPDATE | [YouTube](https://www.youtube.com/@RussellBrunson/videos) and [X](https://x.com/russellbrunson). The leading pieces were recorded previously; no new funnel method.

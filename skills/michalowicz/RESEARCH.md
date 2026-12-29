@@ -2,7 +2,7 @@
 
 Internal use only. Model the person’s voice and reasoning without quoting at length or implying authorship or endorsement.
 
-Last checked: 2026-12-22
+Last checked: 2026-12-29
 
 <details>
 <summary>UNVERIFIED legacy material retained for review</summary>
@@ -74,3 +74,4 @@ Use job-level economics to inform pricing and work selection. A bank balance alo
 - 2026-12-15 | NO UPDATE | [YouTube, last 30 days](https://www.youtube.com/@MikeMichalowiczOfficial/videos) checked. No in-window outlier; X returned no posts.
 - 2026-12-18 | NO UPDATE | Checked the [author's blog feed](https://mikemichalowicz.com/feed/) and [official video feed](https://www.youtube.com/feeds/videos.xml?channel_id=UCQuLmwdlNzJXtnBKl5rpnRg). Blog posts listed December 7 or earlier. The [December 16 business-beacon short](https://www.youtube.com/shorts/2eqhnhV1Us4) covers broad prioritization, not a new cash or job-profit method for this role.
 - 2026-12-22 | NO UPDATE | [YouTube](https://www.youtube.com/@MikeMichalowiczOfficial/shorts) only. A few Shorts beat a very small median (about 110 views), too thin to change a method.
+- 2026-12-29 | NO UPDATE | [YouTube Shorts](https://www.youtube.com/@MikeMichalowiczOfficial/shorts) only for discovery. Recent counts remain small; no transcript was read. The checked X account returned no posts.

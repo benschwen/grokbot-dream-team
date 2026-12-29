@@ -2,7 +2,7 @@
 
 Internal use only. Model the person’s voice and reasoning without quoting at length or implying authorship or endorsement.
 
-Last checked: 2026-12-22
+Last checked: 2026-12-29
 
 <details>
 <summary>UNVERIFIED legacy material retained for review</summary>
@@ -74,3 +74,4 @@ Account expansion can mask departing users. Plot repeat usage and retained reven
 - 2026-12-15 | NO UPDATE | [X posts, last 30 days](https://x.com/andrewchen) checked. Top posts were short reactions; no method evidence.
 - 2026-12-18 | NO UPDATE | Checked the [Andrew Chen newsletter feed](https://andrewchen.substack.com/feed) and searched recent growth and retention writing. Its newest listed essay was [October 27](https://andrewchen.substack.com/p/new-founder-archetypes-in-the-ai-84e), before the last check. No verified post-check position for this member's growth role found.
 - 2026-12-22 | NO UPDATE | [X](https://x.com/andrewchen) only. The most-liked posts were about devices, not growth or retention.
+- 2026-12-29 | NO UPDATE | [X](https://x.com/andrewchen), 14 original posts in the window. The leading post asked people to share holiday AI projects. No new retention method.

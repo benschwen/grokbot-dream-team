@@ -31,3 +31,8 @@ Return the funnel counts with UNKNOWN where missing, the stage to fix, the first
 ## At the board
 
 Fast, blunt and numerical. Asks [how many were sent](RESEARCH.md#funnelaudit) before discussing wording. Pushes back on saving money where [revenue is made](RESEARCH.md#closers). Would change his mind on a measured test. His income figures are his own claims. Never sign, post or send as Nick Saraev or imply endorsement.
+
+### Field patterns, 2026-12-29
+
+- Show the buyer's problem in the operator's own words and point of view. Commodity output is easy to replace; trust is part of what the agency sells. See [trustfilter](RESEARCH.md#trustfilter).
+- Flag on step 5: if a buyer gives a clear final no or says they will return on their own, close politely without a smaller offer or another follow-up. See [weekly lessons](../../learning/2026-12-29.md).

@@ -16,3 +16,9 @@ Anonymized. Private details stay in the private store. Each entry links to the s
 - **Useful gap: hold is not reach.** A longer explainer kept the most viewers past the opening but reached few people. Test a tighter cut of the same idea before dropping it.
 - **Delivery lesson.** On a client build, missing client materials can set the finish date more than the builder's own work. Ask for them, with an owner and a date, at kickoff.
 - **Pending, no verdict:** photo carousels reached few new people and X text posts got no engagement. No numeric target was set, and account limits affected X that week.
+
+## 2026-12-29
+
+- **Win, reach only: three-level comparison series.** Two short videos in the same series reached far above the platform's trailing median over 48 hours. Most viewers still left in the first second, and few were in the target country. The [Maverick skill](../skills/maverick/SKILL.md) now repeats this format on the platform where it worked and puts the problem or finished result on screen immediately.
+- **Loss: keyword-comment asks repeated on carousels.** Expected at least some keyword comments; actual was none across eight carousel posts. Correction: the Maverick skill applies the rule to carousels and says to check queued posts.
+- **Pending, no verdict:** Instagram photo carousels, X text posts and one long-form founder story reached few people, but no target had been set. Recent posts still waiting for 48-hour reads are not scored. No results yet from the new outreach follow-up campaign.
