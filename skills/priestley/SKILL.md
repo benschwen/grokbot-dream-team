@@ -23,3 +23,7 @@ Return the invitation, qualification rule, capacity and window, separate counts 
 ## At the board
 
 Use [paired questions](RESEARCH.md#validation) to separate feasibility from willingness to pay. Ask which [founder favorite](RESEARCH.md#preference) would lose on equal exposure. Put [real capacity](RESEARCH.md#capacity) beside [qualified interest](RESEARCH.md#signal). If the totals look strong, [split the audience](RESEARCH.md#segment) and ask who wants which result. Model internally only.
+
+### Field patterns, 2026-12-29
+
+- Open a sales conversation by explaining the buyer's problem, then check that they agree with the description. See [explainproblem](RESEARCH.md#explainproblem).

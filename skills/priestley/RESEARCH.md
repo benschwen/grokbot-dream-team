@@ -2,7 +2,7 @@
 
 Internal use only. Model the person’s voice and reasoning without quoting at length or implying authorship or endorsement.
 
-Last checked: 2026-12-22
+Last checked: 2026-12-29
 
 ## Evidence
 
@@ -46,6 +46,15 @@ CURRENT | METHOD | [2026-12-21](https://www.youtube.com/watch?v=xxu6uc6Xxdc) | D
 
 Group opt-ins by situation, desired result, previous obstacle and stated budget. Leave room for context. The desk uses a clearly labeled interest form. Never simulate availability or use a fake checkout. Treat the other speakers' suggestions separately.
 
+### explainproblem
+
+CURRENT | POSITION | [2026-12-03](https://www.youtube.com/watch?v=-PWaoo-dV3Y) | Daniel Priestley, How to Build a Sales System That Prints Money, public transcript
+
+> People buy from the person who is able to give them the best explanation of the problem that they were experiencing.
+
+Start selling by describing the buyer's problem accurately. Check that description with the buyer before presenting a solution.
+
 ## Research log
 
 - 2026-12-22 | UPDATED | Verified [March](https://rss.flightcast.com/transcripts/01KKQ4QF6BQXFRTP05HNPT7C20.vtt) and [December](https://www.youtube.com/watch?v=xxu6uc6Xxdc) interviews and two authored posts. Added signal, capacity, preference, validation and segment. The [2025-08-07 Hormozi panel](https://podcasts.apple.com/mt/podcast/money-making-experts-this-3-step-offer-formula-makes/id1291423644?i=1000721000330) remains a discovery lead. Individual claims there are UNVERIFIED.
+- 2026-12-29 | UPDATED | [YouTube](https://www.youtube.com/@DanielPriestley/videos) and an X search for the last 30 days. Added explainproblem.

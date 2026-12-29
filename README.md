@@ -81,6 +81,10 @@ Run `node cli.mjs prompt "Prepare a Diary of a CEO podcast interview with Alex H
 
 Run `npm run research:diary` for an optional network scan of the show's podcast and YouTube feeds. Review [overlaps, prospective members and verification steps](research/diary.md). The scan never adds a member or loads episode text into prompts.
 
+## Weekly content research
+
+See [how to reproduce a weekly content review](research/viral/README.md) with public feeds and no paid analytics account.
+
 ## Record results
 
 ```bash

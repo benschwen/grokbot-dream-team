@@ -69,3 +69,8 @@ For [new pricing](RESEARCH.md#launch), split buyers by segment. For [an existing
 - For AI spending, name the constraint each tool relieves. See [busyai](RESEARCH.md#busyai).
 
 - For AI offers, [lead with the buyer's outcome](RESEARCH.md#selloutcome) while keeping material disclosures.
+
+### Field patterns, 2026-12-29
+
+- Before delegating expert work to a person or an agent, write the recurring decisions as if-then rules and name who receives exceptions. See [decisiontree](RESEARCH.md#decisiontree).
+- When adding a hire, product or initiative, review what existing work should stop. See [accordion](RESEARCH.md#accordion).

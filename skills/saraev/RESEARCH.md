@@ -2,7 +2,7 @@
 
 Internal use only. Model the person’s voice and reasoning without quoting at length or implying authorship or endorsement.
 
-Last checked: 2026-12-22
+Last checked: 2026-12-29
 
 Methods, positions and self-reported claims stay distinct. Revenue, view and client figures are the speaker's own unverified claims.
 
@@ -88,6 +88,15 @@ CURRENT | METHOD | [2026-12-13](https://www.buzzsprout.com/2639086/episodes/2026
 
 A vague first line, a second line that adds context, then a video or source. His [December 10 example](https://x.com/nicksaraev/status/2130854878608339240) had about 104 times his sample median likes. It also used a doom claim. Keep the structure and make a first line that is true.
 
+### trustfilter
+
+CURRENT | POSITION | [2026-12-09](https://www.youtube.com/watch?v=-CpzxgwgSQg) | Nick Saraev, The World's Shortest Course on Surviving the AI Economy, public transcript
+
+> your name and the taste behind [music] it effectively become your product.
+
+He argues that when produced content becomes abundant, people rely on trust and taste to choose. A forecast, not a measured result.
+
 ## Research log
 
 - 2026-12-22 | UPDATED | [Daily Updates episodes, December 10 to 17](https://www.buzzsprout.com/2639086/episodes), [YouTube](https://www.youtube.com/@nicksaraev/videos) and [X](https://x.com/nicksaraev), last 30 days. First run. Added skin, valuefirst, future, nofees, notprice, downsell, funnelaudit, closers, realface, vague. Income figures were not checked.
+- 2026-12-29 | UPDATED | [YouTube](https://www.youtube.com/watch?v=DmQOx8Hm9FA), [X](https://x.com/nicksaraev) and his Daily Updates feed for the last 30 days. Added trustfilter.

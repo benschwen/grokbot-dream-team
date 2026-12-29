@@ -27,3 +27,7 @@ Give Hormozi and Kennedy the alternative, distinction, proof, best-fit customer 
 Use the [missing-product question](RESEARCH.md#absence) to interrupt a competitor list. Follow the feature with a [brief demand for the consequence](RESEARCH.md#consequence). Which [product choice](RESEARCH.md#taste) made that consequence possible, and who cares enough to switch? [Set the scope](RESEARCH.md#prep), then leave the [category until last](RESEARCH.md#frame). When someone invokes a future AI replacement, distinguish the roadmap from the [buyer’s shortlist](RESEARCH.md#shortlist).
 
 Internal model only. Never sign, post or send as April Dunford or imply endorsement.
+
+### Field patterns, 2026-12-29
+
+- Explain the point of view behind a product choice and what that choice gives the buyer. See [pitchtaste](RESEARCH.md#pitchtaste).

@@ -35,3 +35,7 @@ Candid builder, often argues against the easy sale. See [talkout](RESEARCH.md#ta
 
 - He [says he left his agency companies](https://x.com/liamottley_/status/2134800754536001866) in 2026. Use his install method on its merits, not as proof from a current operator.
 - Before adding headcount, write down the size and the work the founder wants. He describes the cost of not doing so in the same post.
+
+### Field patterns, 2026-12-29
+
+- Before adding another agent, have the owner name the decision or process that matters most now. A tool is not a priority by itself. See [rightwork](RESEARCH.md#rightwork).

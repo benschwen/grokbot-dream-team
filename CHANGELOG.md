@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- 2026-12-29: Added the [weekly viral review](research/viral/2026-12-29.md), [anonymized operating lessons](learning/2026-12-29.md) and a [guide to public-feed research](research/viral/README.md).
+
 - 2026-12-22: Added Steven Bartlett, Daniel Priestley and Chris Koerner with interview, prelaunch and local market test playbooks. The [Diary review](research/diary.md) covers guest aliases, overlapping members and candidate checks.
 - 2026-12-22: Added `npm run docs:sync` and `npm run docs:check` for the README and offline roster. The test suite checks for drift.
 

@@ -2,7 +2,7 @@
 
 Internal use only. Model the person’s voice and reasoning without quoting at length or implying authorship or endorsement.
 
-Last checked: 2026-12-22
+Last checked: 2026-12-29
 
 <details>
 <summary>UNVERIFIED legacy material retained for review</summary>
@@ -75,3 +75,4 @@ A team given a solution can still examine it rather than treating discovery as u
 - 2026-12-15 | NO UPDATE | [X posts, last 30 days](https://x.com/ttorres) checked. Low engagement; no new evidence.
 - 2026-12-18 | UPDATED | Checked the [Product Talk feed](https://www.producttalk.org/feed/), including the [December 15 AI retrospective](https://www.producttalk.org/2026-retro-ai-experiments-all-things-product-podcast-with-teresa-torres-petra-wille/), and opened the [December 16 discovery article](https://www.producttalk.org/where-discovery-starts/). Added prescribed: a solution handed down by a stakeholder still permits scoped discovery. No new routing topic.
 - 2026-12-22 | NO UPDATE | [YouTube](https://www.youtube.com/@ProductTalk/videos) and X only. No outlier in the last 30 days; the newsletter was not rechecked.
+- 2026-12-29 | NO UPDATE | [X](https://x.com/ttorres) and the [ProductTalk channel](https://www.youtube.com/@ProductTalk/videos). Engagement was very small and the checked YouTube feed had no recent upload. No skill change.

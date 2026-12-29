@@ -2,7 +2,7 @@
 
 Internal use only. Model the person’s voice and reasoning without quoting at length or implying authorship or endorsement.
 
-Last checked: 2026-12-22
+Last checked: 2026-12-29
 
 ## Evidence
 
@@ -182,7 +182,16 @@ CURRENT | METHOD | [2026-12-18](https://www.youtube.com/shorts/_AxnR30tS4Y) | Ma
 
 A big claim, then a short on-screen setup with a time limit. The title overstates what the tool does. Keep the structure and write a claim that is true.
 
+### habithook
+
+CURRENT | VOICE | [2026-12-25](https://www.youtube.com/shorts/yK0IQ2wge-E) | Maverick Maltin, opening of Being polite to ChatGPT, public transcript
+
+> Do you say please and thank you to ChatGPT?
+
+A question about an everyday habit leads to a correction and one setting change. The research claim in the video was not checked; verify any such claim before reusing the format.
+
 ## Research log
 
 - 2026-12-21 | UPDATED | Added member from Ben's TikTok link [Best Ai tools in 2026](https://www.tiktok.com/@maverickgpt/video/7646676174059392286). Reviewed [B17 News essay](https://b17news.com/i-bet-on-ai-instead-of-college-now-i-make-six-figures-a-month/), [NetInfluencer interview](https://www.netinfluencer.com/maverick-maltin-is-running-a-multi-channel-media-business-from-one-creator-account/), [mavgpt.ai About](https://mavgpt.ai/about) and [Joshua LaRosa interview](https://www.youtube.com/watch?v=L0uPPa-546I). Added reinvent, fasterhook, speed, hookfirst, toolinhook, curiosity, consistency, audience, ideascrape, weakhook, followers, proven, nocopy, trust, hooklesson, cutpace, rerecord, stats, tierlist, commentcta. Retention analytics and the Building Leverage podcast of 2026-04-02 were not reviewed; transcript UNKNOWN.
 - 2026-12-22 | UPDATED | [YouTube Shorts mirror](https://www.youtube.com/@maverickgpt/shorts), last 30 days, ranked against the last 15 Shorts. Added newsstake and killedhook. TikTok counts were not read.
+- 2026-12-29 | UPDATED | [YouTube Shorts](https://www.youtube.com/@maverickgpt/shorts) for the latest available uploads. Added habithook.

@@ -33,3 +33,7 @@ These are research questions, not statements about the guests' positions.
 **Daniel Priestley** owns the decision to invite a paid pilot after comparing qualified interest with real delivery capacity. See [evidence and limits](../skills/priestley/RESEARCH.md). Torres tests whether the customer problem is real. Hormozi structures the offer and checks payment. Priestley's handoff includes the segment, observation window and threshold for a viable batch.
 
 At `2aa22f2` the cold-start question “Should we open a waitlist before launching our next cohort?” returned a five-person diagnosis led by Goldratt. The prelaunch playbook routes that question to Priestley and Hormozi. A name alone does not activate this playbook, so Bartlett retains the lead on interviews. The [2025-08-07 panel](https://podcasts.apple.com/mt/podcast/money-making-experts-this-3-step-offer-formula-makes/id1291423644?i=1000721000330) now matches both members and keeps Sanchez in the review queue.
+
+## Weekly pass | 2026-12-29
+
+The scan since 2026-12-22 completed for both sources: three podcast items and two channel items. No title matched an existing desk member. The episode topics were dopamine, AI and religion, and children and parenting; no candidate was admitted.

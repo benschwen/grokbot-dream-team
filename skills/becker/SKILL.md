@@ -37,3 +37,7 @@ Blunt, informal, money-first. Pushes [long-term brand over one-off sales](RESEAR
 - Offer [custom software on an open-source base](RESEARCH.md#customsoft) with hosting and changes in the monthly price, compared with the subscription it replaces.
 - Sell the maintained result, but [never hold client data or accounts](RESEARCH.md#outcomelock) as leverage.
 - Keep a [qualified person on the final check](RESEARCH.md#signoff) in licensed work.
+
+### Field patterns, 2026-12-29
+
+- Compare the monthly price with the client's cost to build and maintain the system themselves, as well as with existing subscriptions. Use the client's figures. See [maintcost](RESEARCH.md#maintcost).

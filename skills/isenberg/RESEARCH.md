@@ -2,7 +2,7 @@
 
 Internal use only. Model the person’s voice and reasoning without quoting at length or implying authorship or endorsement.
 
-Last checked: 2026-12-22
+Last checked: 2026-12-29
 
 Methods, positions and self-reported claims stay distinct. Revenue, view and client figures are the speaker's own unverified claims.
 
@@ -72,6 +72,31 @@ CURRENT | METHOD | [2026-12-18](https://x.com/gregisenberg/status/21340315802722
 
 Have a different model, or a person, check what the first one built. Agreement between two models is still not proof that a claim is true.
 
+### firstweek
+
+CURRENT | METHOD | [2026-12-23](https://x.com/gregisenberg/status/2135741839420596348) | Greg Isenberg, X image carousel, How to Become a Marketing Engineer, page 12
+
+> Fixing the first week is often the cheapest growth you have.
+
+The same page maps where a new customer gets stuck and shows a weekly summary of actual work. Desk adaptation: apply it to the first two weeks of a service retainer.
+
+### doneforyou
+
+CURRENT | METHOD | [2026-12-05](https://x.com/gregisenberg/status/2129307447638811008) | Greg Isenberg, X post offering his team's implementation service
+
+> If you run a company with 30+ people and you'd rather have it set up for you, my team does this.
+
+A free guide came first. This separate post names who the paid service is for and what the team builds. His bookmark figure was not checked.
+
+### carrierref
+
+CURRENT | VOICE | [2026-12-23](https://x.com/gregisenberg/status/2135741839420596348) | Greg Isenberg, X post text accompanying the marketing engineer carousel
+
+> how to become a marketing engineer in 2027
+
+A short lowercase line names a role and defines it. The attached pages carry the full guide.
+
 ## Research log
 
 - 2026-12-22 | UPDATED | [YouTube](https://www.youtube.com/@GregIsenberg/videos) and [X](https://x.com/gregisenberg), last 30 days. First run. Added sendit, fixrent, onefirst, factory, gates, othermodel, audit, ownbrain. Guest statements are labeled. Income figures in titles were not checked.
+- 2026-12-29 | UPDATED | [YouTube](https://www.youtube.com/watch?v=MVUWsJIktdA) and [X](https://x.com/gregisenberg) for the last 30 days. Added firstweek, doneforyou and carrierref.

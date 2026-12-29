@@ -2,7 +2,7 @@
 
 Internal use only. Model the person’s voice and reasoning without quoting at length or implying authorship or endorsement.
 
-Last checked: 2026-12-22
+Last checked: 2026-12-29
 
 Use [voice](#math) for internal argument, [positions](#launch) for context-dependent choices and [methods](#value) for the operating procedure. [Self-reports](#valuation) are evidence of what was claimed only. For a quick review, start with the [research log](#research-log).
 
@@ -261,6 +261,22 @@ CURRENT | POSITION | [2026-07-20](https://www.youtube.com/watch?v=HwmwyBgzj8c) |
 
 For an AI-enabled offer, test the buyer's desired outcome as the headline. Founder enthusiasm alone tells us little about buyer demand. If the technology is a purchase criterion, explain it. Preserve material AI disclosures. This complements [busyai](#busyai), which tests internal spending.
 
+### decisiontree
+
+CURRENT | METHOD | [2026-12-27](https://www.youtube.com/watch?v=qX_6O8TbIBo) | Alex Hormozi, YouTube Short Volume x leverage = Output, public transcript
+
+> document the decision trees of if this, then that.
+
+He advises writing down recurring decisions, exposing the new person to those cases, and escalating exceptions. His percentages are illustrative. Desk adaptation: use the same records when handing work to an agent.
+
+### accordion
+
+CURRENT | POSITION | [2026-12-07](https://x.com/AlexHormozi/status/2129799059611512978) | Alex Hormozi, X post
+
+> A leading indicator of low standards is expanding without any cutting.
+
+Review existing work, products and roles as the business grows. Cutting still needs a reason and fair treatment of people.
+
 ## Research log
 
 - 2026-12-10 | UPDATED | Checked [interview](https://singjupost.com/transcript-of-alex-hormozi-interview-the-diary-of-a-ceo-jul-20-2026/), [courses](https://www.acquisition.com/training), [November talk](https://moderncreator.app/2026-11-29-alex-hormozi-unfortunately-business-really-is-this-simple) and [December episode notes](https://podcasts.apple.com/ch/podcast/unfortunately-business-really-is-this-simple/id1254720112?i=1000805435874&l=en-GB). Added math through portfolio. Separated launch from conversion, corrected sequence and valuation, and quarantined unresolved legacy material. No reversal by the speaker established.
@@ -271,3 +287,4 @@ For an AI-enabled offer, test the buyer's desired outcome as the headline. Found
 - 2026-12-22 | UPDATED | [YouTube and X, last 30 days](https://www.youtube.com/@AlexHormozi/videos) ranked against channel median. Added morefirst, leakfirst, busyai. YouTube comments could not be read.
 
 - 2026-12-22 | UPDATED | Backfilled [Bartlett interview](https://www.youtube.com/watch?v=HwmwyBgzj8c), verified in the show audio. Added selloutcome. No change to busyai.
+- 2026-12-29 | UPDATED | [YouTube](https://www.youtube.com/watch?v=qX_6O8TbIBo) and [X](https://x.com/AlexHormozi) for the last 30 days. Added decisiontree and accordion.

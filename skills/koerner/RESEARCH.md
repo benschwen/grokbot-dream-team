@@ -2,7 +2,7 @@
 
 Internal use only. Model the person’s voice and reasoning without quoting at length or implying authorship or endorsement.
 
-Last checked: 2026-12-22
+Last checked: 2026-12-29
 
 ## Evidence
 
@@ -38,6 +38,15 @@ CURRENT | METHOD | [2026-12-21](https://www.youtube.com/watch?v=xxu6uc6Xxdc) | C
 
 Use comparable places to frame the question. The desk keeps nonresponses separate and requires a paid test. His anecdotal response rates are unsuitable as a market benchmark.
 
+### monthlyvideo
+
+CURRENT | CLAIM | [2026-12-06](https://www.youtube.com/watch?v=5E5B3Gq-zdY) | Unnamed guest on Chris Koerner's show, He Makes $25K/Month From Google Reviews, public transcript
+
+> I'm adding you this value.
+
+The guest describes short monthly videos showing each customer what was done. This is the guest's account, not Koerner's method or verified retention evidence. Corroborated as a similar recommendation by [Isenberg](../isenberg/RESEARCH.md#firstweek).
+
 ## Research log
 
 - 2026-12-22 | UPDATED | Verified [episodes 036 and 124 in the show feed](https://feeds.buzzsprout.com/2241079.rss) and the [Diary panel](https://www.youtube.com/watch?v=xxu6uc6Xxdc) against audio. Added comparable, payment, subcontract and baseline. No private outreach or business results imported.
+- 2026-12-29 | UPDATED | [YouTube](https://www.youtube.com/@TheKoernerOffice/videos) for the last 30 days. Added monthlyvideo as a guest claim.
