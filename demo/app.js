@@ -39,8 +39,10 @@ $('#motion').onclick=()=>{quiet=!quiet;motion();if(quiet&&result)show(3)}
 const {hosted,members,books,profiles}=await (await fetch('/dream-team/api/demo?op=catalog')).json()
 if(!hosted)$('#demo-note').textContent='Local preview · Presets show worked examples. Custom prompts return the routed worksheet without calling a model.'
 $('#count').textContent=members.length
+$('#books').textContent=books
 const examples=[
  ['Missed calls','Nobody answers when leads call','Assign one person to the missed-call queue. Return each permitted call, record the outcome, and check how many callers booked a conversation.'],
+ ['New market','Compare cities for a new roofing service','Pick two nearby cities your crew can serve. Ask homeowners in each how they chose their last roofer. Offer the same inspection in both places, then compare bookings, travel time and profit per crew day before expanding.'],
  ['Roofing video','Write a short-form video script for a roofing company','Open on a real ceiling stain. “Water here? The leak could start farther up the roof.” Cut to a roofer tracing the path. “Send us a photo from inside and we’ll help you plan the next step.”'],
  ['Price objection',"They say we're too expensive","Ask what the buyer compared the price with. If they doubt delivery, show proof. If their budget is fixed, offer a smaller scope and check that the job still pays."],
  ['Full team','Use the full team to review a new service launch','Start with a small paid pilot. Pick one customer group, ask how they solve the problem today, and offer one outcome with a clear price and delivery date.\n\nBefore you buy ads, deliver the service yourself. Track cash collected, time spent and what the customer actually achieved. Expand only if you can repeat the result at a margin that pays for delivery.'],

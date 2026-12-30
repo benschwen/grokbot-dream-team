@@ -6,9 +6,40 @@ Choosing a preset routes the request and shows a written example. Submitting the
 
 ## Preview and release
 
-Run `node demo/server.mjs` and open http://127.0.0.1:4173. Local preview shows the worksheet for custom tasks. No inference service runs locally.
+Use Node 24 to match the hosted runtime. From the repository root, run `node demo/server.mjs` and open http://127.0.0.1:4173/dream-team. Local preview shows the worksheet for custom tasks. No inference service runs locally.
 
-To update the hosted site, run `sh demo/hosted/stage.sh "$out"` from the repository root with an empty temporary directory as out. Link that directory to schwen-dream-team under the schwen-scalability team, then deploy it with Vercel CLI. Keep the homepage deployment separate. The website project rewrites the demo path and its children to the demo project's production alias, stripping cookies and authorization. Check the public route, preset and custom answer after release.
+Run `npm run demo:check` (or `node demo/hosted/check.mjs`) against the [public demo](https://schwenscalability.com/dream-team). It compares the page, JavaScript, specialist metadata, research evidence and playbook count to this checkout. It checks the two examples from Ben’s video. A missed call selects three specialists and invented testimonials select none. The check uses the public catalog and routing endpoints only, with no paid inference. It exits nonzero on a mismatch. A GitHub update alone does not refresh the hosted copy.
+
+### Check the public rewrite
+
+Inspect the existing **Dream Team demo** route in the main website project before releasing.
+
+```sh
+npx vercel routes inspect 'Dream Team demo' --project schwenscalability.com --scope schwen-scalability
+```
+
+The enabled, published rewrite maps `^/dream-team(?:/(.*))?$` to `https://schwen-dream-team.vercel.app/$1`. It strips the incoming `cookie` and `authorization` headers and sets `X-Robots-Tag: noindex, nofollow, noarchive` on responses. Keep this route in place. The demo ships separately from the main website.
+
+### Release the demo
+
+From the reviewed repository root, check the tests, record the current demo deployment ID for rollback, then stage an isolated copy in a new temporary directory. Only link the staged copy to Vercel. Keep private learning data and site credentials out of the deployment.
+
+```sh
+set -e
+npm run docs:check
+npm test
+npx vercel inspect https://schwen-dream-team.vercel.app --scope schwen-scalability
+out="$(mktemp -d)"
+sh demo/hosted/stage.sh "$out"
+(
+  cd "$out"
+  npx vercel link --project schwen-dream-team --scope schwen-scalability --yes
+  npx vercel deploy --prod --scope schwen-scalability --yes
+)
+npm run demo:check
+```
+
+Confirm the public page loads on mobile and desktop. Try a preset, the win and loss controls and a research link. Testing a custom answer is a separate, billable check. Use fictional input only. If the release breaks the demo, run `npx vercel rollback <previous-deployment-id> --scope schwen-scalability` from the linked staging directory and verify the previous version.
 
 Use **View response** to jump ahead or **Stop generation** to cancel. A new run cancels the previous one. Review output before use. The router checks the incoming request, and generated text can contain mistakes.
 

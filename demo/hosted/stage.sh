@@ -2,6 +2,7 @@
 # From the repository root, stage an isolated Vercel project in an empty folder.
 set -eu
 out=${1:?Provide an empty staging directory}
+node scripts/sync-docs.mjs --check
 mkdir -p "$out"
 test -z "$(ls -A "$out")"
 mkdir -p "$out"/api "$out"/public "$out"/demo/hosted "$out"/protocol "$out"/engine
