@@ -23,18 +23,20 @@ Default working order
 12. Dan Kennedy — Direct response
 13. Russell Brunson — Funnels
 14. Alex Becker — Paid Acquisition and Lean Infrastructure
-15. Steven Bartlett — The Diary Of A CEO · long-form interviews
-16. Maverick Maltin — TikTok and Short-Form Craft
-17. Gary Vaynerchuk — Content
-18. Chris Voss — Commercial negotiation
-19. Nick Saraev — AI Agency Sales
-20. Jordan Belfort — Sales psychology
-21. Grant Cardone — Sales
-22. Tony Robbins — Performance
-23. Patrick Lencioni — Leadership and team execution
+15. Adley Kinsman — Organic brand reach
+16. Steven Bartlett — The Diary Of A CEO · long-form interviews
+17. Maverick Maltin — TikTok and Short-Form Craft
+18. Gary Vaynerchuk — Content
+19. Chris Voss — Commercial negotiation
+20. Nick Saraev — AI Agency Sales
+21. Jordan Belfort — Sales psychology
+22. Grant Cardone — Sales
+23. Tony Robbins — Performance
+24. Patrick Lencioni — Leadership and team execution
 
 Move the lead to the front for these playbooks.
 
+- Organic brand reach → Adley Kinsman
 - Podcast interview → Steven Bartlett
 - Local market test → Chris Koerner
 - Prelaunch demand → Daniel Priestley

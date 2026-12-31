@@ -1,6 +1,16 @@
 // @ts-nocheck
 
 const ARTIFACTS = {
+  adley(task) {
+    return [
+      "ORGANIC BRAND REACH",
+      `Test: ${task}`,
+      "Who would send this to whom? Define a qualified inquiry before posting.",
+      "Write an everyday opening and a buyer-specific opening over the same shot. Keep the proof, payoff and invitation fixed.",
+      "Compare equal-age unpaid posts on one platform. Record early exits, watch time, shares, non-follower reach and qualified inquiries.",
+      "Which result would reverse the choice? Repeat before scaling. Mark missing evidence UNKNOWN.",
+    ];
+  },
   koerner(task) {
     return [
       "LOCAL MARKET TEST",

@@ -1,0 +1,18 @@
+{
+  "id": "brand-reach",
+  "title": "Grow organic brand reach",
+  "label": "Organic brand reach",
+  "taskTypes": ["brand-reach"],
+  "lead": "adley",
+  "leadFirst": true,
+  "stages": ["content", "strategy"],
+  "members": ["adley", "godin", "maverick", "garyvee"],
+  "signals": ["adley", "grow my brand on instagram", "grow our brand on instagram", "viralish", "more views", "organic reach", "brand reach", "reach non-followers", "reach nonfollowers", "grow on social media", "grow our brand on social", "grow my brand on social", "social media growth", "views but no leads", "views into leads", "viral brand video", "grow our instagram", "grow my instagram"],
+  "steps": [
+    "Name the buyer, a reason someone would share this and one qualified action. Check the account's comparable unpaid posts.",
+    "Write two openings for the same footage. Contrast an everyday situation with a buyer-specific question.",
+    "Show a real choice, why it matters and the brand's role in resolving it. Deliver the answer before an optional invitation.",
+    "Hold the body, payoff and ask fixed. Compare early exits, watch time, shares and qualified responses at the same age. Flag missing data and retest before scaling."
+  ],
+  "produces": ["Audience and intended action", "Two opening lines for the same first shot", "Shared story, proof and payoff", "Comparison window and decision rule"]
+}

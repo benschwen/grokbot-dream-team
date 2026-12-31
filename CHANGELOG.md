@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- 2026-12-31: Added [Adley Kinsman](research/adley.md), the brand-reach playbook and a worksheet for comparing organic video openings.
 - 2026-12-29: Added the [weekly viral review](research/viral/2026-12-29.md), [anonymized operating lessons](learning/2026-12-29.md) and a [guide to public-feed research](research/viral/README.md).
 
 - 2026-12-22: Added Steven Bartlett, Daniel Priestley and Chris Koerner with interview, prelaunch and local market test playbooks. The [Diary review](research/diary.md) covers guest aliases, overlapping members and candidate checks.

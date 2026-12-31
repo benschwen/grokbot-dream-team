@@ -221,3 +221,27 @@ test("Koerner tests a territory without taking over SEO, discovery or waitlists"
   assert.deepEqual(desk("DOAC with Chris Koerner and Daniel Priestley").ordered,
     ["bartlett", "koerner", "priestley"]);
 });
+
+test("Adley leads organic reach comparisons and keeps the buyer action visible", () => {
+  for (const task of [
+    "Get more views on Instagram Reels for a roofing company and measure qualified inquiries",
+    "Our Reels get views but no leads",
+    "Ask Adley how to grow my brand on Instagram",
+    "Grow our brand on social media",
+  ]) {
+    const decision = desk(task);
+    assert.equal(decision.playbook.id, "brand-reach");
+    assert.equal(decision.primary, "adley");
+    assert.equal(decision.ordered[0], "adley");
+    const worksheet = composeBrief(catalog, decision, task).sections[0].artifact;
+    assert.equal(worksheet[0], "ORGANIC BRAND REACH");
+    assert.match(worksheet.join(" "), /qualified inquiries/);
+  }
+});
+
+test("Adley can be a guest while Bartlett hosts and Garyvee keeps channel planning", () => {
+  const interview = desk("Prepare a Diary of a CEO interview with Adley Kinsman");
+  assert.equal(interview.primary, "bartlett");
+  assert.ok(interview.ordered.includes("adley"));
+  assert.equal(desk("Plan a content calendar for Instagram").primary, "garyvee");
+});

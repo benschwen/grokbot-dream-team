@@ -3,7 +3,7 @@
 Dream Team selects specialists for a business decision and builds a brief for your agent. The CLI runs locally. Your agent reads the selected procedures and writes the answer. Observed outcomes inform later routes.
 
 <!-- catalog:start -->
-**23 members and 27 playbooks.** Use `node cli.mjs members` and `node cli.mjs playbooks` to inspect your checkout.
+**24 members and 28 playbooks.** Use `node cli.mjs members` and `node cli.mjs playbooks` to inspect your checkout.
 
 <details>
 <summary>Member procedures, evidence and playbook leads in pipeline order</summary>
@@ -24,6 +24,7 @@ Dream Team selects specialists for a business decision and builds a brief for yo
 | [Dan Kennedy](skills/kennedy/SKILL.md) · [evidence](skills/kennedy/RESEARCH.md) | Direct response | [cold-email](playbooks/cold-email.json), [direct](playbooks/direct.json), [reactivation](playbooks/reactivation.json) |
 | [Russell Brunson](skills/brunson/SKILL.md) · [evidence](skills/brunson/RESEARCH.md) | Funnels | [agentic-commerce](playbooks/agentic-commerce.json), [funnel](playbooks/funnel.json) |
 | [Alex Becker](skills/becker/SKILL.md) · [evidence](skills/becker/RESEARCH.md) | Paid Acquisition and Lean Infrastructure | Specialist |
+| [Adley Kinsman](skills/adley/SKILL.md) · [evidence](skills/adley/RESEARCH.md) | Organic brand reach | [brand-reach](playbooks/brand-reach.json) |
 | [Steven Bartlett](skills/bartlett/SKILL.md) · [evidence](skills/bartlett/RESEARCH.md) | The Diary Of A CEO · long-form interviews | [interview](playbooks/interview.json) |
 | [Maverick Maltin](skills/maverick/SKILL.md) · [evidence](skills/maverick/RESEARCH.md) | TikTok and Short-Form Craft | Specialist |
 | [Gary Vaynerchuk](skills/garyvee/SKILL.md) · [evidence](skills/garyvee/RESEARCH.md) | Content | [content](playbooks/content.json), [short-form](playbooks/short-form.json), [trend-research](playbooks/trend-research.json) |
@@ -68,6 +69,7 @@ node cli.mjs fn call route --json '{"task":"Write a follow-up email"}'
 
 | Question | Starting point |
 | --- | --- |
+| How can our Reels reach more buyers? | [Adley Kinsman](research/adley.md) tests two openings and tracks qualified inquiries separately from views. |
 | Which city should we test first for a stump grinding business? | Koerner and Torres compare territories and design a paid trial. |
 | Should we open a waitlist before launching our next cohort? | Priestley and Hormozi compare qualified interest with delivery capacity. |
 | How can we improve local SEO? | Godin leads visibility work for an existing business. |
